@@ -1,0 +1,26 @@
+.extraction-section { display: grid; gap: var(--space-32); border-top: 1px solid var(--border); margin-top: var(--space-48); padding-top: var(--space-32); }
+.extraction-heading, .extraction-controls, .extraction-run { display: grid; gap: var(--space-16); }
+.extraction-heading h2 { font-size: var(--size-32); line-height: var(--heading-line-height); }
+.extraction-heading p, .extraction-controls > p { max-width: 800px; }
+.extraction-run { border-top: 1px solid var(--border); padding-top: var(--space-32); min-width: 0; }
+.extraction-run-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-16); }
+.extraction-run h3, .suggestion-card h4 { font-size: var(--size-24); line-height: var(--heading-line-height); overflow-wrap: anywhere; }
+.extraction-disclosure { border-left: 2px solid var(--primary); padding-left: var(--space-16); font-weight: var(--weight-medium); }
+.extraction-stale { padding: var(--space-16); border: 1px solid var(--warning); border-radius: var(--radius-control); }
+.extraction-stale > p { color: var(--warning); }
+.extraction-status { display: flex; align-items: start; gap: var(--space-8); color: var(--muted-foreground); }
+.extraction-status svg, .extraction-questions svg { flex: 0 0 24px; }
+.extraction-questions { padding: var(--card-padding); background: var(--surface); border-radius: var(--radius-card); }
+.extraction-questions h4 { display: flex; align-items: start; gap: var(--space-8); font-size: var(--size-20); }
+.extraction-questions ul { padding-left: var(--space-24); margin-block: var(--space-16) 0; display: grid; gap: var(--space-16); }
+.extraction-questions li, .suggestion-card p { overflow-wrap: anywhere; white-space: pre-wrap; }
+.suggestion-list { display: grid; gap: var(--space-24); }
+.suggestion-card { display: grid; gap: var(--space-16); padding: var(--card-padding); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); min-width: 0; }
+.suggestion-card header { display: grid; gap: var(--space-8); }
+.suggestion-source-label { margin-bottom: var(--space-8); font-weight: var(--weight-medium); }
+.suggestion-card blockquote { margin: 0; padding: var(--space-16); background: var(--background); border-left: 2px solid var(--brand-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.extraction-snapshot summary { min-height: var(--control-height); padding-block: var(--space-16); cursor: pointer; }
+.extraction-snapshot dl { display: grid; gap: var(--space-24); margin-block: var(--space-16); }
+.extraction-snapshot dt { font-weight: var(--weight-medium); margin-bottom: var(--space-8); }
+.extraction-snapshot dd { margin: 0; }
+@media (min-width: 1024px) { .suggestion-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

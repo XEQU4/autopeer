@@ -1,0 +1,72 @@
+.account-grid { display: grid; gap: var(--space-32); }
+.account-main { padding-block: var(--space-32); }
+.account-grid h1, .workspace h1, .account-status h1 { font-size: var(--size-36); line-height: var(--heading-line-height); overflow-wrap: anywhere; }
+.account-grid h2 { font-size: var(--size-24); }
+.account-intro .eyebrow { margin-bottom: var(--space-16); }
+.account-lead { color: var(--muted-foreground); margin-top: var(--space-24); max-width: 480px; }
+.account-intro-note { color: var(--muted-foreground); border-top: 1px solid color-mix(in srgb, var(--border) 20%, transparent); padding-top: var(--space-24); margin-top: var(--space-32); max-width: 400px; }
+.account-form-region { border-top: 1px solid color-mix(in srgb, var(--border) 20%, transparent); padding-top: var(--space-32); min-width: 0; }
+.account-form { display: flex; flex-direction: column; gap: var(--space-24); max-width: 480px; margin-inline: auto; }
+.account-form h2 { margin-bottom: var(--space-8); }
+.account-field { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; }
+.account-field label, .role-fieldset legend { font-weight: var(--weight-medium); }
+.account-field input, .account-field select { width: 100%; min-width: 0; min-height: var(--control-height); border: 1px solid var(--input); border-radius: var(--radius-control); background: var(--surface); color: var(--foreground); padding: var(--space-8) var(--space-16); font: inherit; transition: border-color var(--motion-fast); }
+.account-field input[aria-invalid="true"] { border-color: var(--danger); }
+.password-control { position: relative; }
+.password-control input { padding-right: var(--space-64); }
+.password-control button { position: absolute; inset-block: 0; right: 0; width: var(--control-height); min-height: var(--control-height); display: grid; place-items: center; border-radius: var(--radius-control); }
+.field-hint { color: var(--muted-foreground); font-size: var(--size-14); line-height: var(--metadata-line-height); }
+.field-error { color: var(--danger); }
+.form-message { min-height: var(--space-24); }
+.form-message:empty { margin-block: calc(-1 * var(--space-8)); }
+.account-alternative { color: var(--muted-foreground); }
+.account-alternative a, .form-actions > a { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.account-form [data-slot="button"] { white-space: normal; }
+.role-fieldset { min-width: 0; border: 0; padding: 0; margin: 0; }
+.role-fieldset .field-hint { margin-block: var(--space-8) var(--space-16); }
+.role-options { display: grid; gap: var(--space-8); }
+.role-option { display: flex; align-items: center; gap: var(--space-16); min-height: var(--control-height); padding: var(--space-8) var(--space-16); border: 1px solid var(--input); border-radius: var(--radius-control); background: var(--surface); cursor: pointer; }
+.role-option:has(:checked) { border-color: var(--primary); }
+.role-option input { flex: 0 0 20px; width: 20px; height: 20px; accent-color: var(--primary); }
+.role-option span { min-width: 0; overflow-wrap: anywhere; }
+.profile-selects { display: grid; gap: var(--space-24); }
+.form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-16); }
+.form-actions > a { display: inline-flex; align-items: center; min-height: var(--control-height); }
+.save-success { color: var(--success); display: flex; align-items: start; gap: var(--space-8); }
+.save-success svg { flex-shrink: 0; }
+.account-status { display: grid; justify-items: start; gap: var(--space-24); max-width: 640px; padding-block: var(--space-32); }
+.workspace-heading { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: var(--space-32); padding-bottom: var(--space-48); }
+.workspace-heading > div { min-width: 0; flex: 1 1 60%; }
+.workspace-row { display: grid; gap: var(--space-32); border-top: 1px solid color-mix(in srgb, var(--border) 20%, transparent); padding-block: var(--space-32); }
+.workspace-rail { display: flex; align-items: baseline; gap: var(--space-16); }
+.workspace-rail > span { color: var(--muted-foreground); white-space: nowrap; }
+.workspace-rail h2 { font-size: var(--size-20); }
+.preferences-grid { display: grid; gap: var(--space-32); margin: 0; }
+.preferences-grid dt { color: var(--muted-foreground); margin-bottom: var(--space-8); }
+.preferences-grid dd { margin: 0; }
+.preferences-grid dd + dt { margin-top: var(--space-24); }
+.preferences-grid ul { display: grid; gap: var(--space-8); margin: 0; padding: 0; list-style: none; }
+.workspace-empty { display: flex; align-items: start; gap: var(--space-24); padding: var(--card-padding); background: var(--surface); border-radius: var(--radius-card); }
+.workspace-empty > svg { flex-shrink: 0; color: var(--primary); }
+.workspace-empty h3 { font-size: var(--size-24); }
+.workspace-empty p { margin-top: var(--space-16); color: var(--muted-foreground); max-width: 480px; }
+.account-nav-logout { min-height: var(--control-height); color: var(--primary); }
+.account-nav-error { color: var(--danger); padding-bottom: var(--space-16); }
+@media (max-width: 767px) {
+  .account-intro-note { display: none; }
+  .account-grid h1, .workspace h1, .account-status h1 { font-size: var(--size-32); }
+  .workspace-empty { flex-direction: column; }
+  .account-header .header-inner nav { flex-wrap: wrap; gap: var(--space-16); }
+}
+@media (min-width: 1024px) {
+  .role-options, .profile-selects { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .profile-selects { gap: var(--space-16); }
+  .profile-selects .account-field { display: grid; grid-template-rows: 1fr auto; }
+  .account-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-64); }
+  .account-intro { padding-top: var(--space-16); }
+  .account-grid h1 { font-size: var(--size-40); max-width: 440px; }
+  .account-form-region { border-top: 0; border-left: 1px solid color-mix(in srgb, var(--border) 20%, transparent); padding-top: var(--space-16); padding-left: var(--space-64); }
+  .workspace-row { grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: var(--space-48); padding-block: var(--space-48); }
+  .workspace-rail { flex-direction: column; gap: var(--space-16); }
+  .preferences-grid { grid-template-columns: 1fr 1fr; }
+}

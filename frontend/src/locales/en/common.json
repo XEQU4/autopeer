@@ -1,0 +1,45 @@
+{
+  "brand": "AutoPeer",
+  "skip": "Skip to content",
+  "navLabel": "Main navigation",
+  "homeLabel": "AutoPeer home",
+  "language": "Interface language",
+  "languageNames": {
+    "en": "English",
+    "ru": "Русский"
+  },
+  "publicNav": "Overview",
+  "previewNav": "App preview",
+  "development": "Development preview",
+  "step": "Step 01 / Application shell",
+  "footer": "A foundation for AutoPeer. Product features are still in development.",
+  "public": {
+    "title": "Application shell",
+    "heading": "A place to begin.",
+    "description": "This is the AutoPeer development shell. Explore the interface in English or Russian.",
+    "action": "Explore app preview",
+    "sectionTitle": "The foundation, in place.",
+    "sectionDescription": "Two preview pages, a shared visual language, and room for the next step.",
+    "cardTitle": "An early look",
+    "cardDescription": "Navigation and language switching are ready to try. The landing page and product features will follow in separate steps.",
+    "note": "This is a development placeholder."
+  },
+  "preview": {
+    "title": "App preview",
+    "heading": "Room for what comes next.",
+    "description": "An unauthenticated preview of the application shell. There are no accounts or user data here.",
+    "action": "Back to overview",
+    "sectionTitle": "Your future workspace.",
+    "sectionDescription": "For now, this page lets you explore the shared navigation and interface.",
+    "cardTitle": "Nothing to add just yet",
+    "cardDescription": "Projects, skill review, and job results are not available in this step.",
+    "note": "Preview only · No sign-in required"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "eyebrow": "404 / Page not found",
+    "heading": "This page isn’t here.",
+    "description": "The address may be incorrect, or this page may not be available yet. Return to the overview.",
+    "action": "Back to overview"
+  }
+}

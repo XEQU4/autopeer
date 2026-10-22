@@ -1,0 +1,6 @@
+# Opt in explicitly with -f compose.yaml -f compose.fixture.yaml.
+# This file is never loaded by the ordinary docker compose up command.
+services:
+  api:
+    environment:
+      LLM_PROVIDER: fixture

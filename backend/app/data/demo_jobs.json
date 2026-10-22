@@ -1,0 +1,657 @@
+[
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-python-backend",
+    "title": {
+      "en": "Python Backend Intern",
+      "ru": "Стажёр Python backend"
+    },
+    "employer": {
+      "en": "Steppe Sandbox — demo organization",
+      "ru": "Steppe Sandbox — демоорганизация"
+    },
+    "description": {
+      "en": "Maintain a small service API, write endpoint tests and package the service for a local development environment.",
+      "ru": "Поддерживай небольшой API сервиса, пиши тесты эндпоинтов и подготавливай сервис к запуску в локальной среде разработки."
+    },
+    "role": "backend",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "FastAPI",
+          "ru": "FastAPI"
+        },
+        "kind": "tool",
+        "skill": "FastAPI"
+      },
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Read technical documentation in English; check the expected language level.",
+        "ru": "Чтение технической документации на английском; уточни ожидаемый уровень языка."
+      },
+      {
+        "en": "Availability for 20 hours per week, including two office days in Astana.",
+        "ru": "Возможность работать 20 часов в неделю, включая два дня в офисе в Астане."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-frontend",
+    "title": {
+      "en": "Frontend Intern",
+      "ru": "Стажёр frontend"
+    },
+    "employer": {
+      "en": "Canvas Lab KZ — demo organization",
+      "ru": "Canvas Lab KZ — демоорганизация"
+    },
+    "description": {
+      "en": "Build accessible forms and responsive pages for a small internal web application.",
+      "ru": "Создавай доступные формы и адаптивные страницы небольшого внутреннего веб-приложения."
+    },
+    "role": "frontend",
+    "level": "intern",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      },
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      },
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      },
+      {
+        "text": {
+          "en": "CSS",
+          "ru": "CSS"
+        },
+        "kind": "tool",
+        "skill": "CSS"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "TypeScript",
+          "ru": "TypeScript"
+        },
+        "kind": "tool",
+        "skill": "TypeScript"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Join daytime team calls in the Kazakhstan time zone.",
+        "ru": "Участие в дневных командных созвонах по времени Казахстана."
+      },
+      {
+        "en": "Discuss tasks in Russian or English; clarify the working language.",
+        "ru": "Обсуждение задач на русском или английском; уточни рабочий язык."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-qa",
+    "title": {
+      "en": "QA Intern",
+      "ru": "Стажёр QA"
+    },
+    "employer": {
+      "en": "Clear Test Workshop — demo organization",
+      "ru": "Clear Test Workshop — демоорганизация"
+    },
+    "description": {
+      "en": "Check a web service against test cases, reproduce issues and document API test results.",
+      "ru": "Проверяй веб-сервис по тест-кейсам, воспроизводи ошибки и описывай результаты тестирования API."
+    },
+    "role": "qa",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Playwright",
+          "ru": "Playwright"
+        },
+        "kind": "tool",
+        "skill": "Playwright"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Availability in the Astana office on weekdays.",
+        "ru": "Возможность работать в офисе в Астане по будням."
+      },
+      {
+        "en": "Write clear issue descriptions in the team's working language.",
+        "ru": "Понятное описание ошибок на рабочем языке команды."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-data-analysis",
+    "title": {
+      "en": "Junior Data Analyst",
+      "ru": "Младший аналитик данных"
+    },
+    "employer": {
+      "en": "Open Table Studio — demo organization",
+      "ru": "Open Table Studio — демоорганизация"
+    },
+    "description": {
+      "en": "Clean small datasets, prepare reproducible queries and explain the limitations of a report.",
+      "ru": "Очищай небольшие наборы данных, подготавливай воспроизводимые запросы и объясняй ограничения отчётов."
+    },
+    "role": "data_analysis",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "part_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      },
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "PostgreSQL",
+          "ru": "PostgreSQL"
+        },
+        "kind": "tool",
+        "skill": "PostgreSQL"
+      },
+      {
+        "text": {
+          "en": "pandas",
+          "ru": "pandas"
+        },
+        "kind": "tool",
+        "skill": "pandas"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Availability for three working days per week.",
+        "ru": "Возможность работать три дня в неделю."
+      },
+      {
+        "en": "Explain report findings to a nontechnical audience; discuss language expectations separately.",
+        "ru": "Объяснение результатов отчёта нетехнической аудитории; языковые требования уточни отдельно."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-soc",
+    "title": {
+      "en": "SOC Analyst Intern",
+      "ru": "Стажёр SOC-аналитик"
+    },
+    "employer": {
+      "en": "Signal Practice Lab — demo organization",
+      "ru": "Signal Practice Lab — демоорганизация"
+    },
+    "description": {
+      "en": "Review sample security events, inspect network captures and write short incident notes in a training environment.",
+      "ru": "Разбирай учебные события безопасности, изучай сетевые захваты и составляй короткие заметки об инцидентах в учебной среде."
+    },
+    "role": "soc",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Wireshark",
+          "ru": "Wireshark"
+        },
+        "kind": "tool",
+        "skill": "Wireshark"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Experience with a SIEM; the product is not specified.",
+          "ru": "Опыт работы с SIEM; конкретный продукт не указан."
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Shift schedule may include evenings; clarify availability.",
+        "ru": "График может включать вечерние смены; уточни свою доступность."
+      },
+      {
+        "en": "Read incident reports in English; confirm the expected level.",
+        "ru": "Чтение отчётов об инцидентах на английском; уточни ожидаемый уровень."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-junior-security",
+    "title": {
+      "en": "Junior Security Analyst",
+      "ru": "Младший специалист по безопасности"
+    },
+    "employer": {
+      "en": "Cedar Security Workshop — demo organization",
+      "ru": "Cedar Security Workshop — демоорганизация"
+    },
+    "description": {
+      "en": "Review a training web application's security checks and document reproducible findings within an agreed test scope.",
+      "ru": "Проверяй безопасность учебного веб-приложения и документируй воспроизводимые результаты в согласованных границах тестирования."
+    },
+    "role": "security",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Burp Suite",
+          "ru": "Burp Suite"
+        },
+        "kind": "tool",
+        "skill": "Burp Suite"
+      },
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Six months of commercial security experience is preferred; check separately what experience is accepted.",
+        "ru": "Желателен коммерческий опыт в безопасности от шести месяцев; отдельно уточни, какой опыт засчитывается."
+      },
+      {
+        "en": "A security certification is preferred, not required; confirm accepted certificates.",
+        "ru": "Сертификат по безопасности желателен, но не обязателен; уточни, какие сертификаты принимаются."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-devops",
+    "title": {
+      "en": "DevOps Intern",
+      "ru": "Стажёр DevOps"
+    },
+    "employer": {
+      "en": "Local Pipeline Lab — demo organization",
+      "ru": "Local Pipeline Lab — демоорганизация"
+    },
+    "description": {
+      "en": "Maintain a local development setup, document container commands and investigate simple service startup failures.",
+      "ru": "Поддерживай локальную среду разработки, документируй команды контейнеров и разбирай простые ошибки запуска сервисов."
+    },
+    "role": "devops",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Bash",
+          "ru": "Bash"
+        },
+        "kind": "tool",
+        "skill": "Bash"
+      },
+      {
+        "text": {
+          "en": "Familiarity with CI/CD; the platform and depth are unspecified.",
+          "ru": "Знакомство с CI/CD; платформа и глубина знаний не указаны."
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Join scheduled daytime support rotations; clarify hours.",
+        "ru": "Участие в дневных дежурствах по расписанию; уточни часы."
+      },
+      {
+        "en": "Read service documentation in English.",
+        "ru": "Чтение документации сервисов на английском."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-10-22",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-general-it",
+    "title": {
+      "en": "General IT Intern",
+      "ru": "Стажёр в IT"
+    },
+    "employer": {
+      "en": "Campus Systems Workshop — demo organization",
+      "ru": "Campus Systems Workshop — демоорганизация"
+    },
+    "description": {
+      "en": "Help document an internal IT workflow. The scenario intentionally leaves its technical stack incomplete.",
+      "ru": "Помогай описывать внутренний IT-процесс. Технический стек в этом примере намеренно указан неполно."
+    },
+    "role": "general_it",
+    "level": "intern",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "part_time",
+    "required": [
+      {
+        "text": {
+          "en": "Basic technical skills; no specific tools are listed.",
+          "ru": "Базовые технические навыки; конкретные инструменты не перечислены."
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "preferred": [],
+    "nontechnical": [
+      {
+        "en": "Availability for 15 hours per week in the Almaty office.",
+        "ru": "Возможность работать 15 часов в неделю в офисе в Алматы."
+      },
+      {
+        "en": "Clarify the actual tasks, tools and support expectations before deciding.",
+        "ru": "Прежде чем принимать решение, уточни задачи, инструменты и ожидаемую поддержку."
+      }
+    ]
+  }
+]
