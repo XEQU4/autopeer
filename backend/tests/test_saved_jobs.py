@@ -195,7 +195,8 @@ def test_upgrade_preserves_existing_records_and_all_eight_jobs(tmp_path):
     url = f"sqlite:///{(tmp_path / 'upgrade.db').as_posix()}"
     config = Config("alembic.ini")
     config.attributes["database_url"] = url
-    command.upgrade(config, "0005_jobs")
+    # Seed through the current writer, then remove only later additive schema.
+    command.upgrade(config, "head")
     settings = Settings(_env_file=None, database_url=url, llm_provider="fixture")
     old_app = create_app(settings)
     with TestClient(old_app, headers=ORIGIN) as old:
@@ -209,6 +210,7 @@ def test_upgrade_preserves_existing_records_and_all_eight_jobs(tmp_path):
             original_jobs = [
                 (job.id, job.title, job.status) for job in db.scalars(select(Job).order_by(Job.id))
             ]
+        command.downgrade(config, "0005_jobs")
     command.upgrade(config, "head")
     new_app = create_app(settings)
     with TestClient(new_app, headers=ORIGIN, cookies=cookies) as upgraded:

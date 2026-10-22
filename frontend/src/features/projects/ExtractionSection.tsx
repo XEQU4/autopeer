@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { api, ApiError } from '@/lib/api'
 import { SessionRecovery } from './SessionRecovery'
 import { SkillReviewSection } from './SkillReviewSection'
+import { mergeExtractionRuns } from './extraction-history'
 import type { ExtractionConfig, ExtractionPage, ExtractionRun } from './extraction-types'
 import type { Project } from './types'
 import './extraction.css'
@@ -24,29 +25,39 @@ export function ExtractionSection({ project }: { project: Project }) {
   const [loadingMore, setLoadingMore] = useState(false)
   const busy = useRef(false)
   const mounted = useRef(true)
+  const reads = useRef({ lifetime: 0, refresh: 0, more: 0, page: 0 })
   const unresolvedRequest = useRef<{ request_id: string; project_version: number; output_language: string } | null>(null)
   const processing = runs.some(run => run.status === 'processing')
   const incomplete = !project.summary.trim() || !project.personal_contribution.trim()
   const fixtureMismatch = config?.provider === 'fixture' && config.demo_project && Object.entries(config.demo_project).some(([key, value]) => project[key as keyof Project] !== value)
   const fetchState = useCallback(() => {
+    const scope = reads.current
+    const lifetime = scope.lifetime
+    const request = ++scope.refresh
+    const page = ++scope.page
+    const current = () => mounted.current && scope.lifetime === lifetime && scope.refresh === request
     return Promise.all([
         api<ExtractionConfig>('/me/extraction-config'),
         api<ExtractionPage>(`/me/projects/${project.id}/extractions`),
         api<ExtractionPage>(`/me/projects/${project.id}/extractions?status=succeeded&limit=1`),
       ]).then(([settings, result, successful]) => {
-      if (!mounted.current) return
+      if (!current()) return
       if (result.items.some(run => run.request_id === unresolvedRequest.current?.request_id)) {
         unresolvedRequest.current = null
         setError('')
       }
-      setConfig(settings); setRuns([...result.items, ...successful.items.filter(run => !result.items.some(item => item.id === run.id))]); setNextOffset(result.next_offset)
+      setConfig(settings)
+      setRuns(current => mergeExtractionRuns(current, mergeExtractionRuns(result.items, successful.items)))
+      if (scope.page === page) setNextOffset(result.next_offset)
       setLoaded(true); setLoadError(false)
-    }, () => { if (mounted.current) setLoadError(true) })
+    }, () => { if (current()) setLoadError(true) })
   }, [project.id])
   useEffect(() => {
+    const scope = reads.current
+    ++scope.lifetime
     mounted.current = true
     void fetchState()
-    return () => { mounted.current = false }
+    return () => { mounted.current = false; ++scope.lifetime; ++scope.refresh; ++scope.more }
   }, [fetchState])
   useEffect(() => {
     if (!processing) return
@@ -56,7 +67,7 @@ export function ExtractionSection({ project }: { project: Project }) {
       try {
         const result = await api<ExtractionPage>(`/me/projects/${project.id}/extractions`)
         if (active) {
-          setRuns(current => [...result.items, ...current.filter(run => !result.items.some(item => item.id === run.id))])
+          setRuns(current => mergeExtractionRuns(current, result.items))
           setLoadError(false)
         }
       } catch { if (active) setLoadError(true) }
@@ -68,6 +79,8 @@ export function ExtractionSection({ project }: { project: Project }) {
 
   async function start() {
     if (busy.current || processing || !config || incomplete || fixtureMismatch) return
+    const lifetime = reads.current.lifetime
+    const current = () => mounted.current && reads.current.lifetime === lifetime
     busy.current = true; setPending(true); setError('')
     const body = unresolvedRequest.current ?? { request_id: crypto.randomUUID(), project_version: project.version, output_language: i18n.resolvedLanguage === 'ru' ? 'ru' : 'en' }
     unresolvedRequest.current = body
@@ -77,15 +90,16 @@ export function ExtractionSection({ project }: { project: Project }) {
         // Backend inference is capped at 300s; leave room for DB/proxy round trips.
         timeoutMs: 350000,
       })
+      if (!current()) return
       unresolvedRequest.current = null
-      if (mounted.current) setRuns(current => [result, ...current.filter(run => run.id !== result.id)])
+      setRuns(current => mergeExtractionRuns(current, [result]))
     } catch (error) {
-      if (!mounted.current) return
+      if (!current()) return
       const code = error instanceof ApiError ? error.code : 'service_unavailable'
       setError(code)
       if (code !== 'service_unavailable') unresolvedRequest.current = null
       if (code === 'unauthenticated') setRecovery(true)
-    } finally { busy.current = false; if (mounted.current) setPending(false) }
+    } finally { if (current()) { busy.current = false; setPending(false) } }
   }
   async function createDemo() {
     if (busy.current || !config?.demo_project) return
@@ -101,13 +115,19 @@ export function ExtractionSection({ project }: { project: Project }) {
   }
   async function loadMore() {
     if (nextOffset === null || loadingMore) return
+    const scope = reads.current
+    const lifetime = scope.lifetime
+    const request = ++scope.more
+    const page = ++scope.page
+    const current = () => mounted.current && scope.lifetime === lifetime && scope.more === request
     setLoadingMore(true)
     try {
       const result = await api<ExtractionPage>(`/me/projects/${project.id}/extractions?offset=${nextOffset}`)
-      setRuns(current => [...current, ...result.items.filter(run => !current.some(item => item.id === run.id))])
-      setNextOffset(result.next_offset)
-    } catch { setLoadError(true) }
-    finally { setLoadingMore(false) }
+      if (!current()) return
+      setRuns(current => mergeExtractionRuns(current, result.items))
+      if (scope.page === page) setNextOffset(result.next_offset)
+    } catch { if (current()) setLoadError(true) }
+    finally { if (current()) setLoadingMore(false) }
   }
   return <section className="extraction-section" aria-labelledby="extraction-heading">
     <header className="extraction-heading"><h2 id="extraction-heading">{t('title')}</h2><p>{t('intro')}</p></header>

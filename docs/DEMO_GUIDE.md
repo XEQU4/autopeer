@@ -4,6 +4,13 @@ Use a fresh synthetic demo account. Do not use an owner’s personal account or
 present synthetic credentials as a shared login. The eight vacancies are fictional.
 AI proposes; only explicit user review makes a self-reported skill eligible for matching.
 
+For a new installation, follow [first-time Windows setup](WINDOWS_SETUP.md).
+Instructions completed; clean-machine execution not yet validated.
+
+Known operating limits: unsaved recovery state is memory-only; reload/navigation
+or account changes can discard it. The [Phase 11D concurrency-related 503](PHASE11D_REVIEW.md)
+remains unresolved and is not classified as merely a harness issue.
+
 ## Start from your configured Windows checkout
 
 Docker Desktop must be running with Linux containers. Keep the existing `.env`,
@@ -76,6 +83,10 @@ review; **Review current source → Save and confirm** restores eligibility one 
 at a time. A failed save must retain its input/state; retry explicitly.
 
 ## Explicit prerecorded fixture option
+
+For a fresh checkout without Ollama, use the complete
+[fixture-only startup](WINDOWS_SETUP.md#fixture-only-startup); do not run start-demo.ps1.
+The command below switches an already running stack.
 
 Choose this mode openly before demonstrating it. Use a separate fresh demo account
 so earlier confirmed skills do not inflate the owner-wide comparison.

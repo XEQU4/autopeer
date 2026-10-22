@@ -6,7 +6,7 @@ type AuthContextValue = {
   user: User | null
   refresh: () => Promise<void>
   establish: (user: User) => void
-  updateProfile: (profile: Profile) => void
+  updateProfile: (ownerId: string, profile: Profile) => void
   logout: () => Promise<void>
 }
 export const AuthContext = createContext<AuthContextValue | null>(null)

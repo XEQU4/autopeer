@@ -1,5 +1,6 @@
 import re
 from typing import Annotated, Literal
+from uuid import UUID
 
 from email_validator import EmailNotValidError, validate_email
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
@@ -103,6 +104,11 @@ class ProjectValues(BaseModel):
         if self.start_month and self.end_month and self.end_month < self.start_month:
             raise ValueError("reversed_dates")
         return self
+
+
+class ProjectCreate(ProjectValues):
+    # Existing API clients may create unkeyed drafts. The UI always supplies a key.
+    request_id: UUID | None = Field(default=None, strict=False)
 
 
 class ProjectPatch(BaseModel):

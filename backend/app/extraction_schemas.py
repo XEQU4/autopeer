@@ -81,6 +81,7 @@ class SuggestionOut(SkillSuggestion):
 
 class RunOut(StrictModel):
     id: str
+    creation_order: int
     request_id: str
     project_id: str
     project_version: int

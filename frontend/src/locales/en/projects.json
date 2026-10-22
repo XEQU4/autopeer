@@ -73,6 +73,16 @@
     "title": "Replace your unsaved text?",
     "description": "This will replace the text in this editor with the latest saved draft. Your unsaved changes will be discarded."
   },
+  "creation": {
+    "retry": "Recover submitted draft",
+    "uncertain": "We couldn’t confirm whether your submitted draft was saved. Recover that submission before saving further changes.",
+    "newer": "Your later edits are still here. After recovery, they will open in the project editor as unsaved changes.",
+    "recovered": "The submitted draft was recovered. Your later changes are still unsaved. Review them, then save this project.",
+    "leaveTitle": "Leave draft recovery?",
+    "leave": "A project may already have been saved. Leaving discards this recovery attempt and your unsaved edits. Check your projects before creating another draft.",
+    "leaveAction": "Leave recovery",
+    "logout": "A project may already have been saved. Log out and discard this recovery attempt and your unsaved edits? Check your projects before creating another draft."
+  },
   "session": {
     "pending": "Signing in…",
     "title": "Sign in to continue",
@@ -103,6 +113,8 @@
     "request_failed": "The request could not be completed. Try again.",
     "project_not_found": "This draft is unavailable. It may have been deleted or belong to another account.",
     "project_conflict": "This project was saved elsewhere. Your text is still here; the newer saved draft has not been overwritten. You can copy your edits before loading the saved version.",
+    "project_creation_conflict": "This creation request was already used with different content. No project was overwritten. Your input is still here; copy any needed edits and check your projects before starting again.",
+    "project_creation_deleted": "The draft from this submission was deleted. It has not been recreated. Your input is still here; copy any needed text before leaving this form.",
     "unauthenticated": "Your session ended. Sign in again to continue; your input is still here.",
     "untrusted_origin": "Open AutoPeer at its configured local address to save changes.",
     "unexpected_field": "This field cannot be changed.",

@@ -6,10 +6,11 @@ The [five inspected screenshots](docs/demo-evidence/README.md) are included in
 source control. Other `tmp/` artifacts, raw QA responses and the 12-second
 fixture-revisit video remain local-only; they are not available after cloning.
 The historical design-reference PDF under `docs/references/` is also local-only.
-Application behavior and the Phase 08 limitations below are unchanged. Phase 08
-test results are historical; they were not rerun for this documentation checkpoint.
+Phase 08 results remain historical. The current checkpoint adds the Phase 10 audit
+and Phase 11A–11E reliability fixes; their reports record the checks actually run.
+See [Phase 11F checkpoint review](docs/PHASE11F_REVIEW.md).
 
-Current deliverable: **Phase 08 — integrated local demo verification**, in English
+Integrated demo baseline: **Phase 08 — integrated local demo verification**, in English
 and Russian. **Ready with stated limitations:** the fresh-account journey reached
 a persistent saved vacancy, but the first live result omitted Python and required
 manual recovery. All eight vacancies are fictional; self-confirmed skills are not
@@ -72,6 +73,11 @@ not block the public landing. Motion setup failure leaves explanations readable.
 
 
 ## Start with Docker Desktop
+
+For a new Windows checkout, follow the complete [first-time setup](docs/WINDOWS_SETUP.md),
+including dedicated runtime/model acquisition or the independent fixture-only path.
+**Instructions completed; clean-machine execution not yet validated.** The commands
+below are app startup for an already prepared checkout.
 
 Prerequisites: Windows 11, Git, and Docker Desktop running with Linux containers.
 The first build needs internet access to download images and locked dependencies.
@@ -496,52 +502,34 @@ Locale is the only app value persisted in localStorage. Accounts, profiles,
 sessions, private drafts and extraction snapshots/results are stored in SQLite.
 Immutable suggestions remain separate from persisted user-confirmed skill claims.
 
-## Source control
+## Source control and current limitations
 
-Local Git was initialized on `main`. There are no commits, staged files or remotes.
-`.env`, tooling, dependencies, build artifacts, logs and databases are ignored.
-The GitHub connector verified account **XEQU4**; this does not authenticate a local
-Git client. `gh` was unavailable, so CLI authentication could not be checked.
-No repository was created and nothing was pushed.
-
-In this checkout, `.git` was created under the sandbox account. Normal-user Git
-reports "dubious ownership"; changing directory ownership was denied by Windows.
-The audit used a per-command exception for this exact path and did not change
-global settings. To trust this local repository for normal Git/VS Code use:
+The existing private repository is [XEQU4/autopeer](https://github.com/XEQU4/autopeer),
+with branch `main` and `origin` pointing there. Phase 09 committed the original
+demo checkpoint; Phase 11F checkpoints the Phase 10 audit and Phase 11A–11E fixes.
+Do not create a replacement repository. Verify the current checkout with:
 
 ```powershell
-git config --global --add safe.directory D:/MyProjects/MyOwnProjects/autopeer
-git status --short
+git status
+git log -1
+git remote -v
 ```
 
-This optional command adds only this repository, not a wildcard trust exception.
+For this original sandbox-owned checkout only, if Git reports dubious ownership,
+use a per-command exception for its known path, for example:
+`git -c safe.directory=D:/MyProjects/MyOwnProjects/autopeer status`.
+A normal new clone does not need this exception.
 
-Next local setup command, if GitHub CLI is not installed:
+Skill review, deterministic matching and saved jobs are implemented. Integrated
+verification was performed in Phase 08; it is not a future feature gate. Historical
+phase sections above describe their own earlier state, not the current app.
+Original PRDs and their broader future modules remain unchanged.
 
-```powershell
-winget install --id GitHub.cli --exact
-```
-
-Open a new terminal, then authenticate and verify the account:
-
-```powershell
-gh auth login --hostname github.com --web --git-protocol https
-gh auth status
-gh api user --jq .login
-```
-
-After owner review and an initial local commit, if the verified account is XEQU4
-and the intended repository does not already exist, the private-repository command is:
-
-```powershell
-gh repo create XEQU4/autopeer --private --source . --remote origin
-```
-
-This command was **not run**. It does not include a push. If that repository already
-exists, inspect its actual remote URL and contents before connecting it.
-
-This deliverable stops after Phase 07B. Bookmark persistence, AC-03 ownership and
-AC-06 freshness checks are documented in the Phase 07B review; Phase 07A comparison
-and earlier source-review checks remain covered. Known Phase 05B extraction defects
-remain open. The next step is the final integrated FLOW-01 review, not a claim of
-full MVP acceptance from these feature checks.
+Known limits remain: live Python/FastAPI omissions and misleading tutorial
+questions; manual recovery does not repair model accuracy; all eight vacancies
+are fictional and fixture results are explicitly prerecorded. Unsaved recovery
+state is memory-only and can be lost on reload, leaving the form or account change.
+**The Phase 11D concurrency-related 503 observation remains unresolved**, not
+classified as merely a harness issue. See [Phase 11D](docs/PHASE11D_REVIEW.md) and
+the [current audit resolution references](docs/audit/PHASE10_AUDIT.md).
+Fresh-machine execution and broader accessibility/device testing remain unvalidated.

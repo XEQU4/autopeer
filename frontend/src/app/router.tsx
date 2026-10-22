@@ -6,6 +6,7 @@ import { AuthPage } from '@/features/auth/AuthPage'
 import { ProfilePage } from '@/features/profile/ProfilePage'
 import { WorkspacePage } from '@/features/workspace/WorkspacePage'
 import { NewProjectPage, ProjectsPage, SavedProjectPage } from '@/features/projects/ProjectPages'
+import { ProjectDraftRoutes } from '@/features/projects/ProjectDraftRoutes'
 import '@/styles/account.css'
 import '@/features/projects/projects.css'
 import { NotFoundPage } from '@/features/shell/NotFoundPage'
@@ -30,10 +31,12 @@ export const router = createBrowserRouter([
         { path: '/app/saved-jobs', element: <SavedJobsPage /> },
         { path: '/app/jobs/:jobId', element: <JobDetailPage /> },
         { path: '/app/profile', element: <ProfilePage key="profile" /> },
-        { path: '/app/projects', element: <ProjectsPage /> },
-        { path: '/app/projects/new', element: <NewProjectPage /> },
-        { path: '/app/projects/:id', element: <SavedProjectPage /> },
-        { path: '/app/projects/:id/edit', element: <SavedProjectPage edit /> },
+        { element: <ProjectDraftRoutes />, children: [
+          { path: '/app/projects', element: <ProjectsPage /> },
+          { path: '/app/projects/new', element: <NewProjectPage /> },
+          { path: '/app/projects/:id', element: <SavedProjectPage /> },
+          { path: '/app/projects/:id/edit', element: <SavedProjectPage edit /> },
+        ] },
       ] },
       { path: '*', element: <NotFoundPage /> },
     ],

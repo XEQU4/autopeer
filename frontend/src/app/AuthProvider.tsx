@@ -41,7 +41,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setUser(next)
       setStatus('authenticated')
     },
-    updateProfile(profile) { setUser(previous => previous ? { ...previous, profile } : null) },
+    updateProfile(ownerId, profile) { setUser(previous => previous?.id === ownerId ? { ...previous, profile } : previous) },
     async logout() {
       try { await api('/auth/logout', { method: 'POST' }) }
       catch (error) {

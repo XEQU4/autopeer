@@ -1,5 +1,12 @@
 # Integrated MVP verification — Phase 08
 
+Historical results below retain their original date, migration and test counts.
+Later audit findings and Phase 11A–11E fixes are indexed in
+[Phase 11F](PHASE11F_REVIEW.md); none of the Phase 08 results were rerun for that
+documentation checkpoint. The Phase 11D concurrency-related 503 remains unresolved.
+Fresh-machine setup instructions are complete, but clean-machine execution is not
+yet validated. Current operation is documented in [Windows setup](WINDOWS_SETUP.md).
+
 Evidence portability note (Phase 09): only the five selected Phase 08 PNGs in
 `docs/demo-evidence/` are included in this repository. Paths marked local-only
 refer to ignored artifacts on the original workstation, unavailable after cloning.

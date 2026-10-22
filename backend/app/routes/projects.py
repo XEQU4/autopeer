@@ -1,3 +1,4 @@
+import hashlib
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, Response
@@ -5,8 +6,8 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import ValidationError
 from sqlalchemy import delete, select, update
 
-from app.models import Project, timestamp
-from app.schemas import ProjectOut, ProjectPage, ProjectPatch, ProjectValues
+from app.models import Project, ProjectCreationRequest, timestamp
+from app.schemas import ProjectCreate, ProjectOut, ProjectPage, ProjectPatch, ProjectValues
 from app.services.auth import CurrentUser, Database
 
 router = APIRouter(prefix="/api/me/projects", tags=["projects"])
@@ -41,12 +42,57 @@ def list_projects(
 
 
 @router.post("", response_model=ProjectOut, status_code=201)
-def create_project(data: ProjectValues, user: CurrentUser, db: Database):
+def create_project(data: ProjectCreate, user: CurrentUser, db: Database, response: Response):
     owner_id = user.id
     # End the authentication read transaction before taking SQLite's write lock.
     db.rollback()
-    project = Project(owner_user_id=owner_id, **data.model_dump())
+    values = data.model_dump(exclude={"request_id"})
+    if data.request_id is None:
+        project = Project(owner_user_id=owner_id, **values)
+        db.add(project)
+        db.commit()
+        return project
+
+    request_id = str(data.request_id)
+    digest = hashlib.sha256(data.model_dump_json(exclude={"request_id"}).encode()).hexdigest()
+    # As in review/extraction writes, acquire SQLite's write lock before reading.
+    # This no-op also locks when there is no receipt yet; uniqueness is enforced below.
+    db.execute(
+        update(ProjectCreationRequest)
+        .where(
+            ProjectCreationRequest.owner_user_id == owner_id,
+            ProjectCreationRequest.request_id == request_id,
+        )
+        .values(request_id=ProjectCreationRequest.request_id)
+    )
+    previous = db.scalar(
+        select(ProjectCreationRequest).where(
+            ProjectCreationRequest.owner_user_id == owner_id,
+            ProjectCreationRequest.request_id == request_id,
+        )
+    )
+    if previous is not None:
+        if previous.payload_digest != digest:
+            raise HTTPException(409, detail="project_creation_conflict")
+        if previous.project_id is None:
+            raise HTTPException(410, detail="project_creation_deleted")
+        # Return current values, never reapply the original snapshot over later edits.
+        result = ProjectOut.model_validate(owned_project(db, owner_id, previous.project_id))
+        db.rollback()
+        response.status_code = 200
+        return result
+
+    project = Project(owner_user_id=owner_id, **values)
     db.add(project)
+    db.flush()
+    db.add(
+        ProjectCreationRequest(
+            owner_user_id=owner_id,
+            request_id=request_id,
+            payload_digest=digest,
+            project_id=project.id,
+        )
+    )
     db.commit()
     return project
 

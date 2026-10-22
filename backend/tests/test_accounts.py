@@ -51,6 +51,7 @@ def save_profile(client, name="Alice"):
 def test_clean_migration_and_registration_transaction(client, application):
     assert set(inspect(application.state.engine).get_table_names()) == {
         "extraction_runs",
+        "extraction_run_orders",
         "skill_suggestions",
         "skill_reviews",
         "skill_identities",
@@ -61,6 +62,7 @@ def test_clean_migration_and_registration_transaction(client, application):
         "profiles",
         "sessions",
         "projects",
+        "project_creation_requests",
         "alembic_version",
     }
     response = register(client, " Alice@EXAMPLE.com ")

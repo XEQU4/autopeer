@@ -11,6 +11,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    event,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -78,12 +79,27 @@ class Project(Base):
     updated_at: Mapped[int] = mapped_column(Integer, default=timestamp)
 
 
+class ProjectCreationRequest(Base):
+    __tablename__ = "project_creation_requests"
+    __table_args__ = (
+        UniqueConstraint("owner_user_id", "request_id", name="uq_project_creation_request"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    owner_user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    request_id: Mapped[str] = mapped_column(String(36))
+    payload_digest: Mapped[str] = mapped_column(String(64))
+    # Keep the receipt as a tombstone so a delayed retry cannot recreate a deleted draft.
+    project_id: Mapped[str | None] = mapped_column(
+        ForeignKey("projects.id", ondelete="SET NULL")
+    )
+
+
 class ExtractionRun(Base):
     __tablename__ = "extraction_runs"
     __table_args__ = (
         UniqueConstraint("owner_user_id", "request_id", name="uq_run_owner_request"),
         CheckConstraint("status IN ('processing', 'succeeded', 'failed')", name="ck_run_status"),
-        Index("ix_run_project_created", "project_id", "created_at", "id"),
+        Index("ix_run_project_owner_status", "project_id", "owner_user_id", "status"),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     owner_user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
@@ -102,6 +118,28 @@ class ExtractionRun(Base):
     created_at: Mapped[int] = mapped_column(Integer, default=timestamp)
     deadline_at: Mapped[int] = mapped_column(Integer)
     finished_at: Mapped[int | None] = mapped_column(Integer)
+    ordering: Mapped["ExtractionRunOrder"] = relationship(lazy="joined", viewonly=True)
+
+    @property
+    def creation_order(self) -> int:
+        return self.ordering.creation_order
+
+
+class ExtractionRunOrder(Base):
+    __tablename__ = "extraction_run_orders"
+    __table_args__ = (
+        UniqueConstraint("run_id", name="uq_extraction_run_order"),
+        {"sqlite_autoincrement": True},
+    )
+    creation_order: Mapped[int] = mapped_column(Integer, primary_key=True)
+    run_id: Mapped[str] = mapped_column(ForeignKey("extraction_runs.id", ondelete="CASCADE"))
+
+
+@event.listens_for(ExtractionRun, "after_insert")
+def allocate_extraction_order(_mapper, connection, run):
+    # The same transaction persists both rows before inference. SQLite allocates a
+    # unique, increasing integer even across concurrent writers and deleted runs.
+    connection.execute(ExtractionRunOrder.__table__.insert().values(run_id=run.id))
 
 
 class SkillSuggestion(Base):

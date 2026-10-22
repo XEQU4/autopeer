@@ -323,7 +323,8 @@ def test_upgrade_preserves_accounts_projects_reviews_extractions(tmp_path):
     url = f"sqlite:///{(tmp_path / 'upgrade.db').as_posix()}"
     config = Config("alembic.ini")
     config.attributes["database_url"] = url
-    command.upgrade(config, "0004_skill_reviews")
+    # Seed through the current writer, then remove only later additive schema.
+    command.upgrade(config, "head")
     settings = Settings(_env_file=None, database_url=url, llm_provider="fixture")
     with TestClient(create_app(settings), headers=ORIGIN) as old:
         project = setup_project(old)
@@ -331,6 +332,7 @@ def test_upgrade_preserves_accounts_projects_reviews_extractions(tmp_path):
         run = start(old, project).json()
         claim = decide(old, project, "confirm", suggestion=run["suggestions"][0]).json()
         cookie = old.cookies
+        command.downgrade(config, "0004_skill_reviews")
     command.upgrade(config, "head")
     app = create_app(settings)
     with Session(app.state.engine) as db:

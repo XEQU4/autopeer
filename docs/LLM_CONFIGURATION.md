@@ -1,4 +1,4 @@
-# Local extraction configuration — Phase 05
+# Local extraction configuration
 
 AutoPeer implements **ollama** (local inference) and **fixture** (prerecorded,
 sample-bound output). Gemini settings are retained but the adapter is not implemented:
@@ -30,6 +30,10 @@ Remote Ollama model metadata is rejected. Gemini/cloud flags never enable remote
 
 ## Launch and provider selection
 
+For a new checkout use [first-time Windows setup](WINDOWS_SETUP.md), including
+explicit runtime/model provisioning and a fixture-only path independent of Ollama.
+Routine commands below assume provisioning is complete.
+
 From PowerShell, with Docker Desktop running:
 
 ```powershell
@@ -58,17 +62,18 @@ No volume removal is needed.
 
 The owner selected a separate AutoPeer installation. Its runtime is in
 `.tools/ollama` and its independent model cache in `.tools/ollama-models` (both ignored).
-These are copies of the already-installed files, not links; no model was downloaded.
+Historically these were copies of already-installed files, not links; no model was
+downloaded in that phase. New installations require the explicit provisioning above.
 There is no runtime dependency on iz2. The startup script binds only to
 127.0.0.1:11435, uses process-local settings, reuses an answering instance and never
 stops another process. Logs and the startup PID record stay in AutoPeer's ignored tmp.
 ExecutionPolicy Bypass applies only to the script process, not the machine policy.
-On another checkout, supply an existing runtime/cache with -Executable and -Models;
-the script intentionally does not install or download anything.
+The helper accepts existing paths via -Executable and -Models, but start-demo.ps1
+uses the default dedicated paths above. The scripts never install or download.
 
 ## Inspect Ollama without modifying it
 
-On Windows, when the Ollama CLI is on PATH:
+On Windows, without requiring the Ollama CLI on PATH:
 
 ```powershell
 (Invoke-RestMethod 'http://127.0.0.1:11435/api/tags').models.name
@@ -83,7 +88,8 @@ docker compose exec -T api .venv/bin/python -c "import httpx2; from app.core.con
 If the configured model is missing, select an **actually listed** model by changing
 only `OLLAMA_MODEL=<exact installed name>` in the existing server configuration,
 then run `docker compose up -d --force-recreate api`. No alternative is chosen
-automatically. Do not download models, restart Ollama, or modify iz2 to run this app.
+automatically. Model acquisition is a deliberate first-time provisioning step, never an automatic
+startup action. Do not modify iz2.
 
 The initial Phase 05 blockage was a stopped portable Ollama installation. The focused
 fix restored live inference using the separate AutoPeer copy of Ollama 0.40.0 and
@@ -170,5 +176,13 @@ suggestions, including when inference is still in progress.
 
 The local deployment supports one API process. Startup marks leftover processing runs
 failed/interrupted; read endpoints also expire runs beyond their stored deadline.
-Refresh loads persisted status instead of starting inference. No job platform or
-approved skill claims exist. Confirm/Edit/Remove belongs to a separate Phase 06 task.
+Refresh loads persisted status instead of starting inference. Explicit confirm/edit/remove
+and manual skill entry are implemented; self-confirmed claims remain separate from AI
+suggestions. Deterministic job matching uses eligible reviewed claims, and saved jobs
+persist per owner. See [current demo guide](DEMO_GUIDE.md).
+
+Live omissions and misleading clarification questions remain known limitations.
+Recovery of unsaved edits is memory-only across same-account reauthentication; it
+does not survive every reload/navigation/account change. The Phase 11D concurrency-
+related 503 observation remains unresolved; it is not dismissed as a harness issue.
+See [the ordering review](PHASE11D_REVIEW.md).

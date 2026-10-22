@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Plus } from 'lucide-react'
@@ -8,6 +8,7 @@ import { ProjectList } from './ProjectList'
 import { ProjectForm } from './ProjectForm'
 import { ProjectDetail } from './ProjectDetail'
 import type { Project } from './types'
+import { CreationRecoveryContext } from './creation-recovery-context'
 
 export function ProjectsPage() {
   const { t } = useTranslation('projects')
@@ -25,15 +26,18 @@ export function SavedProjectPage({ edit = false }: { edit?: boolean }) {
 }
 function LoadProject({ id, edit, onRetry }: { id: string; edit: boolean; onRetry: () => void }) {
   const { t } = useTranslation('projects')
-  const [project, setProject] = useState<Project | null>(null)
+  const creationRecovery = useContext(CreationRecoveryContext)
+  const [recovered] = useState(() => edit && creationRecovery?.draft?.project.id === id ? creationRecovery.draft : null)
+  const [project, setProject] = useState<Project | null>(recovered?.project ?? null)
   const [error, setError] = useState('')
   useEffect(() => {
+    if (recovered) return
     let active = true
     void api<Project>(`/me/projects/${encodeURIComponent(id)}`).then(value => { if (active) setProject(value) }, error => { if (active) setError(error instanceof ApiError ? error.code : 'service_unavailable') })
     return () => { active = false }
-  }, [id])
+  }, [id, recovered])
   if (error) return <div className="account-status"><h1>{t(error === 'project_not_found' ? 'notFound' : 'loadFailed')}</h1><p role="alert">{t(error === 'project_not_found' ? 'errors.project_not_found' : 'errors.load')}</p><div className="form-actions">{error !== 'project_not_found' && <Button variant="outline" onClick={onRetry}>{t('retry')}</Button>}<Link to="/app/projects">{t('back')}</Link></div></div>
   if (!project) return <p role="status">{t('loading')}</p>
-  if (edit) return <div className="project-editor"><header className="project-heading"><p className="eyebrow">{t('privateDraft')}</p><h1>{t('editTitle')}</h1><p className="project-hint">{t('formIntro')}</p></header><ProjectForm project={project} /></div>
+  if (edit) return <div className="project-editor"><header className="project-heading"><p className="eyebrow">{t('privateDraft')}</p><h1>{t('editTitle')}</h1><p className="project-hint">{t('formIntro')}</p></header><ProjectForm project={project} recoveredValues={recovered?.values} /></div>
   return <ProjectDetail project={project} />
 }

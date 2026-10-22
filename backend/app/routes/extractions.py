@@ -13,7 +13,7 @@ from app.extraction_schemas import (
     SuggestionOut,
     normalized_name,
 )
-from app.models import ExtractionRun, Project, SkillSuggestion, timestamp
+from app.models import ExtractionRun, ExtractionRunOrder, Project, SkillSuggestion, timestamp
 from app.routes.projects import owned_project
 from app.services import llm
 from app.services.auth import CurrentUser, Database
@@ -116,12 +116,13 @@ def list_extractions(
     project = owned_project(db, owner_id, project_id)
     runs = db.scalars(
         select(ExtractionRun)
+        .join(ExtractionRunOrder)
         .where(
             ExtractionRun.project_id == project_id,
             ExtractionRun.owner_user_id == owner_id,
             *([ExtractionRun.status == status] if status else []),
         )
-        .order_by(ExtractionRun.created_at.desc(), ExtractionRun.id.desc())
+        .order_by(ExtractionRunOrder.creation_order.desc())
         .offset(offset)
         .limit(limit + 1)
     ).all()

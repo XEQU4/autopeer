@@ -64,7 +64,11 @@
     "work": "Work preference (optional)",
     "save": "Save changes",
     "saved": "Your changes are saved.",
-    "edit": "Edit profile"
+    "edit": "Edit profile",
+    "sessionEnded": "Your session ended. Your edits are still in this form. Sign in to the same account, then save again.",
+    "signIn": "Sign in again",
+    "recoveryDescription": "Sign in to the same account to continue. Your edits stay in this form while it remains open.",
+    "sessionRecovered": "You’re signed in again. Your edits are still here. Choose “{{action}}” to save them."
   },
   "workspace": {
     "title": "Your workspace",

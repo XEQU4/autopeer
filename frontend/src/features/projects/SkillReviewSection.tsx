@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Check, Clock3, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
+import { useAuth } from '@/app/auth-context'
 import { Button } from '@/components/ui/button'
 import { api, ApiError } from '@/lib/api'
 import { ExtractionResult } from './ExtractionResult'
@@ -11,10 +12,21 @@ import type { ExtractionRun, Suggestion } from './extraction-types'
 import type { ReviewAction, ReviewPage, ReviewTarget, ReviewValues, SkillReview } from './review-types'
 import './review.css'
 
-export function SkillReviewSection({ project, runs, historyControl }: { project: Project; runs: ExtractionRun[]; historyControl: ReactNode }) {
+type ReviewProps = { project: Project; runs: ExtractionRun[]; historyControl: ReactNode }
+type LoadError = { code: string; afterSave: boolean }
+
+export function SkillReviewSection(props: ReviewProps) {
+  const { user } = useAuth()
+  // Private data, editors and request identities belong to exactly one context.
+  return <ReviewSession key={`${user?.id ?? ''}:${props.project.id}`} {...props} />
+}
+
+function ReviewSession({ project, runs, historyControl }: ReviewProps) {
   const { t, i18n } = useTranslation(['review', 'extraction', 'projects'])
   const [data, setData] = useState<ReviewPage | null>(null)
-  const [error, setError] = useState('')
+  const [loadError, setLoadError] = useState<LoadError | null>(null)
+  const [mutationError, setMutationError] = useState('')
+  const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState<{ skill: string; decision: SkillReview['decision'] } | null>(null)
   const [pending, setPending] = useState(false)
   const [recovery, setRecovery] = useState(false)
@@ -22,27 +34,66 @@ export function SkillReviewSection({ project, runs, historyControl }: { project:
   const busy = useRef(false)
   const status = useRef<HTMLParagraphElement>(null)
   const lastRequest = useRef<{ signature: string; request_id: string } | null>(null)
-  const mounted = useRef(true)
-  const load = useCallback(() => {
-    return api<ReviewPage>(`/me/projects/${project.id}/skill-reviews`, { redirectOnUnauthorized: false }).then(result => {
-      if (mounted.current) setData(result)
-    }, failure => {
-      if (mounted.current) {
+  const requests = useRef({ mounted: false, lifetime: 0, generation: 0 })
+  useEffect(() => {
+    const scope = requests.current
+    scope.mounted = true
+    ++scope.lifetime
+    return () => {
+      scope.mounted = false
+      ++scope.lifetime
+      ++scope.generation
+    }
+  }, [])
+  const load = useCallback(async (afterSave = false) => {
+    // Only the acknowledged mutation may reconcile while controls are pending.
+    // Changes to runs during a write are covered by that subsequent fresh read.
+    const scope = requests.current
+    if (!scope.mounted || busy.current && !afterSave) return
+    const epoch = scope.lifetime
+    const request = ++scope.generation
+    const current = () => scope.mounted && epoch === scope.lifetime && request === scope.generation
+    setLoading(true)
+    try {
+      const result = await api<ReviewPage>(`/me/projects/${project.id}/skill-reviews`, { redirectOnUnauthorized: false })
+      if (current()) {
+        setData(result)
+        setLoadError(null)
+      }
+    } catch (failure) {
+      if (current()) {
         const code = failure instanceof ApiError ? failure.code : 'service_unavailable'
-        setError(code)
+        setLoadError(previous => ({ code, afterSave: afterSave || Boolean(previous?.afterSave) }))
         if (code === 'unauthenticated') setRecovery(true)
       }
-    })
+    } finally {
+      if (current()) setLoading(false)
+    }
   }, [project.id])
   useEffect(() => {
-    mounted.current = true
-    void load()
-    return () => { mounted.current = false }
-  }, [load, runs])
+    // Schedule the subscription's initial read so effect setup itself doesn't
+    // render loading state. Cancel a superseded setup, including StrictMode's
+    // replay, before it can start a request or supersede a mutation's read.
+    if (busy.current) return
+    const scope = requests.current
+    const generation = ++scope.generation
+    let active = true
+    queueMicrotask(() => {
+      if (active && scope.mounted && generation === scope.generation) void load()
+    })
+    return () => { active = false }
+  }, [load, runs, project.version])
 
   async function act(action: ReviewAction, target: ReviewTarget, values?: ReviewValues) {
-    if (busy.current) return false
-    busy.current = true; setPending(true); setError(''); setMessage(null)
+    const scope = requests.current
+    if (!scope.mounted || busy.current) return false
+    const epoch = scope.lifetime
+    const current = () => scope.mounted && epoch === scope.lifetime
+    busy.current = true
+    ++scope.generation
+    setLoading(false)
+    setPending(true); setMutationError(''); setMessage(null)
+    setLoadError(previous => previous ? { ...previous, afterSave: false } : null)
     const payload = { action, project_version: project.version, expected_revision: target.review?.revision ?? 0,
       ...(target.review ? { review_id: target.review.id } : target.suggestion ? { suggestion_id: target.suggestion.id } : {}), ...values }
     const signature = JSON.stringify(payload)
@@ -51,27 +102,43 @@ export function SkillReviewSection({ project, runs, historyControl }: { project:
       const saved = await api<SkillReview>(`/me/projects/${project.id}/skill-reviews`, {
         method: 'POST', body: { ...payload, request_id: lastRequest.current.request_id }, redirectOnUnauthorized: false,
       })
-      if (!mounted.current) return true
+      if (!current()) return false
+      ++scope.generation
       lastRequest.current = null
       setData(current => ({ items: [...(current?.items ?? []).filter(item => item.id !== saved.id), saved],
         suggestion_reviews: { ...current?.suggestion_reviews, ...(target.suggestion ? { [target.suggestion.id]: saved.id } : {}) } }))
       setMessage({ skill: saved.canonical_skill, decision: saved.decision })
-      await load()
+      // The POST establishes the save even if this authoritative refresh fails.
+      await load(true)
+      if (!current()) return false
       if (!editor) status.current?.focus()
       return true
     } catch (failure) {
+      if (!current()) return false
       const code = failure instanceof ApiError ? failure.code : 'service_unavailable'
-      setError(code)
+      setMutationError(code)
       if (code === 'unauthenticated') setRecovery(true)
       return false
-    } finally { busy.current = false; if (mounted.current) setPending(false) }
+    } finally {
+      if (current()) {
+        ++scope.generation
+        busy.current = false
+        setPending(false)
+        setLoading(false)
+      }
+    }
   }
   function edit(action: ReviewAction, target: ReviewTarget) {
-    setError(''); setMessage(null); setEditor({ action, target })
+    setMessage(null); setEditor({ action, target })
   }
-  const errorView = error && <div className="project-notice" role="alert"><p className="field-error">{t(`errors.${error}`, { defaultValue: t('errors.request_failed') })}</p>
-    {error === 'unauthenticated' ? <Button type="button" variant="outline" onClick={() => setRecovery(true)}>{t('signIn')}</Button> : <Button type="button" variant="outline" onClick={() => void load()}>{t('reloadDecisions')}</Button>}
-  </div>
+  const errorView = <>
+    {loadError && <div className="project-notice" role="alert" data-review-error="load"><p className="field-error">{t(loadError.afterSave ? 'loadErrors.savedRefreshFailed' : loadError.code === 'unauthenticated' ? 'loadErrors.unauthenticated' : 'loadErrors.request_failed')}</p>
+      <Button type="button" variant="outline" disabled={pending} onClick={() => loadError.code === 'unauthenticated' ? setRecovery(true) : void load()}>{t(loadError.code === 'unauthenticated' ? 'signIn' : 'reloadDecisions')}</Button>
+    </div>}
+    {mutationError && <div className="project-notice" role="alert" data-review-error="mutation"><p className="field-error">{t(`errors.${mutationError}`, { defaultValue: t('errors.request_failed') })}</p>
+      <Button type="button" variant="outline" disabled={pending} onClick={() => mutationError === 'unauthenticated' ? setRecovery(true) : void load()}>{t(mutationError === 'unauthenticated' ? 'signIn' : 'reloadDecisions')}</Button>
+    </div>}
+  </>
   const latest = runs.find(run => run.status === 'succeeded')
   const earlier = runs.filter(run => run.id !== latest?.id && run.id !== runs[0]?.id)
   const reviews = data?.items ?? []
@@ -125,11 +192,11 @@ export function SkillReviewSection({ project, runs, historyControl }: { project:
       {buttons({ suggestion, run }, run.stale)}
     </article>
   }
-  return <div className="skill-review">
+  return <div className="skill-review" aria-busy={loading || pending}>
     <p role="status" aria-live="polite" tabIndex={-1} ref={status} className="review-save-status">{message ? t('saved', { skill: message.skill, decision: t(`decisions.${message.decision}`) }) : pending ? t('saving') : ''}</p>
     {!editor && errorView}
     <section className="review-area" aria-labelledby="suggestions-heading"><header className="review-area-heading"><div><h2 id="suggestions-heading">{t('suggestions')}</h2><p>{t('intro')}</p></div><Button variant="outline" disabled={pending} onClick={() => edit('manual', {})}><Plus aria-hidden="true" />{t('add')}</Button></header>
-      {!data && <p>{t('loading')}</p>}
+      {loading && !data && <p role="status">{t('loading')}</p>}
       {data && <>
         {runs[0] && runs[0].id !== latest?.id && <ExtractionResult run={runs[0]} />}
         {latest ? <ExtractionResult run={{ ...latest, stale: latest.project_version !== project.version }} renderSuggestion={suggestionCard} /> : !runs.length && <p>{t('noAnalysis')}</p>}
@@ -144,7 +211,10 @@ export function SkillReviewSection({ project, runs, historyControl }: { project:
       {earlier.length ? earlier.map(run => <details className="extraction-snapshot" key={run.id}><summary>{savedDate(run.created_at, i18n.resolvedLanguage ?? 'en')} · {t('sourceVersion', { version: run.project_version })}</summary><ExtractionResult run={{ ...run, stale: run.project_version !== project.version }} historical /></details>) : <p>{t('noHistory')}</p>}
       {historyControl}
     </details>
-    {editor && <SkillReviewEditor project={project} {...editor} busy={pending} error={errorView} saveStatus={status} onCancel={() => { setEditor(null); setError('') }} onSaved={() => { setEditor(null); setError('') }} onSave={values => act(editor.action, editor.target, values)} />}
-    {recovery && <SessionRecovery onClose={() => setRecovery(false)} onRecovered={() => setError('')} />}
+    {editor && <SkillReviewEditor project={project} {...editor} busy={pending} error={errorView} saveStatus={status} onCancel={() => setEditor(null)} onSaved={() => setEditor(null)} onSave={values => act(editor.action, editor.target, values)} />}
+    {recovery && <SessionRecovery onClose={() => setRecovery(false)} onRecovered={() => {
+      setMutationError(previous => previous === 'unauthenticated' ? 'retry_after_sign_in' : previous)
+      void load()
+    }} />}
   </div>
 }

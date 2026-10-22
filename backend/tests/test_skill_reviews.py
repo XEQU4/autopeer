@@ -296,13 +296,16 @@ def test_upgrade_preserves_account_project_extraction_and_session(tmp_path):
     url = f"sqlite:///{(tmp_path / 'upgrade.db').as_posix()}"
     config = Config("alembic.ini")
     config.attributes["database_url"] = url
-    command.upgrade(config, "0003_extractions")
+    # The current extraction writer requires its additive order table; seed valid
+    # evidence first, then exercise the upgrade from the original predecessor.
+    command.upgrade(config, "head")
     settings = Settings(_env_file=None, database_url=url, llm_provider="fixture")
     with TestClient(create_app(settings), headers=ORIGIN) as old:
         project = setup_project(old)
         account = old.get("/api/auth/me").json()
         run = start(old, project).json()
         cookies = old.cookies
+        command.downgrade(config, "0003_extractions")
     command.upgrade(config, "head")
     with TestClient(create_app(settings), headers=ORIGIN, cookies=cookies) as upgraded:
         assert upgraded.get("/api/auth/me").json() == account

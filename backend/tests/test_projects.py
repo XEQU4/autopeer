@@ -43,6 +43,7 @@ def test_title_only_and_separate_authored_fields(client, application):
         assert read[key] == value
     assert set(inspect(application.state.engine).get_table_names()) == {
         "extraction_runs",
+        "extraction_run_orders",
         "skill_suggestions",
         "skill_reviews",
         "skill_identities",
@@ -54,6 +55,7 @@ def test_title_only_and_separate_authored_fields(client, application):
         "sessions",
         "alembic_version",
         "projects",
+        "project_creation_requests",
     }
 
 

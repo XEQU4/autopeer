@@ -32,6 +32,7 @@ export type ExtractionRun = {
   error_code: string | null
   stale: boolean
   created_at: number
+  creation_order: number
   finished_at: number | null
   deadline_at: number
   suggestions: Suggestion[]
