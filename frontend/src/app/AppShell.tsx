@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { selectLanguage } from '@/i18n'
 import { useAuth, useLandingEntry } from './auth-context'
+import { WorkspaceNavigation } from './WorkspaceNavigation'
 
 export function AppShell() {
   const { t, i18n } = useTranslation(['common', 'landing', 'account', 'projects', 'jobs'])
@@ -78,13 +79,18 @@ export function AppShell() {
     return () => { cancelled = true }
   }, [pathname, hash, isLanding])
 
+  const languageSwitcher = <div className="language-switcher" role="group" aria-label={t('language')}>
+    <button type="button" lang="en" aria-pressed={i18n.resolvedLanguage === 'en'} onClick={() => selectLanguage('en')}>{t('languageNames.en')}</button>
+    <button type="button" lang="ru" aria-pressed={i18n.resolvedLanguage === 'ru'} onClick={() => selectLanguage('ru')}>{t('languageNames.ru')}</button>
+  </div>
+
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">{t('skip')}</a>
-      <header className={`site-header${isLanding ? ' landing-header' : ' account-header'}`}>
+      <header className={`site-header${isLanding ? ' landing-header' : ' account-header'}${!isLanding && user ? ' workspace-header' : ''}`}>
         <div className="container header-inner">
           <NavLink className="wordmark" to="/" aria-label={t('homeLabel')}>{t('brand')}</NavLink>
-          <nav aria-label={t('navLabel')}>
+          {!isLanding && user ? <WorkspaceNavigation key={`${user.id}:${pathname}`} onboardingCompleted={user.profile.onboarding_completed} loggingOut={loggingOut} onLogout={() => void signOut()} languageSwitcher={languageSwitcher} /> : <nav aria-label={t('navLabel')}>
             {isLanding ? (
               <>
                 <a href="#how-it-works" onClick={followSection}>{t('landing:nav.how')}</a>
@@ -98,21 +104,11 @@ export function AppShell() {
               </>
             ) : (
               <>
-                {user ? <>
-                  <NavLink end to="/app">{t('account:nav.workspace')}</NavLink>
-                  {user.profile.onboarding_completed && <NavLink to="/app/projects">{t('projects:title')}</NavLink>}
-                  {user.profile.onboarding_completed && <NavLink to="/app/jobs">{t('jobs:nav')}</NavLink>}
-                  {user.profile.onboarding_completed && <NavLink to="/app/saved-jobs">{t('jobs:bookmarks.nav')}</NavLink>}
-                  {user.profile.onboarding_completed && <NavLink to="/app/profile">{t('account:nav.profile')}</NavLink>}
-                  <button className="account-nav-logout" type="button" disabled={loggingOut} onClick={() => void signOut()}>{t(loggingOut ? 'account:nav.loggingOut' : 'account:nav.logout')}</button>
-                </> : <NavLink end to="/">{t('account:nav.home')}</NavLink>}
+                <NavLink end to="/">{t('account:nav.home')}</NavLink>
               </>
             )}
-          </nav>
-          <div className="language-switcher" role="group" aria-label={t('language')}>
-            <button type="button" lang="en" aria-pressed={i18n.resolvedLanguage === 'en'} onClick={() => selectLanguage('en')}>{t('languageNames.en')}</button>
-            <button type="button" lang="ru" aria-pressed={i18n.resolvedLanguage === 'ru'} onClick={() => selectLanguage('ru')}>{t('languageNames.ru')}</button>
-          </div>
+          </nav>}
+          {(isLanding || !user) && languageSwitcher}
         </div>
         {logoutFailed && <p className="container account-nav-error" role="alert">{t('account:errors.service_unavailable')}</p>}
       </header>

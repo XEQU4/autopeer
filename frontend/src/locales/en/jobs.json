@@ -150,6 +150,7 @@
     "full_time": "Full time"
   },
   "comparison": "Requirements and your evidence",
+  "comparisonSummary": "Comparison at a glance",
   "jumpToComparison": "Jump to comparison",
   "refresh": "Refresh comparison",
   "notFoundNote": "Not found means no supporting information was provided; it does not prove that you lack the skill."

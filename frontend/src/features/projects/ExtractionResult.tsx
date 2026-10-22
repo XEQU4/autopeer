@@ -5,11 +5,11 @@ import { Clock3, MessageCircleQuestion } from 'lucide-react'
 import type { ExtractionRun, Suggestion } from './extraction-types'
 import { savedDate } from './types'
 
-export function ExtractionResult({ run, renderSuggestion, historical = false }: { run: ExtractionRun; renderSuggestion?: (suggestion: Suggestion, run: ExtractionRun) => ReactNode; historical?: boolean }) {
+export function ExtractionResult({ run, renderSuggestion, historical = false, compact = false }: { run: ExtractionRun; renderSuggestion?: (suggestion: Suggestion, run: ExtractionRun) => ReactNode; historical?: boolean; compact?: boolean }) {
   const { t, i18n } = useTranslation(['extraction', 'projects', 'review'])
   return <article className="extraction-run" aria-labelledby={`run-${run.id}`}>
-    <header className="extraction-run-heading"><h3 id={`run-${run.id}`}>{t('runTitle', { version: run.project_version })}</h3><p className="project-hint">{savedDate(run.created_at, i18n.resolvedLanguage ?? 'en')} · {t(`languages.${run.output_language}`)}</p></header>
-    {run.provider === 'fixture' && <p className="extraction-disclosure">{t('fixture')}</p>}
+    {!compact && <header className="extraction-run-heading"><h3 id={`run-${run.id}`}>{t('runTitle', { version: run.project_version })}</h3><p className="project-hint">{savedDate(run.created_at, i18n.resolvedLanguage ?? 'en')} · {t(`languages.${run.output_language}`)}</p></header>}
+    {!compact && run.provider === 'fixture' && <p className="extraction-disclosure">{t('fixture')}</p>}
     {historical && <p className="project-hint">{t('review:historical')}</p>}
     {run.stale && <div className="extraction-stale"><p>{t('stale')}</p><button type="button" className="project-text-link" onClick={() => window.location.reload()}>{t('refreshProject')}</button></div>}
     {run.status === 'processing' && <p role="status" className="extraction-status"><Clock3 aria-hidden="true" />{t('processing')}</p>}
@@ -25,6 +25,6 @@ export function ExtractionResult({ run, renderSuggestion, historical = false }: 
         <p className="project-hint">{suggestion.confidence_note}</p>
       </article>)}</div>
     </>}
-    <details className="extraction-snapshot"><summary>{t('review:analysisDetails')}</summary><p className="project-hint">{run.provider} · {run.model ?? run.requested_model} · {run.prompt_version}</p><p className="project-hint">{t('review:runId')}: {run.id}</p><h4>{t('snapshot', { version: run.project_version })}</h4><dl>{(['title', 'summary', 'personal_role', 'personal_contribution'] as const).map(field => <div key={field}><dt>{t(`projects:fields.${field}`)}</dt><dd className="project-authored">{run.input_snapshot[field] || t('projects:notAdded')}</dd></div>)}</dl></details>
+    <details className="extraction-snapshot"><summary>{t('review:analysisDetails')}</summary>{compact && <header className="extraction-run-heading"><h3 id={`run-${run.id}`}>{t('runTitle', { version: run.project_version })}</h3><p className="project-hint">{savedDate(run.created_at, i18n.resolvedLanguage ?? 'en')} · {t(`languages.${run.output_language}`)}</p>{run.provider === 'fixture' && <p className="extraction-disclosure">{t('fixture')}</p>}</header>}<p className="project-hint">{run.provider} · {run.model ?? run.requested_model} · {run.prompt_version}</p><p className="project-hint">{t('review:runId')}: {run.id}</p><h4>{t('snapshot', { version: run.project_version })}</h4><dl>{(['title', 'summary', 'personal_role', 'personal_contribution'] as const).map(field => <div key={field}><dt>{t(`projects:fields.${field}`)}</dt><dd className="project-authored">{run.input_snapshot[field] || t('projects:notAdded')}</dd></div>)}</dl></details>
   </article>
 }

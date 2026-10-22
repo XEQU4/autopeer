@@ -130,10 +130,17 @@ export function ExtractionSection({ project }: { project: Project }) {
     finally { if (current()) setLoadingMore(false) }
   }
   return <section className="extraction-section" aria-labelledby="extraction-heading">
-    <header className="extraction-heading"><h2 id="extraction-heading">{t('title')}</h2><p>{t('intro')}</p></header>
+    <header className="extraction-heading"><h2 id="extraction-heading">{t('title')}</h2></header>
     {loadError && <div className="project-notice"><p role="alert">{t('errors.load')}</p><Button variant="outline" onClick={() => void fetchState()}>{t('checkStatus')}</Button></div>}
     {!loaded && !loadError && <p role="status">{t('loading')}</p>}
-    {config && <div className="extraction-controls">
+      {(pending || processing) && <p role="status">{t('processing')}</p>}
+      {error && <div role="alert" className="project-notice"><p className="field-error">{t(`errors.${error}`, { defaultValue: t('errors.request_failed') })}</p>
+        {error === 'unauthenticated' && <Button variant="outline" onClick={() => setRecovery(true)}>{t('signIn')}</Button>}
+        {['project_conflict', 'idempotency_conflict'].includes(error) && <Button variant="outline" onClick={() => window.location.reload()}>{t('refreshProject')}</Button>}
+        {error === 'service_unavailable' && <Button variant="outline" onClick={() => void fetchState()}>{t('checkStatus')}</Button>}
+      </div>}
+
+    <SkillReviewSection project={project} runs={runs} analysisReady={loaded && !loadError} analysisControl={<details className="extraction-snapshot analysis-controls" open={!runs.length || undefined}><summary>{t('controls')}</summary>{config && <div className="extraction-controls">
       <p className={config.provider === 'fixture' ? 'extraction-disclosure' : 'project-hint'}>{t(config.provider === 'fixture' ? 'fixture' : config.provider === 'ollama' ? 'local' : 'errors.unsupported_provider')}</p>
       {incomplete && <p>{t('incomplete')}</p>}
       {fixtureMismatch && <p>{t('fixtureMismatch')}</p>}
@@ -143,14 +150,8 @@ export function ExtractionSection({ project }: { project: Project }) {
         <Link to={`/app/projects/${project.id}/edit`}>{t('editProject')}</Link>
         {fixtureMismatch && <Button variant="outline" disabled={pending || creating} onClick={() => void createDemo()}>{t(creating ? 'creatingDemo' : 'createDemo')}</Button>}
       </div>
-      {(pending || processing) && <p role="status">{t('processing')}</p>}
-      {error && <div role="alert" className="project-notice"><p className="field-error">{t(`errors.${error}`, { defaultValue: t('errors.request_failed') })}</p>
-        {error === 'unauthenticated' && <Button variant="outline" onClick={() => setRecovery(true)}>{t('signIn')}</Button>}
-        {['project_conflict', 'idempotency_conflict'].includes(error) && <Button variant="outline" onClick={() => window.location.reload()}>{t('refreshProject')}</Button>}
-        {error === 'service_unavailable' && <Button variant="outline" onClick={() => void fetchState()}>{t('checkStatus')}</Button>}
-      </div>}
-    </div>}
-    <SkillReviewSection project={project} runs={runs} historyControl={nextOffset !== null && <Button variant="outline" disabled={loadingMore} onClick={() => void loadMore()}>{t(loadingMore ? 'loading' : 'older')}</Button>} />
+
+    </div>}</details>} historyControl={nextOffset !== null && <Button variant="outline" disabled={loadingMore} onClick={() => void loadMore()}>{t(loadingMore ? 'loading' : 'older')}</Button>} />
     {recovery && <SessionRecovery onClose={() => setRecovery(false)} onRecovered={() => setError('')} />}
   </section>
 }

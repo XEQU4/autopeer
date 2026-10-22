@@ -48,18 +48,19 @@ fixture output is live. Matching/manual review/bookmarks work without inference.
 
    | Field | Value |
    | --- | --- |
-   | Project title | Authentication-log analysis |
-   | What did you build? | Our team built a tool for examining authentication logs. |
-   | Your role | Python developer |
-   | What did you personally do? | I wrote Python scripts to parse authentication logs. I implemented an HTTP health endpoint using FastAPI. My teammate configured Docker. |
+   | Project title | Authentication log API — demo |
+   | What did you build? | Our team built an API for inspecting authentication logs. |
+   | Your role | Backend developer |
+   | What did you personally do? | I wrote Python scripts to parse authentication logs and implemented HTTP endpoints with FastAPI. My teammate configured Docker. |
 
 3. **1:30–2:30 — Suggest skills.** Wait for the actual result. Show its supporting
    excerpts and Analysis details (provider/model/input version). Confirm supported
    personal work, edit incorrect descriptions with an authored explanation, and
    remove unsupported suggestions. Do not confirm the teammate’s Docker work.
    If Python or FastAPI is omitted, choose **Add a skill manually**, select
-   Programming language or Framework / library respectively, and enter the exact
-   corresponding personal-use sentence above. **Add and confirm** is explicit;
+   Programming language or Framework / library respectively, and enter a
+   truthful personal-use explanation, for example “I wrote Python scripts to parse
+   authentication logs.” for Python. **Add and confirm** is explicit;
    the manual origin remains visible. Do not rerun until an impressive answer appears.
 4. **2:30–3:30 — Compare job requirements → Python Backend Intern.** Explain the
    fictional employer, Astana location and sample preparation date. With current
@@ -69,7 +70,13 @@ fixture output is live. Matching/manual review/bookmarks work without inference.
 5. **3:30–4:30 — Save job → Saved jobs → refresh.** Log out/in and return to Saved
    jobs. The bookmark remains. **Remove from saved** removes only the bookmark.
    Click the logo: authenticated landing actions open the workspace. Switch to
-   Русский and try mobile **Перейти к сравнению**; original project text stays unchanged.
+   Русский and use **Меню → Сохранённые** on mobile. In job detail, try
+   **Перейти к сравнению**; original project text stays unchanged.
+
+The [final local readiness pass](FINAL_DEMO_READINESS.md) exercised the sample
+above on the normal stack with one live extraction: FastAPI only, no questions;
+Python was manually added. The bookmark survived refresh and logout/login.
+This is separate from the historical Phase 08 input/result below.
 
 The first Phase 08 live run actually returned **FastAPI only, no questions**.
 Python was added manually. That is a demonstrated recovery path, not an accuracy

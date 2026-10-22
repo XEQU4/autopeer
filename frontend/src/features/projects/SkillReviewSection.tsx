@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Check, Clock3, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
 import { useAuth } from '@/app/auth-context'
@@ -12,7 +13,7 @@ import type { ExtractionRun, Suggestion } from './extraction-types'
 import type { ReviewAction, ReviewPage, ReviewTarget, ReviewValues, SkillReview } from './review-types'
 import './review.css'
 
-type ReviewProps = { project: Project; runs: ExtractionRun[]; historyControl: ReactNode }
+type ReviewProps = { project: Project; runs: ExtractionRun[]; historyControl: ReactNode; analysisControl: ReactNode; analysisReady: boolean }
 type LoadError = { code: string; afterSave: boolean }
 
 export function SkillReviewSection(props: ReviewProps) {
@@ -21,8 +22,8 @@ export function SkillReviewSection(props: ReviewProps) {
   return <ReviewSession key={`${user?.id ?? ''}:${props.project.id}`} {...props} />
 }
 
-function ReviewSession({ project, runs, historyControl }: ReviewProps) {
-  const { t, i18n } = useTranslation(['review', 'extraction', 'projects'])
+function ReviewSession({ project, runs, historyControl, analysisControl, analysisReady }: ReviewProps) {
+  const { t, i18n } = useTranslation(['review', 'extraction', 'projects', 'jobs'])
   const [data, setData] = useState<ReviewPage | null>(null)
   const [loadError, setLoadError] = useState<LoadError | null>(null)
   const [mutationError, setMutationError] = useState('')
@@ -146,6 +147,12 @@ function ReviewSession({ project, runs, historyControl }: ReviewProps) {
   const rejected = reviews.filter(item => item.decision === 'rejected' || item.decision === 'removed')
   const visiblePending = new Set(latest?.suggestions.map(suggestion => data?.suggestion_reviews[suggestion.id]))
   const restored = reviews.filter(item => item.decision === 'pending' && !visiblePending.has(item.id))
+  const unreviewed = latest?.suggestions.filter(item => !data?.suggestion_reviews[item.id]) ?? []
+  const sourceOutdated = latest && latest.project_version !== project.version
+  const awaiting = reviews.filter(item => item.decision === 'pending' && !item.needs_source_review).length + (sourceOutdated ? 0 : unreviewed.length)
+  const currentConfirmed = confirmed.filter(item => !item.needs_source_review).length
+  const needsSource = reviews.filter(item => ['pending', 'confirmed'].includes(item.decision) && item.needs_source_review).length + (sourceOutdated ? unreviewed.length : 0)
+  const countsReady = data && analysisReady && !loading && !loadError && !pending
 
   function buttons(target: ReviewTarget, stale: boolean) {
     const decision = target.review?.decision ?? 'pending'
@@ -161,7 +168,7 @@ function ReviewSession({ project, runs, historyControl }: ReviewProps) {
   function reviewCard(review: SkillReview) {
     const target = { review, run: review.original_run ?? undefined }
     return <article className="suggestion-card review-card" key={review.id} id={`review-${review.id}`}>
-      <header><h4>{review.canonical_skill}</h4><p className="project-hint">{t(`extraction:categories.${review.category}`)}</p></header>
+      <header><h3>{review.canonical_skill}</h3><p className="project-hint">{t(`extraction:categories.${review.category}`)}</p></header>
       <p className={review.decision === 'confirmed' ? 'extraction-status review-confirmed' : 'extraction-status'}>{review.decision === 'confirmed' ? <Check aria-hidden="true" /> : <Clock3 aria-hidden="true" />}{t(`decisions.${review.decision}`)}</p>
       <p className="project-hint">{t(review.origin === 'manual' ? 'manualOrigin' : review.personal_use ? 'correctedOrigin' : 'aiOrigin')} · {t('selfReported')}</p>
       {review.original_run?.provider === 'fixture' && <p className="extraction-disclosure">{t('extraction:fixture')}</p>}
@@ -181,11 +188,12 @@ function ReviewSession({ project, runs, historyControl }: ReviewProps) {
   }
   function suggestionCard(suggestion: Suggestion, run: ExtractionRun) {
     const review = reviews.find(item => item.id === data?.suggestion_reviews[suggestion.id])
-    if (review) return <p className="review-existing" key={suggestion.id}>{suggestion.canonical_skill} — {t(`decisions.${review.decision}`)}{review.canonical_skill !== suggestion.canonical_skill && ` → ${review.canonical_skill}`}</p>
+    if (review) return null
     return <article className="suggestion-card" key={suggestion.id}>
-      <header><h4>{suggestion.canonical_skill}</h4><p className="project-hint">{t(`extraction:categories.${suggestion.category}`)}</p></header>
+      <header><h3>{suggestion.canonical_skill}</h3><p className="project-hint">{t(`extraction:categories.${suggestion.category}`)}</p></header>
       <p className="extraction-status"><Clock3 aria-hidden="true" />{t('decisions.pending')}</p>
       <p className="project-hint">{t('suggestedOrigin')} · {t('sourceVersion', { version: run.project_version })}</p>
+      {run.provider === 'fixture' && <p className="extraction-disclosure">{t('extraction:fixture')}</p>}
       <p className="project-authored">{suggestion.usage_context}</p><div><p className="suggestion-source-label">{t('extraction:source')}</p><blockquote>{suggestion.source_excerpt}</blockquote></div>
       <p className="project-hint">{suggestion.confidence_note}</p>
       {run.stale && <p className="field-error">{t('staleSuggestion')}</p>}
@@ -193,13 +201,25 @@ function ReviewSession({ project, runs, historyControl }: ReviewProps) {
     </article>
   }
   return <div className="skill-review" aria-busy={loading || pending}>
+    <section className="review-overview" aria-labelledby="review-overview-heading">
+      <div><h2 id="review-overview-heading">{t('overview.title')}</h2>
+        {countsReady ? <dl className="review-counts">
+          <div><dt>{t('overview.awaiting')}</dt><dd>{new Intl.NumberFormat(i18n.resolvedLanguage).format(awaiting)}</dd></div>
+          <div><dt>{t('overview.current')}</dt><dd>{new Intl.NumberFormat(i18n.resolvedLanguage).format(currentConfirmed)}</dd></div>
+          <div><dt>{t('needsSourceReview')}</dt><dd>{new Intl.NumberFormat(i18n.resolvedLanguage).format(needsSource)}</dd></div>
+        </dl> : <p className="project-hint">{t(loadError || !analysisReady ? 'overview.unavailable' : 'loading')}</p>}
+      </div>
+      <div className="review-next"><Button asChild><Link to="/app/jobs">{t('jobs:compareAction')}</Link></Button><p className="project-hint">{t('overview.matching')}</p></div>
+    </section>
     <p role="status" aria-live="polite" tabIndex={-1} ref={status} className="review-save-status">{message ? t('saved', { skill: message.skill, decision: t(`decisions.${message.decision}`) }) : pending ? t('saving') : ''}</p>
     {!editor && errorView}
+    {analysisControl}
     <section className="review-area" aria-labelledby="suggestions-heading"><header className="review-area-heading"><div><h2 id="suggestions-heading">{t('suggestions')}</h2><p>{t('intro')}</p></div><Button variant="outline" disabled={pending} onClick={() => edit('manual', {})}><Plus aria-hidden="true" />{t('add')}</Button></header>
       {loading && !data && <p role="status">{t('loading')}</p>}
       {data && <>
         {runs[0] && runs[0].id !== latest?.id && <ExtractionResult run={runs[0]} />}
-        {latest ? <ExtractionResult run={{ ...latest, stale: latest.project_version !== project.version }} renderSuggestion={suggestionCard} /> : !runs.length && <p>{t('noAnalysis')}</p>}
+        {latest ? <ExtractionResult compact run={{ ...latest, stale: latest.project_version !== project.version }} renderSuggestion={suggestionCard} /> : !runs.length && <p>{t('noAnalysis')}</p>}
+        {!unreviewed.length && !reviews.some(item => item.decision === 'pending') && <p className="project-hint">{t('overview.noPending')}</p>}
         <div className="suggestion-list">{[...restored, ...reviews.filter(item => item.decision === 'pending' && visiblePending.has(item.id))].map(reviewCard)}</div>
       </>}
     </section>

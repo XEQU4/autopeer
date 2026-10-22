@@ -39,16 +39,17 @@ export function ProjectDetail({ project }: { project: Project }) {
       {returnPath && <Link className="project-text-link" to={returnPath}>{t('jobs:backToComparison')}</Link>}
     </div>
     <header className="project-detail-heading"><div className="project-meta"><span>{t('privateDraft')}</span>{project.kind && <span>{t(`kinds.${project.kind}`)}</span>}</div><h1>{project.title}</h1><p className="project-hint">{t('lastSaved', { date: savedDate(project.updated_at, language) })}</p>
-      <div className="form-actions"><Button asChild><Link to={`/app/projects/${project.id}/edit`}><Pencil aria-hidden="true" />{t('edit')}</Link></Button><Button variant="outline" className="project-delete" onClick={() => { setError(''); setConfirm(true) }}><Trash2 aria-hidden="true" />{t('delete.action')}</Button></div>
+      <div className="form-actions project-detail-actions"><Button asChild><Link to="/app/jobs">{t('jobs:compareAction')}</Link></Button><Link className="project-text-link" to={`/app/projects/${project.id}/edit`}><Pencil aria-hidden="true" />{t('edit')}</Link><button type="button" className="project-text-link project-delete" onClick={() => { setError(''); setConfirm(true) }}><Trash2 aria-hidden="true" />{t('delete.action')}</button></div>
       {(location.state as { savedVersion?: number } | null)?.savedVersion === project.version && <p role="status" className="save-success"><Check aria-hidden="true" />{t('saved')}</p>}
     </header>
-    <section className="project-detail-section"><h2>{t('fields.summary')}</h2><p className="project-authored">{project.summary || t('notAdded')}</p></section>
+    <div className="project-source-grid">
     <section className="project-detail-section project-personal"><h2>{t('fields.personal_contribution')}</h2><p className="project-authored">{project.personal_contribution || t('notAdded')}</p></section>
+    <section className="project-detail-section"><h2>{t('fields.summary')}</h2><p className="project-authored">{project.summary || t('notAdded')}</p></section>
+    </div>
     <dl className="project-facts"><div><dt>{t('fields.personal_role')}</dt><dd>{project.personal_role || t('notAdded')}</dd></div>
       {(project.start_month || project.end_month || project.ongoing) && <div><dt>{t('period')}</dt><dd>{project.start_month ? month(project.start_month) : t('unspecified')} — {project.ongoing ? t('fields.ongoing') : project.end_month ? month(project.end_month) : t('unspecified')}</dd></div>}
     </dl>
     <ExtractionSection key={project.id} project={project} />
-    <Link className="project-text-link" to="/app/jobs">{t('jobs:compareAction')}</Link>
     {confirm && <ProjectDialog title={t('delete.title', { title: project.title })} busy={pending} onCancel={() => setConfirm(false)}><p>{t('delete.description')}</p>
       {error && <div role="alert"><p className="field-error">{t(`errors.${error}`, { defaultValue: t('errors.request_failed') })}</p>{error === 'unauthenticated' && <Button variant="outline" onClick={() => setRecovery(true)}>{t('session.action')}</Button>}</div>}
       <div className="form-actions"><Button variant="outline" data-dialog-cancel disabled={pending} onClick={() => setConfirm(false)}>{t('cancel')}</Button><Button className="project-destructive" disabled={pending} onClick={() => void remove()}>{t(pending ? 'delete.pending' : 'delete.action')}</Button></div>

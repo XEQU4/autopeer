@@ -1,4 +1,27 @@
 .skill-review, .review-area { display: grid; gap: var(--space-24); min-width: 0; }
+.review-overview { display: grid; gap: var(--space-24); padding: var(--card-padding); background: var(--surface); border-block: 2px solid var(--primary); }
+.review-overview h2 { font-size: var(--size-24); }
+.review-counts { display: grid; gap: var(--space-16); margin: var(--space-24) 0 0; }
+.review-counts > div { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-16); }
+.review-counts dt { color: var(--muted-foreground); }
+.review-counts dd { font-size: var(--size-32); line-height: var(--heading-line-height); margin: 0; }
+.review-next { display: grid; gap: var(--space-16); align-content: start; }
+.review-next [data-slot="button"] { width: 100%; white-space: normal; }
+.analysis-controls { border-bottom: 1px solid var(--border); padding-bottom: var(--space-8); }
+.analysis-controls .extraction-controls { padding-block: var(--space-16); }
+.skill-review > .review-area { align-content: start; }
+.skill-review .suggestion-list:empty { display: none; }
+@media (min-width: 1024px) {
+  .skill-review { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-32); }
+  .skill-review > * { grid-column: 1 / -1; }
+  .skill-review > [aria-labelledby="suggestions-heading"] { grid-column: 1; }
+  .skill-review > [aria-labelledby="confirmed-heading"] { grid-column: 2; }
+  .skill-review .suggestion-list { grid-template-columns: minmax(0, 1fr); }
+  .review-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-48); }
+  .review-counts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .review-counts > div { flex-direction: column; align-items: start; justify-content: start; gap: var(--space-8); }
+  .review-counts dd { order: -1; }
+}
 .review-area { border-top: 1px solid var(--border); padding-top: var(--space-32); }
 .review-area h2 { font-size: var(--size-24); line-height: var(--heading-line-height); }
 .review-area-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--space-24); }
@@ -14,6 +37,7 @@
 .review-original blockquote { margin: 0; padding: var(--space-16); background: var(--background); border-left: 2px solid var(--brand-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
 .review-history > details { border-bottom: 1px solid var(--border); padding-block: var(--space-16); }
 .review-card { align-content: start; }
+.skill-review .suggestion-card h3 { font-size: var(--size-24); line-height: var(--heading-line-height); overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .review-actions, .review-area-heading { display: grid; }
   .review-actions > button, .review-area-heading > button { width: 100%; }

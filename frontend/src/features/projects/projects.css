@@ -1,4 +1,12 @@
 .project-page, .project-editor { min-width: 0; }
+.project-source-grid { display: grid; gap: var(--space-24); }
+.project-detail-actions { margin-top: var(--space-16); }
+.project-detail-actions .project-text-link { gap: var(--space-8); }
+.project-detail-actions .project-delete { margin-left: auto; }
+.project-source-grid .project-detail-section { padding-block: var(--space-24); }
+@media (min-width: 1024px) {
+  .project-source-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-48); }
+}
 .project-page h1, .project-editor h1 { font-size: var(--size-32); line-height: var(--heading-line-height); overflow-wrap: anywhere; }
 .project-editor { max-width: 800px; margin-inline: auto; }
 .project-heading { display: grid; gap: var(--space-16); padding-bottom: var(--space-32); }
@@ -26,7 +34,7 @@
 .project-excerpt { overflow-wrap: anywhere; max-width: 800px; }
 .project-text-link { display: inline-flex; align-items: center; min-height: var(--control-height); color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
 .project-empty-action { margin-top: var(--space-24); }
-.project-detail-heading { display: grid; gap: var(--space-24); padding-block: var(--space-24) var(--space-32); }
+.project-detail-heading { display: grid; gap: var(--space-8); padding-block: var(--space-24) var(--space-32); }
 .project-detail-section { display: grid; gap: var(--space-16); border-top: 1px solid var(--border); padding-block: var(--space-32); }
 .project-detail-section h2 { font-size: var(--size-24); line-height: var(--heading-line-height); }
 .project-detail-section.project-personal { border-top-color: var(--primary); }

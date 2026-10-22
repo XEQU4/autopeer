@@ -70,5 +70,6 @@
     "project_not_found": "This project is no longer available.",
     "untrusted_origin": "Open AutoPeer at its configured local address to request suggestions.",
     "validation_error": "The extraction request was not valid. Reload the saved project and try again."
-  }
+  },
+  "controls": "Suggest skills / analysis settings"
 }

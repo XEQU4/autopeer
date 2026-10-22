@@ -2,6 +2,7 @@
   "brand": "AutoPeer",
   "skip": "Перейти к содержимому",
   "navLabel": "Основная навигация",
+  "navigation": { "toggle": "Меню", "open": "Открыть меню", "close": "Закрыть меню" },
   "homeLabel": "Главная AutoPeer",
   "language": "Язык интерфейса",
   "languageNames": {

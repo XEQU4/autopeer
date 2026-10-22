@@ -70,5 +70,13 @@
     "project_not_found": "This project is no longer available.",
     "review_not_found": "This saved decision is no longer available.",
     "suggestion_not_found": "This suggestion is no longer available."
+  },
+  "overview": {
+    "title": "Review in this project",
+    "awaiting": "Awaiting review",
+    "current": "Current confirmed skills",
+    "matching": "Browse jobs at any stage. Matching uses current confirmed evidence from all your projects; pending suggestions do not count.",
+    "unavailable": "Review totals are not available yet. You can still browse jobs.",
+    "noPending": "No suggestions awaiting review."
   }
 }
