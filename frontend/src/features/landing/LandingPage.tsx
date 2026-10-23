@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText, Quote } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Quote } from 'lucide-react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router'
@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/button'
 import { useLandingEntry } from '@/app/auth-context'
 import { ContributionExample } from './components/ContributionExample'
 import { useLandingMotion } from './useLandingMotion'
+import { useEvidenceStory } from './useEvidenceStory'
+import { HeroExample } from './components/HeroExample'
 import './landing.css'
 
 function LandingEntryAction() {
@@ -32,11 +34,14 @@ function LandingEntryAction() {
 export function LandingPage() {
   const { t } = useTranslation('landing')
   const root = useRef<HTMLDivElement>(null)
+  const hero = useRef<HTMLElement>(null)
   useLandingMotion(root)
+  useEvidenceStory(hero, 'hero')
   return (
     <div className="landing" ref={root}>
-      <section className="landing-hero" aria-labelledby="landing-title">
+      <section className="landing-hero" ref={hero} aria-labelledby="landing-title">
         <p className="hero-kicker"><span className="accent-rule" aria-hidden="true" />{t('hero.audience')}<span className="hero-index" aria-hidden="true">AP / 01</span></p>
+        <div className="hero-composition"><div className="hero-message">
         <h1 id="landing-title"><span data-hero-title>{t('art.heroFirst')}</span><span className="headline-emphasis" data-hero-title>{t('art.heroSecond')}</span></h1>
         <div className="hero-support">
           <p>{t('hero.description')}</p>
@@ -44,12 +49,7 @@ export function LandingPage() {
             <LandingEntryAction />
           </div>
         </div>
-        <div className="hero-journey" aria-label={t('art.journeyLabel')}>
-          <svg className="journey-line" viewBox="0 0 1200 260" preserveAspectRatio="none" fill="none" aria-hidden="true"><path data-hero-line pathLength="1" d="M0 130H420Q460 130 460 90V70Q460 30 510 30H640Q690 30 690 80V170Q690 220 740 220H1000Q1040 220 1040 180V130H1200" /></svg>
-          <div className="journey-source" data-hero-object><div className="graphic-caption"><span>01 / {t('art.project')}</span><FileText aria-hidden="true" /></div><p>{t('example.projectTitle')}</p><div className="paper-lines" aria-hidden="true"><i /><i /><i /></div><span className="source-signature">{t('art.yourWords')}</span></div>
-          <div className="journey-skill" data-hero-object><span className="graphic-caption">02 / {t('art.skill')}</span><span className="hero-python">Python<span aria-hidden="true">↗</span></span><span>{t('example.awaitingReview')}</span></div>
-          <div className="journey-opportunity" data-hero-object><span className="graphic-caption">03 / {t('art.opportunity')}</span><ArrowUpRight className="opportunity-arrow" aria-hidden="true" /><span>{t('art.requirements')}</span></div>
-        </div>
+        </div><HeroExample /></div>
         <div className="hero-footnote"><span>{t('example.label')}</span><a href="#how-it-works">{t('art.followStory')}<ArrowDown aria-hidden="true" /></a></div>
       </section>
       <ContributionExample />

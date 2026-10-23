@@ -137,5 +137,17 @@
     "sourceAttached": "Connected to your source",
     "closingFirst": "AI suggests.",
     "closingSecond": "You decide."
+  },
+  "sequence": {
+    "label": "Illustrative journey: personal contribution, suggestion, user review, requirement comparison",
+    "sourceLink": "Evidence: the personal-contribution excerpt above.",
+    "reviewTitle": "Your review · illustrated",
+    "reviewBody": "You check the excerpt and choose to confirm Python in this example.",
+    "comparisonTitle": "After that confirmation",
+    "disclosure": "A walkthrough, not a live analysis. Nothing is confirmed or saved here.",
+    "traceTitle": "Follow the evidence.",
+    "traceReview": "Read the source. Confirm only your own work.",
+    "traceCompare": "Only after your confirmation: Python can match a requirement in the fictional vacancy.",
+    "selfReported": "Your confirmation is a self-report, not external verification."
   }
 }

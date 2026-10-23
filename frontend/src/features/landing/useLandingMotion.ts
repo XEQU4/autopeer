@@ -29,21 +29,12 @@ export function useLandingMotion(root: RefObject<HTMLDivElement | null>) {
       } catch { /* Default CSS is the fully readable final state. */ }
     }
     // Defer to one frame: Strict Mode's discarded setup never starts an introduction.
-    introFrame = requestAnimationFrame(() => {
+    try { introFrame = requestAnimationFrame(() => {
       if (window.location.hash || media.matches) return
       landing.querySelectorAll('[data-hero-title]').forEach((element, index) => animate(element, [
         { transform: 'translateY(32px) rotate(-1deg)' }, { transform: 'translateY(0) rotate(0)' },
       ], introDuration - 100, index * 80))
-      landing.querySelectorAll('[data-hero-object]').forEach((element, index) => animate(element, [
-        { transform: `translate(${(1 - index) * 48}px, 48px) rotate(${(1 - index) * -6}deg) scale(.92)` },
-        { transform: 'translate(0, 0) rotate(0) scale(1)' },
-      ], introDuration - 180, index * 80))
-      landing.querySelectorAll('[data-hero-line]').forEach(element => animate(element, [
-        { strokeDasharray: '1', strokeDashoffset: 1 }, { strokeDasharray: '1', strokeDashoffset: 0 },
-      ], introDuration))
-      const action = landing.querySelector('[data-hero-action]')
-      if (action) animate(action, [{ transform: 'translateY(16px)' }, { transform: 'none' }], introDuration - 200, 160)
-    })
+    }) } catch { /* No animation scheduler: keep the normal, visible layout. */ }
     try {
       observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
