@@ -1,0 +1,123 @@
+{
+  "title": "Your projects",
+  "description": "Describe what you built and the part you personally played. Your drafts are private.",
+  "add": "Add project",
+  "all": "View all projects",
+  "back": "Back to projects",
+  "edit": "Edit",
+  "editTitle": "Edit project",
+  "privateDraft": "Private · Draft",
+  "draft": "Draft",
+  "open": "Open project: {{title}}",
+  "lastSaved": "Last saved {{date}}",
+  "save": "Save draft",
+  "saving": "Saving…",
+  "saved": "Draft saved.",
+  "unsaved": "Unsaved changes",
+  "cancel": "Cancel",
+  "loading": "Loading projects…",
+  "retry": "Try again",
+  "previous": "Previous",
+  "next": "Next",
+  "pagination": "Project pages",
+  "details": "Optional details",
+  "monthFormat": "YYYY-MM",
+  "unspecified": "Not specified",
+  "notAdded": "Not added yet.",
+  "period": "Project dates",
+  "formIntro": "Only a title is required. You can return to the other details later.",
+  "notFound": "Project not found",
+  "loadFailed": "Projects couldn’t be loaded",
+  "deleted": "Draft deleted.",
+  "empty": {
+    "title": "Start with something you built.",
+    "description": "A class assignment, a personal experiment, or a team project all count. Describe the project, then your own contribution."
+  },
+  "fields": {
+    "title": "Project title",
+    "summary": "What did you build?",
+    "personal_contribution": "What did you personally do?",
+    "personal_role": "Your role in this project",
+    "kind": "Project kind",
+    "start_month": "Start month",
+    "end_month": "End month",
+    "ongoing": "Ongoing"
+  },
+  "hints": {
+    "summary": "Describe the problem and what the project or team produced.",
+    "personal_contribution": "Describe actions you performed yourself. A teammate’s work is not your own contribution.",
+    "dates": "Dates are optional. Selecting Ongoing clears the end month."
+  },
+  "placeholders": {
+    "summary": "For example: Our team built a tool for examining authentication logs.",
+    "personal_contribution": "For example: I wrote Python scripts to parse authentication logs. My teammate configured Docker.",
+    "personal_role": "For example: Python developer"
+  },
+  "kinds": {
+    "academic": "Academic",
+    "personal": "Personal",
+    "open_source": "Open source",
+    "team": "Team",
+    "commercial": "Commercial",
+    "other": "Other"
+  },
+  "discard": {
+    "title": "Discard unsaved changes?",
+    "description": "Your latest edits have not been saved. Leaving this editor will discard them.",
+    "stay": "Keep editing",
+    "action": "Discard changes",
+    "logout": "Your latest edits have not been saved. Log out and discard them?"
+  },
+  "conflict": {
+    "load": "Load saved version",
+    "title": "Replace your unsaved text?",
+    "description": "This will replace the text in this editor with the latest saved draft. Your unsaved changes will be discarded."
+  },
+  "creation": {
+    "retry": "Recover submitted draft",
+    "uncertain": "We couldn’t confirm whether your submitted draft was saved. Recover that submission before saving further changes.",
+    "newer": "Your later edits are still here. After recovery, they will open in the project editor as unsaved changes.",
+    "recovered": "The submitted draft was recovered. Your later changes are still unsaved. Review them, then save this project.",
+    "leaveTitle": "Leave draft recovery?",
+    "leave": "A project may already have been saved. Leaving discards this recovery attempt and your unsaved edits. Check your projects before creating another draft.",
+    "leaveAction": "Leave recovery",
+    "logout": "A project may already have been saved. Log out and discard this recovery attempt and your unsaved edits? Check your projects before creating another draft."
+  },
+  "session": {
+    "pending": "Signing in…",
+    "title": "Sign in to continue",
+    "description": "Your session ended. Your text is still here. Sign in to the same account, then save again.",
+    "action": "Sign in again"
+  },
+  "delete": {
+    "title": "Delete “{{title}}”?",
+    "description": "This permanently removes the saved draft from your account.",
+    "action": "Delete project",
+    "pending": "Deleting…"
+  },
+  "errors": {
+    "load": "We couldn’t load your projects. Check your connection and try again.",
+    "invalid_title": "Enter a nonblank title of up to 160 characters.",
+    "invalid_summary": "Use up to 10,000 characters for the project description.",
+    "invalid_personal_contribution": "Use up to 10,000 characters for your contribution.",
+    "invalid_personal_role": "Use up to 200 characters for your role.",
+    "invalid_kind": "Choose a project kind from the list.",
+    "invalid_month": "Enter a valid month and year (YYYY-MM).",
+    "invalid_start_month": "Enter a valid start month and year (YYYY-MM).",
+    "invalid_end_month": "Enter a valid end month and year (YYYY-MM).",
+    "reversed_dates": "The end month cannot be before the start month.",
+    "ongoing_end_date": "An ongoing project cannot have an end month.",
+    "invalid_value": "Check this value.",
+    "validation_error": "Please check the highlighted fields.",
+    "service_unavailable": "We couldn’t reach AutoPeer. Your input is still here. Try again.",
+    "request_failed": "The request could not be completed. Try again.",
+    "project_not_found": "This draft is unavailable. It may have been deleted or belong to another account.",
+    "project_conflict": "This project was saved elsewhere. Your text is still here; the newer saved draft has not been overwritten. You can copy your edits before loading the saved version.",
+    "project_creation_conflict": "This creation request was already used with different content. No project was overwritten. Your input is still here; copy any needed edits and check your projects before starting again.",
+    "project_creation_deleted": "The draft from this submission was deleted. It has not been recreated. Your input is still here; copy any needed text before leaving this form.",
+    "unauthenticated": "Your session ended. Sign in again to continue; your input is still here.",
+    "untrusted_origin": "Open AutoPeer at its configured local address to save changes.",
+    "unexpected_field": "This field cannot be changed.",
+    "json_required": "The request could not be sent. Try again."
+  }
+}

@@ -1,0 +1,10 @@
+**
+!pyproject.toml
+!uv.lock
+!app/
+!app/**/*.py
+!app/data/demo_jobs.json
+!alembic.ini
+!alembic/
+!alembic/**/*.py
+!alembic/script.py.mako

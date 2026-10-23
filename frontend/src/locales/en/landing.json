@@ -1,0 +1,153 @@
+{
+  "entry": {
+    "guest": {
+      "header": "Log in",
+      "action": "Get started",
+      "note": "Early access. Create your account and profile."
+    },
+    "setup": {
+      "header": "Continue setup",
+      "action": "Continue setup",
+      "note": "Finish setting up your profile."
+    },
+    "ready": {
+      "header": "Workspace",
+      "action": "Open workspace",
+      "note": "Return to your profile and preferences."
+    },
+    "loading": {
+      "header": "Checking session…",
+      "action": "Checking session…",
+      "note": "You can explore while we check your session."
+    },
+    "error": {
+      "header": "Retry connection",
+      "action": "Retry connection",
+      "note": "Couldn’t check your session. Please try again."
+    }
+  },
+  "title": "Your projects, your skills",
+  "nav": {
+    "how": "How it works",
+    "match": "Example match"
+  },
+  "hero": {
+    "audience": "For IT students in Kazakhstan",
+    "heading": "Your projects. Your skills. <highlight>Your next step.</highlight>",
+    "explanationLabel": "What AutoPeer does",
+    "description": "Describe your personal contribution, review AI-suggested skills, and compare them with job requirements.",
+    "actionLabel": "Get started",
+    "primaryAction": "Get started",
+    "secondaryAction": "How it works",
+    "previewNote": "Early access. Create your account and profile."
+  },
+  "example": {
+    "sectionLabel": "Your contribution",
+    "sectionHeading": "Your contribution comes first.",
+    "sectionDescription": "Every suggested skill starts with what you personally did in the project.",
+    "label": "Illustrative example",
+    "tabsLabel": "Explore the illustrative project",
+    "myContributionTab": "My contribution",
+    "whyPythonTab": "Why Python?",
+    "projectTitle": "Authentication-log analysis",
+    "contributionLabel": "My contribution",
+    "contribution": "I wrote Python scripts to parse authentication logs. My teammate configured Docker.",
+    "personalContribution": "I wrote Python scripts to parse authentication logs.",
+    "teamContributionLabel": "Team contribution",
+    "teamContribution": "My teammate configured Docker.",
+    "suggestionLabel": "Suggested skill",
+    "evidenceLabel": "From your description",
+    "evidence": "I wrote Python scripts to parse authentication logs.",
+    "awaitingReview": "Awaiting your review",
+    "teammateNote": "Docker is not suggested as your skill: you attributed it to a teammate.",
+    "caption": "An illustrative suggestion to review, edit, or remove — no skill is confirmed here."
+  },
+  "process": {
+    "eyebrow": "How it works",
+    "heading": "From a project to a clearer next step.",
+    "steps": {
+      "describe": {
+        "title": "Describe your contribution",
+        "body": "Explain what you built and which part you personally handled."
+      },
+      "review": {
+        "title": "Review suggested skills",
+        "body": "Check each suggestion against your contribution before confirming it."
+      },
+      "compare": {
+        "title": "Compare with job requirements",
+        "body": "Compare confirmed skills with job requirements and spot missing evidence."
+      }
+    }
+  },
+  "match": {
+    "eyebrow": "Compare requirements",
+    "heading": "See what fits. Know what to check.",
+    "description": "A useful comparison connects each skill to your work and keeps other job conditions separate.",
+    "notFoundExplanation": "Not found means no supporting information was provided; it does not prove that you lack the skill.",
+    "afterConfirmation": "Example after you confirm Python",
+    "jobTitle": "Python Intern",
+    "employer": "Example Lab (fictional employer)",
+    "location": "Astana",
+    "testVacancy": "Test vacancy — not a live opening",
+    "sampleCreated": "Sample created {{date}}",
+    "matchedTitle": "Matched",
+    "confirmedLabel": "User-confirmed in this example",
+    "projectSource": "From Authentication-log analysis",
+    "missingTitle": "Not found in confirmed information",
+    "missingExplanation": "No supporting information in this example.",
+    "separateTitle": "Check separately",
+    "englishRequirement": "English requirements",
+    "officeRequirement": "Availability for office work",
+    "sourceNote": "This fictional vacancy was created for the demo."
+  },
+  "closing": {
+    "label": "Your next step",
+    "actionLabel": "Explore AutoPeer",
+    "heading": "AI suggests. You decide.",
+    "description": "Only information you confirm is used in matching."
+  },
+  "footer": {
+    "tagline": "Your projects. Your contribution.",
+    "preview": "Early product preview"
+  },
+  "art": {
+    "heroFirst": "Your work.",
+    "heroSecond": "A clearer next step.",
+    "previewNote": "Early access. Create your account and profile.",
+    "journeyLabel": "Illustrative journey: project, suggested skill, opportunity",
+    "project": "Project",
+    "skill": "Suggested skill",
+    "opportunity": "Opportunity",
+    "requirements": "Job requirements",
+    "yourWords": "Your own words",
+    "yourDecision": "Your decision",
+    "followStory": "Follow the example",
+    "storyHeading": "One contribution. A visible connection.",
+    "storyDescription": "Follow one project from a personal contribution to a suggested skill, then to an explainable comparison.",
+    "stageNavigation": "Explore the three stages of the illustrative example",
+    "stage1": "Your contribution",
+    "stage2": "The evidence",
+    "stage3": "The comparison",
+    "contributionHeading": "Start with what you did.",
+    "suggestionHeading": "A skill, with its source.",
+    "matchHeading": "See the connection. Keep the context.",
+    "noApproval": "Illustrative example. Exploring these stages does not confirm or save a skill.",
+    "afterConfirmation": "A later illustrative state — AFTER you confirm Python. This comparison does not approve it for you.",
+    "sourceAttached": "Connected to your source",
+    "closingFirst": "AI suggests.",
+    "closingSecond": "You decide."
+  },
+  "sequence": {
+    "label": "Illustrative journey: personal contribution, suggestion, user review, requirement comparison",
+    "sourceLink": "Evidence: the personal-contribution excerpt above.",
+    "reviewTitle": "Your review · illustrated",
+    "reviewBody": "You check the excerpt and choose to confirm Python in this example.",
+    "comparisonTitle": "After that confirmation",
+    "disclosure": "A walkthrough, not a live analysis. Nothing is confirmed or saved here.",
+    "traceTitle": "Follow the evidence.",
+    "traceReview": "Read the source. Confirm only your own work.",
+    "traceCompare": "Only after your confirmation: Python can match a requirement in the fictional vacancy.",
+    "selfReported": "Your confirmation is a self-report, not external verification."
+  }
+}
