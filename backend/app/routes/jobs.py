@@ -6,7 +6,8 @@ from sqlalchemy import select
 from app.extraction_schemas import normalized_name
 from app.job_schemas import CatalogPage, JobCard, JobDetail, JobRole
 from app.models import Job, SavedJob
-from app.services.auth import CurrentUser, Database
+from app.services.auth import Database, ExpectedUser
+from app.services.job_preferences import matches_preferences
 from app.services.matching import compare, job_result, owner_evidence
 
 router = APIRouter(prefix="/api/me/jobs", tags=["jobs"])
@@ -14,10 +15,12 @@ router = APIRouter(prefix="/api/me/jobs", tags=["jobs"])
 
 @router.get("", response_model=CatalogPage)
 def catalog(
-    user: CurrentUser,
+    user: ExpectedUser,
     db: Database,
     q: Annotated[str, Query(max_length=120)] = "",
     role: JobRole | None = None,
+    fit_preferences: bool = False,
+    has_matching_skill: bool = False,
 ):
     evidence = owner_evidence(db, user.id)
     saved_ids = set(db.scalars(select(SavedJob.job_id).where(SavedJob.owner_user_id == user.id)))
@@ -29,6 +32,7 @@ def catalog(
         for job in available
         if (role is None or job.role == role)
         and any(query in normalized_name(title) for title in job.title.values())
+        and (not fit_preferences or matches_preferences(job, user.profile))
     ]
     # Fixed English title + ID order across locales/users; deliberately not a personal ranking.
     filtered.sort(
@@ -40,6 +44,10 @@ def catalog(
     items = []
     for job in filtered:
         result = compare(job, evidence)
+        if has_matching_skill and not (
+            result.required_coverage.matched or result.preferred_coverage.matched
+        ):
+            continue
         items.append(
             JobCard(
                 job=job,
@@ -54,7 +62,7 @@ def catalog(
 
 
 @router.get("/{job_id}", response_model=JobDetail)
-def detail(job_id: str, user: CurrentUser, db: Database):
+def detail(job_id: str, user: ExpectedUser, db: Database):
     row = db.get(Job, job_id)
     if row is None or row.status == "removed":
         raise HTTPException(404, detail="job_unavailable")

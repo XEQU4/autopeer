@@ -7,5 +7,8 @@ export function jobBackTarget(search: string) {
     const value = params.get(key)
     if (value) filters.set(key, value)
   }
+  for (const key of ['fit_preferences', 'has_matching_skill']) {
+    if (params.get(key) === 'true') filters.set(key, 'true')
+  }
   return `/app/jobs${filters.size ? `?${filters}` : ''}`
 }

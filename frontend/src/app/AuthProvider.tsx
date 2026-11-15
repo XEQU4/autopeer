@@ -43,10 +43,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     updateProfile(ownerId, profile) { setUser(previous => previous?.id === ownerId ? { ...previous, profile } : previous) },
     async logout() {
-      try { await api('/auth/logout', { method: 'POST' }) }
+      if (!user) throw new ApiError('logout_state_changed')
+      const ownerId = user.id
+      const requestedGeneration = generation.current.value
+      try { await api('/auth/logout', { method: 'POST', expectedOwnerId: ownerId, redirectOnUnauthorized: false }) }
       catch (error) {
         if (!(error instanceof ApiError && error.code === 'unauthenticated')) throw error
       }
+      // A late response from an old request must not clear a newer UI session.
+      if (generation.current.value !== requestedGeneration) throw new ApiError('logout_state_changed')
       ++generation.current.value
       setUser(null)
       setStatus('unauthenticated')

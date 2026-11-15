@@ -6,8 +6,8 @@ import { ProjectDialog } from './ProjectDialog'
 import type { Project } from './types'
 import type { ReviewAction, ReviewTarget, ReviewValues } from './review-types'
 
-export function SkillReviewEditor({ project, target, action, busy, error, onCancel, onSave, onSaved, saveStatus }: {
-  project: Project; target: ReviewTarget; action: ReviewAction; busy: boolean; error: ReactNode
+export function SkillReviewEditor({ project, target, action, busy, blocked = false, error, onCancel, onSave, onSaved, saveStatus }: {
+  project: Project; target: ReviewTarget; action: ReviewAction; busy: boolean; blocked?: boolean; error: ReactNode
   onCancel: () => void; onSaved: () => void; onSave: (values: ReviewValues) => Promise<boolean>
   saveStatus: RefObject<HTMLParagraphElement | null>
 }) {
@@ -23,7 +23,7 @@ export function SkillReviewEditor({ project, target, action, busy, error, onCanc
   const field = (name: keyof ReviewValues, value: string) => setValues(current => ({ ...current, [name]: value }))
   async function submit(event: FormEvent) {
     event.preventDefault()
-    if (await onSave(action === 'manual' ? { ...values, usage_context: values.personal_use } : values)) {
+    if (!blocked && await onSave(action === 'manual' ? { ...values, usage_context: values.personal_use } : values)) {
       focusReturn.current = saveStatus.current
       onSaved()
     }
@@ -44,7 +44,7 @@ export function SkillReviewEditor({ project, target, action, busy, error, onCanc
       <div className="account-field"><label htmlFor="review-personal">{t('fields.personal')}</label><textarea id="review-personal" required maxLength={600} aria-describedby="review-personal-help" value={values.personal_use} disabled={busy} onChange={event => field('personal_use', event.target.value)} /><p id="review-personal-help" className="project-hint">{t(action === 'manual' || target.review?.origin === 'manual' ? 'manualHelp' : 'correctionHelp')}</p></div>
       {original && target.run && <div className="review-original"><p>{t('originalQuote')}</p><blockquote>{target.suggestion?.source_excerpt ?? target.review?.original_suggestion?.source_excerpt}</blockquote></div>}
       {error}
-      <div className="form-actions"><Button type="button" variant="outline" data-dialog-cancel disabled={busy} onClick={onCancel}>{t('cancel')}</Button><Button disabled={busy}>{t(busy ? 'saving' : action === 'manual' ? 'addConfirm' : 'saveConfirm')}</Button></div>
+      <div className="form-actions"><Button type="button" variant="outline" data-dialog-cancel disabled={busy} onClick={onCancel}>{t('cancel')}</Button><Button disabled={busy || blocked}>{t(busy ? 'saving' : action === 'manual' ? 'addConfirm' : 'saveConfirm')}</Button></div>
     </form>
   </ProjectDialog>
 }

@@ -14,6 +14,7 @@
   "removed": "{{title}} removed from saved jobs.",
   "expired": "Expired vacancies cannot be newly saved.",
   "signIn": "Sign in again",
+  "reload": "Reload page",
   "date": "Saved {{date}}",
   "back": "Back to saved jobs",
   "loading": "Loading saved jobs…",
@@ -28,19 +29,38 @@
     "service_unavailable": "Could not confirm the change. Retry to check and complete it.",
     "request_failed": "Could not change this bookmark. Try again.",
     "unauthenticated": "Your session expired. Sign in again, then retry.",
+    "account_changed": "The active account changed in another tab. This attempt was not applied. Reload to continue with the active account.",
     "job_unavailable": "This vacancy is unavailable and cannot be saved.",
     "job_expired": "This vacancy has expired and cannot be newly saved."
   }
 },
+  "accountChanged": {
+    "title": "The active account changed",
+    "description": "Reload to continue with the current account. Copy any unfinished search text before reloading."
+  },
+  "sessionEnded": {
+    "title": "Your session could not be verified",
+    "description": "Reload to check the current account. Copy any unfinished search text before reloading."
+  },
   "eyebrow": "Projects → confirmed skills → requirements",
   "title": "Job catalog",
   "nav": "Jobs",
   "detailTitle": "Job requirements",
   "compareAction": "Compare job requirements",
   "backToComparison": "Back to comparison",
-  "demoIntro": "Eight fictional opportunities for exploring how your confirmed project experience compares with requirements.",
+  "demoIntro": "Explore vacancies and compare their requirements with skills you confirmed from your projects. Demo vacancies are labelled.",
   "searchLabel": "Filter the job catalog",
   "searchTitle": "Search by title",
+  "personalFilters": {
+    "title": "Narrow results using your profile and skills",
+    "combined": "When both filters are selected, a vacancy must meet both conditions.",
+    "preferences": "Match my profile preferences",
+    "preferencesHelp": "Uses your selected target roles, city and work format. Some target roles do not yet have a catalog category. If your city is Other, only remote roles open across Kazakhstan are included; unspecified preferences do not filter results.",
+    "profile": "Edit profile preferences",
+    "skills": "At least one of my confirmed skills matches",
+    "skillsHelp": "Matches a required or preferred tool to a current skill you confirmed in a project. Without confirmed skills this filter returns no results. A match does not establish eligibility.",
+    "noSkills": "Confirm a skill in a project or reset filters to browse all vacancies."
+  },
   "role": "Role",
   "allRoles": "All roles",
   "search": "Search",
@@ -53,7 +73,8 @@
     "soc": "SOC",
     "security": "Security",
     "devops": "DevOps",
-    "general_it": "General IT"
+    "general_it": "General IT",
+    "unknown": "Role not specified"
   },
   "loading": "Loading the catalog…",
   "loadingDetail": "Loading the comparison…",
@@ -62,8 +83,8 @@
   "ordering": "Fixed order by English title. These are not ranked recommendations.",
   "empty": "The catalog is empty",
   "emptyHelp": "No available vacancies have been added yet.",
-  "noResults": "No titles match these filters",
-  "noResultsHelp": "Try another title or reset the filters.",
+  "noResults": "No vacancies match these filters",
+  "noResultsHelp": "Try different filters or reset them to browse the full catalog.",
   "demoLabel": "Demo vacancy — not a real opening",
   "prepared": "Sample prepared",
   "checked": "Last checked",
@@ -137,17 +158,20 @@
   "employment": "Employment type",
   "levels": {
     "intern": "Intern",
-    "junior": "Junior"
+    "junior": "Junior",
+    "unknown": "Level not specified"
   },
   "arrangements": {
     "on_site": "On site",
     "hybrid": "Hybrid",
-    "remote": "Remote"
+    "remote": "Remote",
+    "unknown": "Work arrangement not specified"
   },
   "employmentTypes": {
     "internship": "Internship",
     "part_time": "Part time",
-    "full_time": "Full time"
+    "full_time": "Full time",
+    "unknown": "Employment type not specified"
   },
   "comparison": "Requirements and your evidence",
   "comparisonSummary": "Comparison at a glance",

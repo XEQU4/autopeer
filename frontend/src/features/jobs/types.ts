@@ -1,11 +1,11 @@
 export type TextVariants = { en?: string; ru?: string }
-export const jobRoles = ['backend', 'frontend', 'qa', 'data_analysis', 'soc', 'security', 'devops', 'general_it'] as const
+export const jobRoles = ['backend', 'frontend', 'qa', 'data_analysis', 'soc', 'security', 'devops', 'general_it', 'unknown'] as const
 export type JobStatus = 'active' | 'stale' | 'expired' | 'removed'
 export type Requirement = { text: TextVariants; kind: 'tool' | 'unknown'; skill: string | null }
 export type Job = {
   id: string; title: TextVariants; employer: TextVariants; description: TextVariants
-  role: typeof jobRoles[number]; level: 'intern' | 'junior'; location: TextVariants
-  arrangement: 'on_site' | 'hybrid' | 'remote'; employment_type: 'internship' | 'part_time' | 'full_time'
+  role: typeof jobRoles[number]; level: 'intern' | 'junior' | 'unknown'; location: TextVariants
+  arrangement: 'on_site' | 'hybrid' | 'remote' | 'unknown'; employment_type: 'internship' | 'part_time' | 'full_time' | 'unknown'
   required: Requirement[]; preferred: Requirement[]; nontechnical: TextVariants[]
   is_demo: boolean; source_name: TextVariants; source_url: string | null
   prepared_at: string | null; published_at: string | null; last_checked_at: string | null; expires_at: string | null

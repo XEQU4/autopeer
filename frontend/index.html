@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#F6F3EE" />
+    <script>
+      try {
+        const theme = localStorage.getItem('autopeer-theme') === 'dark' ? 'dark' : 'light'
+        document.documentElement.dataset.theme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#141715' : '#F6F3EE'
+      } catch { document.documentElement.dataset.theme = 'light' }
+    </script>
     <link rel="icon" href="data:," />
     <title>AutoPeer</title>
   </head>

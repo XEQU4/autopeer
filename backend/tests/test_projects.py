@@ -155,7 +155,9 @@ def test_simultaneous_updates_have_one_winner(client, application, monkeypatch):
     monkeypatch.setattr(projects, "owned_project", synchronize)
 
     def save(title):
-        with TestClient(application, headers={**ORIGIN, "Cookie": f"{COOKIE}={token}"}) as editor:
+        with TestClient(
+            application, headers={**client.headers, "Cookie": f"{COOKIE}={token}"}
+        ) as editor:
             return editor.patch(
                 f"/api/me/projects/{project['id']}", json={"version": 1, "title": title}
             )
@@ -222,8 +224,12 @@ def test_upgrade_existing_accounts_and_restart_persistence(tmp_path):
         create_app(settings), headers={**ORIGIN, "Cookie": f"{COOKIE}={token}"}
     ) as restarted:
         assert restarted.get("/api/auth/me").json() == account
-        assert restarted.get(f"/api/me/projects/{project['id']}").json() == project
-        restarted.post("/api/auth/logout")
+        assert restarted.get(
+            f"/api/me/projects/{project['id']}", headers={"X-Expected-User-ID": account["id"]}
+        ).json() == project
+        assert restarted.post(
+            "/api/auth/logout", headers={"X-Expected-User-ID": account["id"]}
+        ).status_code == 204
         restarted.cookies.clear()
         restarted.headers.pop("Cookie", None)
         assert (
@@ -232,4 +238,6 @@ def test_upgrade_existing_accounts_and_restart_persistence(tmp_path):
             ).status_code
             == 200
         )
-        assert restarted.get("/api/me/projects").json()["items"] == [project]
+        assert restarted.get(
+            "/api/me/projects", headers={"X-Expected-User-ID": account["id"]}
+        ).json()["items"] == [project]

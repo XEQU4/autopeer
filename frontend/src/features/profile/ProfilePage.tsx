@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Check, ArrowRight } from 'lucide-react'
+import { Check, ArrowRight, LockKeyhole } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAuth } from '@/app/auth-context'
 import { ApiError, api } from '@/lib/api'
@@ -16,7 +16,7 @@ export function ProfilePage({ onboarding = false }: { onboarding?: boolean }) {
 }
 
 function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean }) {
-  const { establish, updateProfile } = useAuth()
+  const { updateProfile } = useAuth()
   const { t } = useTranslation('account')
   const navigate = useNavigate()
   const [values, setValues] = useState(() => ({ ...owner.profile }))
@@ -73,12 +73,9 @@ function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean
       // Follow the project form's identity check before sending private values.
       const account = await api<User>('/auth/me', { redirectOnUnauthorized: false })
       if (!current()) return
-      if (account.id !== owner.id) {
-        establish(account)
-        return
-      }
+      if (account.id !== owner.id) throw new ApiError('account_changed')
       const profile = await api<Profile>('/me/profile', {
-        method: 'PATCH', body: { display_name, target_roles, city, work_preference }, redirectOnUnauthorized: false,
+        method: 'PATCH', body: { display_name, target_roles, city, work_preference }, redirectOnUnauthorized: false, expectedOwnerId: owner.id,
       })
       if (!current()) return
       updateProfile(owner.id, profile)
@@ -91,7 +88,7 @@ function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean
       const issue = failure instanceof ApiError ? failure : new ApiError('request_failed')
       setError(issue.code)
       setFields(issue.fields)
-      if (issue.code === 'unauthenticated') setRecovery(true)
+      if (issue.code === 'unauthenticated' || issue.code === 'account_changed') setRecovery(true)
     } finally {
       if (current()) { busy.current = false; setPending(false) }
     }
@@ -99,9 +96,10 @@ function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean
 
   return <div className="account-grid profile-grid">
     <section className="account-intro">
-      <p className="eyebrow"><span className="accent-rule" aria-hidden="true" />{t(`${prefix}.label`)}</p>
+      <p className="eyebrow">{t(`${prefix}.label`)}</p>
       <h1>{t(`${prefix}.heading`)}</h1>
       <p className="account-lead">{t(`${prefix}.description`)}</p>
+      <div className="profile-privacy"><LockKeyhole aria-hidden="true" /><p>{t('profile.privateNote')}</p></div>
     </section>
     <section className="account-form-region" aria-labelledby="profile-form-heading">
       <form ref={form} className="account-form" onSubmit={submit} noValidate aria-busy={pending}>
@@ -115,6 +113,7 @@ function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean
         <fieldset className="role-fieldset" aria-describedby={`roles-hint${fields.target_roles ? ' roles-error' : ''}`}>
           <legend>{t('profile.roles')}</legend>
           <p id="roles-hint" className="field-hint">{t('profile.rolesHint')}</p>
+          <p className="field-hint profile-role-count" aria-live="polite">{t('profile.rolesSelected', { count: values.target_roles.length })}</p>
           <div className="role-options">{roles.map((role, index) => <label className="role-option" key={role}>
             <input type="checkbox" name="target_roles" value={role} checked={values.target_roles.includes(role)}
               aria-invalid={index === 0 && Boolean(fields.target_roles)} aria-describedby={fields.target_roles ? 'roles-error' : undefined}
@@ -138,8 +137,8 @@ function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean
           </div>
         </div>
         <div className="form-message" aria-live="polite" aria-atomic="true">
-          {error === 'unauthenticated' ? <div className="project-notice" role="alert" data-profile-recovery>
-            <p className="field-error">{t('profile.sessionEnded')}</p>
+          {error === 'unauthenticated' || error === 'account_changed' ? <div className="project-notice" role="alert" data-profile-recovery>
+            <p className="field-error">{t(error === 'account_changed' ? 'errors.account_changed' : 'profile.sessionEnded')}</p>
             <Button type="button" variant="outline" onClick={() => setRecovery(true)}>{t('profile.signIn')}</Button>
           </div> : error && <p className="field-error">{t(`errors.${error}`, { defaultValue: t('errors.request_failed') })}</p>}
           {recovered && <p data-profile-recovered>{t('profile.sessionRecovered', { action: t(`${prefix}.save`) })}</p>}
@@ -147,10 +146,9 @@ function ProfileEditor({ owner, onboarding }: { owner: User; onboarding: boolean
         </div>
         <div className="form-actions"><Button ref={saveButton} type="submit" disabled={pending}>{t(pending ? 'working' : `${prefix}.save`)}{onboarding && <ArrowRight aria-hidden="true" />}</Button>
           {!onboarding && <Link to="/app">{t('workspace.back')}</Link>}</div>
-        <p className="field-hint profile-privacy">{t('profile.privateNote')}</p>
       </form>
     </section>
-    {recovery && <SessionRecovery description={t('profile.recoveryDescription')} showLanguageSwitcher focusReturn={focusReturn}
+    {recovery && <SessionRecovery description={t(error === 'account_changed' ? 'errors.account_changed' : 'profile.recoveryDescription')} showLanguageSwitcher focusReturn={focusReturn}
       onClose={() => setRecovery(false)} onRecovered={() => { setError(''); setRecovered(true) }} />}
   </div>
 }

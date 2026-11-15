@@ -7,12 +7,19 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 
 from app.models import LoginSession, Profile, User
-from app.schemas import Credentials, ProfileOut, ProfilePatch, ProfileValues, UserOut
+from app.schemas import (
+    Credentials,
+    ProfileOut,
+    ProfilePatch,
+    ProfileValues,
+    UserOut,
+)
 from app.services.auth import (
     COOKIE,
     DUMMY_HASH,
     CurrentUser,
     Database,
+    ExpectedUser,
     create_session,
     current_session,
     digest,
@@ -30,6 +37,10 @@ def register(data: Credentials, request: Request, response: Response, db: Databa
         db.add(user)
         db.flush()
         user.profile = Profile(user_id=user.id)
+        # A successful registration replaces the current browser's session.
+        old_token = request.cookies.get(COOKIE)
+        if old_token:
+            db.execute(delete(LoginSession).where(LoginSession.token_digest == digest(old_token)))
         token = create_session(db, user)
         db.commit()
     except IntegrityError:
@@ -59,19 +70,13 @@ def login(data: Credentials, request: Request, response: Response, db: Database)
 
 @router.post("/auth/logout", status_code=204)
 def logout(
-    request: Request, db: Database, session: Annotated[LoginSession, Depends(current_session)]
+    db: Database, _user: ExpectedUser, session: Annotated[LoginSession, Depends(current_session)]
 ):
     db.delete(session)
     db.commit()
-    response = Response(status_code=204)
-    response.delete_cookie(
-        COOKIE,
-        path="/api",
-        httponly=True,
-        samesite="lax",
-        secure=request.app.state.settings.session_cookie_secure,
-    )
-    return response
+    # A late response must not overwrite a newer account's cookie. The revoked
+    # opaque token may stay in the browser, but no longer authenticates.
+    return Response(status_code=204)
 
 
 @router.get("/auth/me", response_model=UserOut)
@@ -80,12 +85,12 @@ def me(user: CurrentUser):
 
 
 @router.get("/me/profile", response_model=ProfileOut)
-def get_profile(user: CurrentUser):
+def get_profile(user: ExpectedUser):
     return user.profile
 
 
 @router.patch("/me/profile", response_model=ProfileOut)
-def update_profile(data: ProfilePatch, user: CurrentUser, db: Database):
+def update_profile(data: ProfilePatch, user: ExpectedUser, db: Database):
     profile = user.profile
     values = {field: getattr(profile, field) for field in ProfileValues.model_fields}
     values.update(data.model_dump(exclude_unset=True))

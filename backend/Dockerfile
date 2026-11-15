@@ -8,4 +8,4 @@ COPY alembic.ini ./
 COPY alembic ./alembic
 RUN mkdir -p /app/data
 EXPOSE 8000
-CMD ["sh", "-c", "/app/.venv/bin/alembic upgrade head && exec /app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "/app/.venv/bin/alembic upgrade head && exec /app/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log"]

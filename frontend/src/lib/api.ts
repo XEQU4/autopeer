@@ -4,7 +4,7 @@ export class ApiError extends Error {
   }
 }
 
-export async function api<T>(path: string, options: { method?: string; body?: unknown; redirectOnUnauthorized?: boolean; timeoutMs?: number } = {}): Promise<T> {
+export async function api<T>(path: string, options: { method?: string; body?: unknown; redirectOnUnauthorized?: boolean; timeoutMs?: number; expectedOwnerId?: string } = {}): Promise<T> {
   let response: Response
   try {
     response = await fetch(`/api${path}`, {
@@ -12,7 +12,10 @@ export async function api<T>(path: string, options: { method?: string; body?: un
       credentials: 'same-origin',
       cache: 'no-store',
       signal: AbortSignal.timeout(options.timeoutMs ?? 15000),
-      headers: options.body === undefined ? {} : { 'Content-Type': 'application/json' },
+      headers: {
+        ...(options.body === undefined ? {} : { 'Content-Type': 'application/json' }),
+        ...(options.expectedOwnerId === undefined ? {} : { 'X-Expected-User-ID': options.expectedOwnerId }),
+      },
       body: options.body === undefined ? undefined : JSON.stringify(options.body),
     })
   } catch {

@@ -8,7 +8,15 @@ TextVariants = Annotated[
     Field(min_length=1),
 ]
 JobRole = Literal[
-    "backend", "frontend", "qa", "data_analysis", "soc", "security", "devops", "general_it"
+    "backend",
+    "frontend",
+    "qa",
+    "data_analysis",
+    "soc",
+    "security",
+    "devops",
+    "general_it",
+    "unknown",
 ]
 JobStatus = Literal["active", "stale", "expired", "removed"]
 
@@ -37,10 +45,10 @@ class JobValues(CatalogModel):
     employer: TextVariants
     description: TextVariants
     role: JobRole
-    level: Literal["intern", "junior"]
+    level: Literal["intern", "junior", "unknown"]
     location: TextVariants
-    arrangement: Literal["on_site", "hybrid", "remote"]
-    employment_type: Literal["internship", "part_time", "full_time"]
+    arrangement: Literal["on_site", "hybrid", "remote", "unknown"]
+    employment_type: Literal["internship", "part_time", "full_time", "unknown"]
     required: list[Requirement] = Field(max_length=40)
     preferred: list[Requirement] = Field(max_length=40)
     nontechnical: list[TextVariants] = Field(max_length=20)

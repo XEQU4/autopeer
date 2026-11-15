@@ -2,10 +2,12 @@
 .project-source-grid { display: grid; gap: var(--space-24); }
 .project-detail-actions { margin-top: var(--space-16); }
 .project-detail-actions .project-text-link { gap: var(--space-8); }
-.project-detail-actions .project-delete { margin-left: auto; }
-.project-source-grid .project-detail-section { padding-block: var(--space-24); }
+.project-source-grid .project-detail-section { align-content: start; padding: var(--card-padding); background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 30%, transparent); border-radius: var(--radius-card); }
+.project-personal-role { margin: 0; display: grid; gap: var(--space-8); }
+.project-personal-role dt { color: var(--muted-foreground); }
+.project-personal-role dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 @media (min-width: 1024px) {
-  .project-source-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-48); }
+  .project-source-grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-24); }
 }
 .project-page h1, .project-editor h1 { font-size: var(--size-32); line-height: var(--heading-line-height); overflow-wrap: anywhere; }
 .project-editor { max-width: 800px; margin-inline: auto; }
@@ -25,11 +27,14 @@
 .project-checkbox input { width: 20px; height: 20px; accent-color: var(--primary); flex-shrink: 0; }
 .project-notice { display: grid; justify-items: start; gap: var(--space-16); padding: var(--space-24); border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); overflow-wrap: anywhere; }
 .project-list-region { min-width: 0; }
-.project-list { list-style: none; padding: 0; margin: 0 0 var(--space-24); }
-.project-list li { display: grid; gap: var(--space-8); padding-block: var(--space-24); border-bottom: 1px solid var(--border); }
-.project-list li:first-child { border-top: 1px solid var(--border); }
+.project-list { display: grid; gap: var(--space-16); list-style: none; padding: 0; margin: 0 0 var(--space-24); }
+.project-list .project-card { display: grid; align-content: start; gap: var(--space-8); min-width: 0; padding: var(--card-padding); background: var(--surface); border: 1px solid color-mix(in srgb, var(--border) 30%, transparent); border-radius: var(--radius-card); }
 .project-list h3 { font-size: var(--size-24); overflow-wrap: anywhere; }
-.project-list h3 a { display: inline-block; color: var(--primary); text-decoration: underline; text-underline-offset: 4px; padding-block: var(--space-8); }
+.project-list h3 a { display: inline-flex; align-items: start; gap: var(--space-8); max-width: 100%; color: var(--foreground); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--foreground) 45%, transparent); text-underline-offset: 5px; padding-block: var(--space-8); }
+.project-list h3 a:hover { color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
+.project-list h3 a svg { flex: 0 0 20px; width: 20px; height: 20px; margin-top: 4px; color: var(--primary); transition: transform var(--motion-fast); }
+.project-list h3 a:hover svg, .project-list h3 a:focus-visible svg { transform: translateX(2px); }
+.project-list .project-meta { font-size: var(--size-14); line-height: var(--metadata-line-height); }
 .project-meta { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-24); }
 .project-excerpt { overflow-wrap: anywhere; max-width: 800px; }
 .project-text-link { display: inline-flex; align-items: center; min-height: var(--control-height); color: var(--primary); text-decoration: underline; text-underline-offset: 4px; }
@@ -37,9 +42,9 @@
 .project-detail-heading { display: grid; gap: var(--space-8); padding-block: var(--space-24) var(--space-32); }
 .project-detail-section { display: grid; gap: var(--space-16); border-top: 1px solid var(--border); padding-block: var(--space-32); }
 .project-detail-section h2 { font-size: var(--size-24); line-height: var(--heading-line-height); }
-.project-detail-section.project-personal { border-top-color: var(--primary); }
+.project-detail-section.project-personal h2 { color: var(--foreground); }
 .project-authored { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 800px; }
-.project-facts { display: grid; gap: var(--space-24); border-top: 1px solid var(--border); padding-top: var(--space-32); margin: 0; }
+.project-facts { display: grid; gap: var(--space-24); padding-top: var(--space-24); margin: 0; }
 .project-facts dt { color: var(--muted-foreground); margin-bottom: var(--space-8); }
 .project-facts dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .project-dialog { position: fixed; inset: 0; margin: auto; width: min(560px, calc(100% - var(--space-32))); max-height: calc(100dvh - var(--space-32)); overflow-y: auto; padding: var(--card-padding); border: 1px solid var(--border); border-radius: var(--radius-modal); background: var(--surface); color: var(--foreground); box-shadow: var(--shadow-floating); }
@@ -53,5 +58,11 @@
 .project-page .form-actions > a[data-slot="button"]:hover { text-decoration: underline; }
 .project-page [data-slot="button"], .project-editor [data-slot="button"], .project-dialog [data-slot="button"] { white-space: normal; }
 @media (min-width: 768px) {
+  .project-detail-actions .project-delete { margin-left: auto; }
   .project-months, .project-facts { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .project-page .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .project-list h3 a svg { transition: none; }
+  .project-list h3 a:hover svg, .project-list h3 a:focus-visible svg { transform: none; }
 }

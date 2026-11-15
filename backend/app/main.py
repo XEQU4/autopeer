@@ -76,6 +76,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def validation_error(_request, error):
         fields = {}
         for issue in error.errors():
+            if str(issue.get("ctx", {}).get("error", "")) == "password_whitespace":
+                fields["password"] = "password_whitespace"
+                continue
             if str(issue.get("ctx", {}).get("error", "")) in {"ongoing_end_date", "reversed_dates"}:
                 fields["end_month"] = str(issue["ctx"]["error"])
                 continue

@@ -28,6 +28,7 @@ playwright-report/
 .playwright-mcp/
 .DS_Store
 Thumbs.db
+.idea/
 
 # Local credentials, certificates and backups are never checkpoint source.
 secrets/

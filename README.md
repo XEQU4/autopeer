@@ -13,7 +13,7 @@ See [Phase 11F checkpoint review](docs/PHASE11F_REVIEW.md).
 Integrated demo baseline: **Phase 08 — integrated local demo verification**, in English
 and Russian. **Ready with stated limitations:** the fresh-account journey reached
 a persistent saved vacancy, but the first live result omitted Python and required
-manual recovery. All eight vacancies are fictional; self-confirmed skills are not
+manual recovery. The catalog's 50 seed vacancies are fictional; self-confirmed skills are not
 external verification. The model/prompt are unchanged and known extraction defects remain.
 
 On this configured checkout, with Docker Desktop running:
@@ -22,10 +22,10 @@ On this configured checkout, with Docker Desktop running:
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1
 ```
 
-This starts the dedicated existing AutoPeer Ollama, rebuilds the app, waits for
-health, checks the installed model, seeds idempotently and opens http://localhost:5173/.
-It preserves `.env` and all existing data. It never downloads models or silently
-selects fixture mode. See setup below for a new checkout.
+This rebuilds the app, waits for health, seeds idempotently and opens
+http://localhost:5173/. It starts the dedicated Ollama only if that provider is
+selected. Gemini requires separate server configuration and user consent. It preserves
+`.env` and existing data, and never downloads models or silently switches providers.
 
 - [3–5 minute demo guide, sample inputs and explicit fixture option](docs/DEMO_GUIDE.md)
 - [Actual integrated results, AC-01–06, screenshots and limitations](docs/MVP_ACCEPTANCE.md)
@@ -99,16 +99,17 @@ terminal from this folder:
 docker compose exec api /app/.venv/bin/python -m app.catalog seed
 ```
 
-This explicit, insert-only command adds eight fictional vacancies. Repeating it
-adds no duplicates and preserves local validity decisions and all user data.
+The seed file contains 50 fictional vacancies. This explicit, insert-only command
+adds any missing records; repeating it adds no duplicates and preserves existing
+records, local validity decisions and all user data.
 
 The setup command preserves any existing `.env`. For live extraction, configure
-the separate installed AutoPeer Ollama and model cache as described in
-[LLM configuration](docs/LLM_CONFIGURATION.md). Then use the single command
+Ollama or Gemini as described in [LLM configuration](docs/LLM_CONFIGURATION.md).
+Then use the single command
 `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1`.
-It consolidates Ollama startup, Compose build/start, a finite API health wait,
-installed-model readiness, idempotent seeding and opening the browser. If the live
-provider is unavailable it fails explicitly; it never switches to fixture mode.
+It consolidates Compose build/start, a finite API health wait, provider-specific
+readiness, idempotent seeding and opening the browser. The site can start even when
+the AI provider is unavailable; it never switches providers automatically.
 Use `-NoBrowser` to keep an existing browser. The manual Compose commands above
 remain available for app-only operation without inference.
 
@@ -160,8 +161,8 @@ docker compose up -d --force-recreate api
 ```
 
 The root `.env` is loaded only into `api`. Never put keys in `VITE_*`.
-AutoPeer uses its own separate Windows-host Ollama installation for live extraction.
-The catalog, matching and manual skill review work with Ollama stopped. See
+AutoPeer can use its separate Windows-host Ollama or explicitly configured Gemini for
+live extraction. The catalog, matching and manual skill review work with Ollama stopped. See
 [local model configuration](docs/LLM_CONFIGURATION.md) for extraction setup.
 Do not modify iz2 or its Ollama setup.
 
@@ -204,8 +205,8 @@ existing LLM settings:
 
 Use one hostname consistently: localhost and 127.0.0.1 have separate cookies.
 Native and Docker databases are separate unless explicitly configured otherwise.
-Only locale is kept in localStorage. Passwords and session tokens are never stored
-there. Auth/profile/project responses are not cacheable.
+Only the selected locale and theme are kept in localStorage. Passwords and session
+tokens are never stored there. Auth/profile/project responses are not cacheable.
 
 The API accepts JSON and a trusted Origin for mutations, including command-line
 clients. See `/docs` for schemas. Stable error responses are `{code, fields?}`;
@@ -237,13 +238,17 @@ cd backend
 uv python install 3.12
 uv sync --frozen
 uv run alembic upgrade head
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload --no-access-log
 ```
 
 The same URLs above apply. Native Vite proxies `/api` to `127.0.0.1:8000`;
 Compose sets server-only `API_PROXY_TARGET=http://api:8000`. Unknown API paths
 return JSON 404 responses, not the SPA. Avoid running Docker and native servers
 on these ports simultaneously.
+
+The supplied Docker and native commands disable Uvicorn access logs because URLs
+can contain user-entered search text. Startup and error logs remain enabled. A
+different Uvicorn command needs the same `--no-access-log` option to match this.
 
 Native settings read the root `.env`. For later native extraction use
 `OLLAMA_BASE_URL=http://127.0.0.1:11435`; the example's `host.docker.internal`
@@ -526,7 +531,7 @@ phase sections above describe their own earlier state, not the current app.
 Original PRDs and their broader future modules remain unchanged.
 
 Known limits remain: live Python/FastAPI omissions and misleading tutorial
-questions; manual recovery does not repair model accuracy; all eight vacancies
+questions; manual recovery does not repair model accuracy; the seed vacancies
 are fictional and fixture results are explicitly prerecorded. Unsaved recovery
 state is memory-only and can be lost on reload, leaving the form or account change.
 **The Phase 11D concurrency-related 503 observation remains unresolved**, not

@@ -9,7 +9,7 @@ export function PlaceholderPage({ page }: { page: 'public' | 'preview' }) {
   return (
     <>
       <section className="page-intro" aria-labelledby="page-title">
-        <p className="eyebrow"><span className="accent-rule" aria-hidden="true" />{t('step')}</p>
+        <p className="eyebrow">{t('step')}</p>
         <h1 id="page-title">{t(`${page}.heading`)}</h1>
         <p className="lead">{t(`${page}.description`)}</p>
         <Button asChild>

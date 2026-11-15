@@ -1,3 +1,4 @@
+import re
 import unicodedata
 from typing import Annotated, Literal
 from uuid import UUID
@@ -29,7 +30,8 @@ class SkillSuggestion(StrictModel):
     canonical_skill: str = Field(min_length=1, max_length=120)
     category: Category
     usage_context: str = Field(min_length=1, max_length=600)
-    source_excerpt: str = Field(min_length=1, max_length=2000)
+    # A reference may resolve to an entire saved paragraph, up to the project field limit.
+    source_excerpt: str = Field(min_length=1, max_length=10_000)
     evidence_level: Literal["self_reported"]
     confidence_note: str = Field(min_length=1, max_length=600)
     requires_confirmation: Literal[True]
@@ -61,11 +63,48 @@ class ExtractionOutput(StrictModel):
         return value
 
 
+class EvidenceReference(StrictModel):
+    canonical_skill: str = Field(min_length=1, max_length=120)
+    category: Category
+    usage_context: str = Field(min_length=1, max_length=600)
+    evidence_fragment_id: str = Field(min_length=1, max_length=120)
+    evidence_level: Literal["self_reported"]
+    confidence_note: str = Field(min_length=1, max_length=600)
+    requires_confirmation: Literal[True]
+
+    @field_validator("requires_confirmation", mode="before")
+    @classmethod
+    def confirmation_is_boolean(cls, value):
+        if value is not True:
+            raise ValueError("confirmation_required")
+        return value
+
+    @field_validator("canonical_skill", "usage_context", "evidence_fragment_id", "confidence_note")
+    @classmethod
+    def nonblank(cls, value):
+        if not value.strip():
+            raise ValueError("blank_value")
+        return value
+
+
+class ModelExtractionOutput(StrictModel):
+    suggestions: list[EvidenceReference] = Field(max_length=20)
+    questions: list[Annotated[str, Field(min_length=1, max_length=600)]] = Field(max_length=8)
+
+    @field_validator("questions")
+    @classmethod
+    def nonblank_questions(cls, value):
+        if any(not item.strip() for item in value):
+            raise ValueError("blank_question")
+        return value
+
+
 class ExtractionStart(BaseModel):
     model_config = ConfigDict(extra="forbid")
     request_id: UUID
     project_version: int = Field(gt=0, strict=True)
     output_language: Language
+    remote_consent: bool = Field(default=False, strict=True)
 
 
 class InputSnapshot(StrictModel):
@@ -132,7 +171,47 @@ def normalized_name(name: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", name).split()).casefold()
 
 
+def build_source_fragments(snapshot: dict) -> dict[str, dict[str, str]]:
+    fragments = {}
+    for field_index, field in enumerate(InputSnapshot.model_fields, start=1):
+        value = snapshot.get(field, "")
+        paragraphs = [part for part in re.split(r"\n\s*\n", value) if part.strip()]
+        for index, text in enumerate(paragraphs, start=1):
+            fragment_id = f"f{field_index:02d}-p{index:03d}"
+            fragments[fragment_id] = {"source_field": field, "text": text}
+    return fragments
+
+
+def resolve_evidence(
+    output: ModelExtractionOutput, fragments: dict[str, dict[str, str]]
+) -> ExtractionOutput:
+    seen = set()
+    suggestions = []
+    for item in output.suggestions:
+        fragment = fragments.get(item.evidence_fragment_id)
+        if fragment is None:
+            raise ValueError("unknown_evidence_reference")
+        key = normalized_name(item.canonical_skill)
+        canonical = ALIASES.get(key, item.canonical_skill.strip())
+        key = normalized_name(canonical)
+        if key not in seen:
+            suggestions.append(
+                SkillSuggestion(
+                    canonical_skill=canonical,
+                    category=item.category,
+                    usage_context=item.usage_context,
+                    source_excerpt=fragment["text"],
+                    evidence_level=item.evidence_level,
+                    confidence_note=item.confidence_note,
+                    requires_confirmation=item.requires_confirmation,
+                )
+            )
+            seen.add(key)
+    return ExtractionOutput(suggestions=suggestions, questions=output.questions)
+
+
 def validate_evidence(output: ExtractionOutput, snapshot: dict) -> ExtractionOutput:
+    """Compatibility validator for fixture and historical public-shaped data."""
     seen = set()
     suggestions = []
     for item in output.suggestions:
@@ -140,8 +219,7 @@ def validate_evidence(output: ExtractionOutput, snapshot: dict) -> ExtractionOut
             raise ValueError("fabricated_excerpt")
         key = normalized_name(item.canonical_skill)
         canonical = ALIASES.get(key, item.canonical_skill.strip())
-        key = normalized_name(canonical)
-        if key not in seen:
+        if normalized_name(canonical) not in seen:
             suggestions.append(item.model_copy(update={"canonical_skill": canonical}))
-            seen.add(key)
+            seen.add(normalized_name(canonical))
     return output.model_copy(update={"suggestions": suggestions})

@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import { Moon, Sun } from 'lucide-react'
 import { selectLanguage } from '@/i18n'
+import { ApiError } from '@/lib/api'
 import { useAuth, useLandingEntry } from './auth-context'
+import { applyTheme, isThemeStorageEvent, readTheme, saveTheme } from './theme'
 import { WorkspaceNavigation } from './WorkspaceNavigation'
 
 export function AppShell() {
@@ -10,7 +13,8 @@ export function AppShell() {
   const { user, logout } = useAuth()
   const entry = useLandingEntry()
   const [loggingOut, setLoggingOut] = useState(false)
-  const [logoutFailed, setLogoutFailed] = useState(false)
+  const [logoutError, setLogoutError] = useState('')
+  const [theme, setTheme] = useState(readTheme)
   const { pathname, hash } = useLocation()
   const isLanding = pathname === '/'
   const isAccount = ['/register', '/login', '/app', '/app/profile', '/app/onboarding', '/app/saved-jobs'].includes(pathname) || pathname.startsWith('/app/projects') || pathname.startsWith('/app/jobs')
@@ -19,13 +23,33 @@ export function AppShell() {
   const navigate = useNavigate()
   const requestedAnchor = useRef<string | null>(null)
 
+  useEffect(() => {
+    const syncTheme = (event: StorageEvent) => {
+      if (!isThemeStorageEvent(event)) return
+      const next = readTheme()
+      applyTheme(next)
+      setTheme(next)
+    }
+    window.addEventListener('storage', syncTheme)
+    return () => window.removeEventListener('storage', syncTheme)
+  }, [])
+
+  function toggleTheme() {
+    const next = theme === 'dark' ? 'light' : 'dark'
+    saveTheme(next)
+    setTheme(next)
+  }
+
   async function signOut() {
     if (loggingOut) return
     if (!window.dispatchEvent(new Event('autopeer:before-logout', { cancelable: true }))) return
     setLoggingOut(true)
-    setLogoutFailed(false)
-    try { await logout(); navigate('/login', { replace: true }) }
-    catch { setLogoutFailed(true); window.dispatchEvent(new Event('autopeer:logout-failed')) }
+    setLogoutError('')
+    try { await logout() }
+    catch (error) {
+      setLogoutError(error instanceof ApiError ? error.code : 'service_unavailable')
+      window.dispatchEvent(new Event('autopeer:logout-failed'))
+    }
     finally { setLoggingOut(false) }
   }
 
@@ -79,10 +103,10 @@ export function AppShell() {
     return () => { cancelled = true }
   }, [pathname, hash, isLanding])
 
-  const languageSwitcher = <div className="language-switcher" role="group" aria-label={t('language')}>
+  const headerControls = <><div className="language-switcher" role="group" aria-label={t('language')}>
     <button type="button" lang="en" aria-pressed={i18n.resolvedLanguage === 'en'} onClick={() => selectLanguage('en')}>{t('languageNames.en')}</button>
     <button type="button" lang="ru" aria-pressed={i18n.resolvedLanguage === 'ru'} onClick={() => selectLanguage('ru')}>{t('languageNames.ru')}</button>
-  </div>
+  </div><button type="button" className="theme-toggle" aria-label={t('theme.toggle')} aria-pressed={theme === 'dark'} title={t('theme.toggle')} onClick={toggleTheme}>{theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}</button></>
 
   return (
     <div className="app-shell">
@@ -90,7 +114,7 @@ export function AppShell() {
       <header className={`site-header${isLanding ? ' landing-header' : ' account-header'}${!isLanding && user ? ' workspace-header' : ''}`}>
         <div className="container header-inner">
           <NavLink className="wordmark" to="/" aria-label={t('homeLabel')}>{t('brand')}</NavLink>
-          {!isLanding && user ? <WorkspaceNavigation key={`${user.id}:${pathname}`} onboardingCompleted={user.profile.onboarding_completed} loggingOut={loggingOut} onLogout={() => void signOut()} languageSwitcher={languageSwitcher} /> : <nav aria-label={t('navLabel')}>
+          {!isLanding && user ? <WorkspaceNavigation key={`${user.id}:${pathname}`} onboardingCompleted={user.profile.onboarding_completed} loggingOut={loggingOut} onLogout={() => void signOut()} languageSwitcher={headerControls} /> : <nav aria-label={t('navLabel')}>
             {isLanding ? (
               <>
                 <a href="#how-it-works" onClick={followSection}>{t('landing:nav.how')}</a>
@@ -108,9 +132,9 @@ export function AppShell() {
               </>
             )}
           </nav>}
-          {(isLanding || !user) && languageSwitcher}
+          {(isLanding || !user) && headerControls}
         </div>
-        {logoutFailed && <p className="container account-nav-error" role="alert">{t('account:errors.service_unavailable')}</p>}
+        {logoutError && <p className="container account-nav-error" role="alert">{t(logoutError === 'account_changed' ? 'account:logout.accountChanged' : logoutError === 'service_unavailable' || logoutError === 'logout_state_changed' ? 'account:logout.outcomeUnknown' : 'account:logout.failed')}</p>}
       </header>
       <main id="main" ref={main} tabIndex={-1} className={`container main-content${isLanding ? ' landing-main' : isAccount ? ' account-main' : ''}`}>
         <Outlet />

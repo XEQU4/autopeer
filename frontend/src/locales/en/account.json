@@ -14,15 +14,22 @@
     "loggingOut": "Logging out…",
     "login": "Log in"
   },
+  "logout": {
+    "accountChanged": "The active account changed in another tab. This logout was not performed. Your unsaved work is still here; copy it before reloading to check the session.",
+    "outcomeUnknown": "We couldn't confirm the logout or the active session. Your unsaved work is still here; copy it before reloading to check the session.",
+    "failed": "Could not log out. Your unsaved work is still here. Try again."
+  },
   "intro": {
     "label": "Your next step",
-    "note": "Set your preferences and describe your projects in private drafts."
+    "note": "Your profile and project drafts are private to your account."
   },
   "register": {
-    "heading": "Make room for your next step.",
+    "heading": "Your projects, in one place.",
     "description": "Start with an account. Then tell us which roles interest you.",
+    "passwordHint": "8–128 characters. Whitespace is not allowed.",
     "title": "Create an account",
     "action": "Create account",
+    "pending": "Creating account…",
     "alternative": "Already have an account?"
   },
   "login": {
@@ -30,11 +37,15 @@
     "description": "Your profile and preferences are right where you left them.",
     "title": "Log in",
     "action": "Log in",
+    "pending": "Signing in…",
     "alternative": "New to AutoPeer?"
   },
   "email": "Email",
   "password": "Password",
-  "passwordHint": "8–128 characters. Spaces are allowed.",
+  "authPendingNavigation": "Your request is still in progress. Wait for the response before leaving this page.",
+  "authStay": "Stay on this page",
+  "authOutcomeUnknown": "We couldn't confirm whether your request completed. It may have succeeded. Reload the page to check your session before trying again; the form contents will be lost when you reload.",
+  "passwordHint": "Enter your password. Spaces and other whitespace are not allowed.",
   "showPassword": "Show password",
   "hidePassword": "Hide password",
   "working": "Saving…",
@@ -53,13 +64,14 @@
   },
   "profile": {
     "label": "Your profile",
-    "heading": "A direction that fits you.",
-    "description": "Keep your name and interests up to date.",
+    "heading": "Your profile and preferences",
+    "description": "Choose how you want to be addressed and which roles and work settings interest you.",
     "privateNote": "These details are private to your account. Target roles describe your interests, not your experience or permissions.",
     "details": "Your details",
     "name": "Display name",
     "roles": "Target roles",
     "rolesHint": "Choose 1–3 roles that interest you.",
+    "rolesSelected": "Selected: {{count}} of 3",
     "city": "City (optional)",
     "work": "Work preference (optional)",
     "save": "Save changes",
@@ -73,11 +85,21 @@
   "workspace": {
     "title": "Your workspace",
     "greeting": "Hello, {{name}}.",
+    "profileLoading": "Checking your profile…",
+    "profileLoadError": "Could not check your profile. Please try again.",
+    "accountChanged": "The active account changed in another tab. Reload to continue with the current account.",
+    "sessionEnded": "Your session ended. Reload to sign in again.",
+    "reload": "Reload page",
     "description": "Keep a record of your projects and your own contribution.",
     "preferences": "Your direction",
     "location": "City",
     "work": "Work preference",
     "projects": "Your projects",
+    "projectsHint": "Open a project to continue, or start a new one.",
+    "sidebar": "Your direction and opportunities",
+    "opportunities": "Explore opportunities",
+    "opportunitiesDescription": "Compare job requirements with your confirmed skills. Demo vacancies are clearly marked.",
+    "opportunitiesAction": "Browse jobs",
     "empty": "Room for your first project.",
     "emptyDescription": "Project entry is coming next. You’ll be able to describe what you built and your personal contribution here.",
     "back": "Back to workspace"
@@ -88,7 +110,13 @@
     "qa_intern": "QA Intern",
     "data_analyst_intern": "Data Analyst Intern",
     "soc_analyst_intern": "SOC Analyst Intern",
-    "junior_security_analyst": "Junior Security Analyst"
+    "junior_security_analyst": "Junior Security Analyst",
+    "fullstack_intern": "Full-stack Developer Intern",
+    "mobile_developer_intern": "Mobile Developer Intern",
+    "devops_intern": "DevOps Intern",
+    "data_engineer_intern": "Data Engineer Intern",
+    "ui_ux_designer_intern": "UI/UX Designer Intern",
+    "business_analyst_intern": "Business Analyst Intern"
   },
   "cities": {
     "astana": "Astana",
@@ -109,15 +137,19 @@
   "errors": {
     "invalid_email": "Enter a valid email address.",
     "invalid_password": "Use a password with 8–128 characters.",
+    "password_whitespace": "Remove spaces and other whitespace from the password.",
     "invalid_display_name": "Enter a name with 1–80 characters.",
     "invalid_target_roles": "Choose 1–3 different roles.",
     "invalid_city": "Choose a city from the list.",
     "invalid_work_preference": "Choose a work preference from the list.",
     "invalid_credentials": "The email or password is incorrect.",
+    "auth_in_progress": "Another sign-in or registration is in progress in this browser. Wait for it to finish, then try again.",
+    "auth_lock_unavailable": "This browser cannot safely coordinate sign-in between tabs. Use a browser that supports Web Locks and try again.",
     "email_in_use": "This email is already in use. Log in or use another email.",
     "validation_error": "Please check the highlighted fields.",
     "service_unavailable": "We couldn’t reach AutoPeer. Your input is still here. Please try again.",
     "unauthenticated": "Your session has ended. Please log in again.",
+    "account_changed": "The active account changed in another tab. Your edits are still in this form. Sign in to the original account, then save again.",
     "untrusted_origin": "This address is not allowed to make changes. Open AutoPeer at its configured local address.",
     "json_required": "The request could not be sent. Please try again.",
     "unexpected_field": "This field cannot be changed.",

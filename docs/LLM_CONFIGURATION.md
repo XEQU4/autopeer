@@ -1,10 +1,13 @@
 # Local extraction configuration
 
-AutoPeer implements **ollama** (local inference) and **fixture** (prerecorded,
-sample-bound output). Gemini settings are retained but the adapter is not implemented:
-selecting `gemini` returns `unsupported_provider`, even if `ALLOW_REMOTE_LLM=true`.
-No cloud request, automatic provider/model switch, model download, or fixture fallback
-occurs. Startup and page/locale changes do not invoke a model.
+AutoPeer supports **ollama** (local inference), **gemini** (Google's remote API) and
+**fixture** (prerecorded, sample-bound output). Gemini must be explicitly selected and
+enabled, and the person using the application must consent before each remote analysis.
+No automatic provider/model switch, model download, or fixture fallback occurs. Startup
+and page/locale changes do not invoke a model. Gemini is covered by simulated API tests.
+On 2026-11-15, one live synthetic extraction using `gemini-3.5-flash-lite` succeeded
+through the backend and an isolated database. This single run does not establish
+model quality, future availability or compatibility for every input.
 
 ## Existing server settings
 
@@ -26,7 +29,20 @@ The Docker URL reaches AutoPeer's dedicated Windows-host Ollama on port 11435. C
 not the Windows host. Native uvicorn on Windows instead uses
 `OLLAMA_BASE_URL=http://127.0.0.1:11435`. The adapter accepts loopback/private IPs,
 localhost and host.docker.internal; redirects and environment HTTP proxies are disabled.
-Remote Ollama model metadata is rejected. Gemini/cloud flags never enable remote calls here.
+Remote Ollama model metadata is rejected. Gemini uses a fixed Google API endpoint,
+independent of the Ollama address.
+
+To select Gemini, edit only the existing server `.env` settings: set
+`LLM_PROVIDER=gemini`, `ALLOW_REMOTE_LLM=true`, `GEMINI_MODEL` to the desired supported
+model, and `GEMINI_API_KEY` to the operator's own key. Keep the key private and never put
+it in frontend variables. Recreate `api` after changing the environment. The app tells
+the user that the saved project title, description, role and contribution will be sent to
+Google, and requires a checked confirmation for each new analysis. Google account access,
+regional availability, free-tier quotas and terms are not guaranteed by AutoPeer.
+Google now restricts access to `gemini-2.5-flash-lite` for new users; for a new
+account, `gemini-3.5-flash-lite` is a candidate to test. Verify current model access
+and quotas in Google AI Studio. The setting in an existing `.env` is never changed
+automatically.
 
 ## Launch and provider selection
 
@@ -38,10 +54,13 @@ From PowerShell, with Docker Desktop running:
 
 ```powershell
 Set-Location 'D:\MyProjects\MyOwnProjects\autopeer'
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-existing-ollama.ps1
-docker compose up -d --build web api
-Start-Process 'http://localhost:5173/app'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1
 ```
+
+The script starts web and api first and checks the effective API provider. It starts the
+dedicated Windows Ollama only when `ollama` is selected; Gemini and fixture mode do not
+require Ollama. A provider configuration error is reported while the site remains usable.
+It does not call Gemini during startup. Use `-NoBrowser` to skip opening the browser.
 
 Explicitly select fixture mode without editing `.env`:
 
@@ -97,11 +116,26 @@ the installed qwen3:4b. See [live results and remaining quality limits](PHASE05_
 
 ## Request and validation contract
 
-The adapter follows the official [chat API](https://docs.ollama.com/api/chat) and
+The Ollama adapter follows the official [chat API](https://docs.ollama.com/api/chat) and
 [structured output guidance](https://docs.ollama.com/capabilities/structured-outputs):
 POST /api/chat, stream=false, Pydantic JSON Schema in format, temperature 0,
 num_predict 2048, and num_ctx 16384. It reads only message.content. Reasoning
 traces, raw invalid responses and provider exceptions are not persisted or logged.
+The Gemini adapter uses Google's [generateContent API](https://ai.google.dev/api/generate-content)
+with structured JSON output, a fixed Google host, a server-only key in the request header,
+bounded output and the same strict backend result and evidence-reference validation. A
+blocked, truncated, malformed or invalid response fails explicitly; it is not replaced by
+fixture or Ollama output. Gemini may omit or misattribute skills and needs user review.
+The request schema omits `maxItems`: the live Gemini 3.5 endpoint rejected the schema
+when that keyword was present. Pydantic still enforces both array limits locally.
+
+If Gemini returns HTTP 503, the adapter makes at most three attempts total: the initial
+request and up to two retries after 1 and 2 seconds, within the overall processing
+deadline. It retries the same selected Gemini model and provider only. HTTP 429 and
+timeouts are not retried. If all attempts return 503, the attempt fails visibly; the
+saved project and extraction history remain available. Google describes 503 as a
+possible temporary service overload or outage, not proof of a particular cause:
+[Gemini Generate Content API errors](https://ai.google.dev/gemini-api/docs/generate-content/api-errors).
 
 [Thinking controls vary by model](https://docs.ollama.com/capabilities/thinking).
 On an explicit request, /api/show discovers supported values. The adapter sets
@@ -121,16 +155,23 @@ done_reason=stop. Truncated or malformed responses fail explicitly.
 Only saved title, summary, personal_role and personal_contribution are sent.
 Summary and personal_contribution must be nonblank. Questions should resolve actual
 ambiguity in stated personal work; an unmentioned stack component is not a reason to
-ask about it, and questions=[] is valid. Prompt version `personal-evidence-v8` separates system instructions from
-JSON-encoded untrusted project data and forbids inferred stacks, teammate attribution,
-negation/tutorial inflation and fabricated achievements.
+ask about it, and questions=[] is valid. Prompt version `personal-evidence-refs-v1` separates
+system instructions from JSON-encoded untrusted project data and forbids inferred stacks,
+teammate attribution, negation/tutorial inflation and fabricated achievements. Earlier runs
+retain their original prompt version and saved output.
 
 Suggestions require self_reported evidence and boolean requires_confirmation=true.
-Quotes must exist verbatim in one saved field. A small normalization map deduplicates
+The server separates saved fields into paragraph fragments and assigns each a reference ID.
+The model selects an ID; the server rejects unknown IDs and attaches the exact saved fragment
+as `source_excerpt`, without rewriting the quotation. A fragment may be up to 10,000
+characters, matching the maximum project text field, and retains surrounding team and negation
+context. The existing total prompt byte limit still applies. A small normalization map deduplicates
 case/alias variants while keeping SQL/PostgreSQL, Java/JavaScript and React/React Native
 separate. Mechanical quotation validation is **not** proof of personal use or skill.
 The [Phase 05B live evaluation](PHASE05_FIX_REVIEW.md) records improvements and remaining
 reconfirmation/non-use failures. Mechanical validation does not establish semantic quality.
+The [focused reference-based live check](AI_EXTRACTION_REFERENCE_CHECK.md) records a later
+synthetic API evaluation and its limitations.
 
 ## Exact fixture input
 
@@ -158,7 +199,8 @@ after the active configuration changes back to Ollama.
 
 GET /api/me/extraction-config exposes only safe mode/timeout/demo-input metadata.
 POST /api/me/projects/{id}/extractions accepts request_id (UUID), project_version,
-and output_language (en/ru). It accepts neither unsaved text nor a client-selected
+output_language (en/ru), and `remote_consent` (boolean; true required for a new Gemini run).
+It accepts neither unsaved text nor a client-selected
 provider. GET /api/me/projects/{id}/extractions is paginated; GET
 /api/me/extractions/{run_id} reads one owned result. Other-owner IDs behave like unknown IDs.
 

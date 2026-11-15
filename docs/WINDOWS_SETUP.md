@@ -108,7 +108,8 @@ Start-Process 'http://localhost:5173/'
 The API image runs `alembic upgrade head` before serving; current head is
 `0008_extraction_run_order`. Wait for `status: ok` before seeding or browsing.
 On failure inspect `docker compose logs --tail 50 api web`; do not reset the volume.
-Seeding inserts eight fictional jobs idempotently. Confirm the container-side
+The seed contains 50 fictional jobs. Seeding inserts missing jobs only and
+preserves existing records and local validity decisions. Confirm the container-side
 provider check exits successfully: host reachability alone is insufficient.
 No command above generates AI output. Once provisioned, routine live startup is:
 

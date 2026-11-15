@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Check, Clock3, Pencil, Plus, RotateCcw, Trash2 } from 'lucide-react'
@@ -13,8 +13,10 @@ import type { ExtractionRun, Suggestion } from './extraction-types'
 import type { ReviewAction, ReviewPage, ReviewTarget, ReviewValues, SkillReview } from './review-types'
 import './review.css'
 
-type ReviewProps = { project: Project; runs: ExtractionRun[]; historyControl: ReactNode; analysisControl: ReactNode; analysisReady: boolean }
+type ReviewProps = { project: Project; runs: ExtractionRun[]; historyControl: ReactNode; analysisControl: ReactNode; analysisReady: boolean; sessionIssue: 'account_changed' | 'unauthenticated' | null; sessionBlocked: RefObject<boolean>; sessionEpoch: RefObject<number>; onSessionIssue: (code: 'account_changed' | 'unauthenticated') => void; onSessionRecovery: () => void }
 type LoadError = { code: string; afterSave: boolean }
+type ReviewPayload = { action: ReviewAction; project_version: number; expected_revision: number; review_id?: string; suggestion_id?: string } & Partial<ReviewValues>
+type ReviewRequest = { signature: string; request_id: string; payload: ReviewPayload; uncertain: boolean }
 
 export function SkillReviewSection(props: ReviewProps) {
   const { user } = useAuth()
@@ -22,8 +24,10 @@ export function SkillReviewSection(props: ReviewProps) {
   return <ReviewSession key={`${user?.id ?? ''}:${props.project.id}`} {...props} />
 }
 
-function ReviewSession({ project, runs, historyControl, analysisControl, analysisReady }: ReviewProps) {
+function ReviewSession({ project, runs, historyControl, analysisControl, analysisReady, sessionIssue, sessionBlocked, sessionEpoch, onSessionIssue, onSessionRecovery }: ReviewProps) {
   const { t, i18n } = useTranslation(['review', 'extraction', 'projects', 'jobs'])
+  const { user } = useAuth()
+  const ownerId = user?.id
   const [data, setData] = useState<ReviewPage | null>(null)
   const [loadError, setLoadError] = useState<LoadError | null>(null)
   const [mutationError, setMutationError] = useState('')
@@ -32,9 +36,11 @@ function ReviewSession({ project, runs, historyControl, analysisControl, analysi
   const [pending, setPending] = useState(false)
   const [recovery, setRecovery] = useState(false)
   const [editor, setEditor] = useState<{ target: ReviewTarget; action: ReviewAction } | null>(null)
+  const [unconfirmed, setUnconfirmed] = useState(false)
+  const [needsReopen, setNeedsReopen] = useState(false)
   const busy = useRef(false)
   const status = useRef<HTMLParagraphElement>(null)
-  const lastRequest = useRef<{ signature: string; request_id: string } | null>(null)
+  const lastRequest = useRef<ReviewRequest | null>(null)
   const requests = useRef({ mounted: false, lifetime: 0, generation: 0 })
   useEffect(() => {
     const scope = requests.current
@@ -50,32 +56,33 @@ function ReviewSession({ project, runs, historyControl, analysisControl, analysi
     // Only the acknowledged mutation may reconcile while controls are pending.
     // Changes to runs during a write are covered by that subsequent fresh read.
     const scope = requests.current
-    if (!scope.mounted || busy.current && !afterSave) return
+    if (!ownerId || !scope.mounted || sessionBlocked.current || busy.current && !afterSave) return
     const epoch = scope.lifetime
+    const session = sessionEpoch.current
     const request = ++scope.generation
-    const current = () => scope.mounted && epoch === scope.lifetime && request === scope.generation
+    const current = () => scope.mounted && !sessionBlocked.current && session === sessionEpoch.current && epoch === scope.lifetime && request === scope.generation
     setLoading(true)
     try {
-      const result = await api<ReviewPage>(`/me/projects/${project.id}/skill-reviews`, { redirectOnUnauthorized: false })
+      const result = await api<ReviewPage>(`/me/projects/${project.id}/skill-reviews`, { expectedOwnerId: ownerId, redirectOnUnauthorized: false })
       if (current()) {
         setData(result)
         setLoadError(null)
       }
     } catch (failure) {
-      if (current()) {
-        const code = failure instanceof ApiError ? failure.code : 'service_unavailable'
-        setLoadError(previous => ({ code, afterSave: afterSave || Boolean(previous?.afterSave) }))
-        if (code === 'unauthenticated') setRecovery(true)
-      }
+      const code = failure instanceof ApiError ? failure.code : 'service_unavailable'
+      if (scope.mounted && !sessionBlocked.current && session === sessionEpoch.current && epoch === scope.lifetime && (code === 'unauthenticated' || code === 'account_changed')) {
+        setLoading(false)
+        onSessionIssue(code)
+      } else if (current()) setLoadError(previous => ({ code, afterSave: afterSave || Boolean(previous?.afterSave) }))
     } finally {
       if (current()) setLoading(false)
     }
-  }, [project.id])
+  }, [project.id, ownerId, sessionBlocked, sessionEpoch, onSessionIssue])
   useEffect(() => {
     // Schedule the subscription's initial read so effect setup itself doesn't
     // render loading state. Cancel a superseded setup, including StrictMode's
     // replay, before it can start a request or supersede a mutation's read.
-    if (busy.current) return
+    if (busy.current || sessionIssue) return
     const scope = requests.current
     const generation = ++scope.generation
     let active = true
@@ -83,45 +90,62 @@ function ReviewSession({ project, runs, historyControl, analysisControl, analysi
       if (active && scope.mounted && generation === scope.generation) void load()
     })
     return () => { active = false }
-  }, [load, runs, project.version])
+  }, [load, runs, project.version, sessionIssue])
 
-  async function act(action: ReviewAction, target: ReviewTarget, values?: ReviewValues) {
+  async function act(action: ReviewAction, target: ReviewTarget, values?: ReviewValues, retryOriginal = false) {
     const scope = requests.current
-    if (!scope.mounted || busy.current) return false
+    if (!ownerId || !scope.mounted || busy.current || sessionBlocked.current || needsReopen) return false
+    const draft: ReviewPayload = { action, project_version: project.version, expected_revision: target.review?.revision ?? 0,
+      ...(target.review ? { review_id: target.review.id } : target.suggestion ? { suggestion_id: target.suggestion.id } : {}), ...values }
+    const signature = JSON.stringify(draft)
+    if (retryOriginal && !lastRequest.current?.uncertain) return false
+    if (!retryOriginal && lastRequest.current?.uncertain && lastRequest.current.signature !== signature) {
+      setMutationError('previous_save_changed')
+      return false
+    }
+    if (!retryOriginal && lastRequest.current?.signature !== signature) {
+      lastRequest.current = { signature, request_id: crypto.randomUUID(), payload: draft, uncertain: false }
+    }
+    const submitted = lastRequest.current!
     const epoch = scope.lifetime
-    const current = () => scope.mounted && epoch === scope.lifetime
+    const session = sessionEpoch.current
+    const current = () => scope.mounted && !sessionBlocked.current && session === sessionEpoch.current && epoch === scope.lifetime
     busy.current = true
     ++scope.generation
     setLoading(false)
     setPending(true); setMutationError(''); setMessage(null)
     setLoadError(previous => previous ? { ...previous, afterSave: false } : null)
-    const payload = { action, project_version: project.version, expected_revision: target.review?.revision ?? 0,
-      ...(target.review ? { review_id: target.review.id } : target.suggestion ? { suggestion_id: target.suggestion.id } : {}), ...values }
-    const signature = JSON.stringify(payload)
-    if (lastRequest.current?.signature !== signature) lastRequest.current = { signature, request_id: crypto.randomUUID() }
     try {
       const saved = await api<SkillReview>(`/me/projects/${project.id}/skill-reviews`, {
-        method: 'POST', body: { ...payload, request_id: lastRequest.current.request_id }, redirectOnUnauthorized: false,
+        method: 'POST', body: { ...submitted.payload, request_id: submitted.request_id }, expectedOwnerId: ownerId, redirectOnUnauthorized: false,
       })
-      if (!current()) return false
+      if (!current()) {
+        if (scope.mounted && epoch === scope.lifetime) { submitted.uncertain = true; setUnconfirmed(true) }
+        return false
+      }
       ++scope.generation
       lastRequest.current = null
+      setUnconfirmed(false)
       setData(current => ({ items: [...(current?.items ?? []).filter(item => item.id !== saved.id), saved],
-        suggestion_reviews: { ...current?.suggestion_reviews, ...(target.suggestion ? { [target.suggestion.id]: saved.id } : {}) } }))
+        suggestion_reviews: { ...current?.suggestion_reviews, ...(submitted.payload.suggestion_id ? { [submitted.payload.suggestion_id]: saved.id } : {}) } }))
       setMessage({ skill: saved.canonical_skill, decision: saved.decision })
       // The POST establishes the save even if this authoritative refresh fails.
       await load(true)
-      if (!current()) return false
+      if (!current()) { if (scope.mounted && epoch === scope.lifetime && editor) setNeedsReopen(true); return false }
       if (!editor) status.current?.focus()
+      if (retryOriginal && editor) { setNeedsReopen(true); return false }
       return true
     } catch (failure) {
-      if (!current()) return false
       const code = failure instanceof ApiError ? failure.code : 'service_unavailable'
-      setMutationError(code)
-      if (code === 'unauthenticated') setRecovery(true)
+      if (!scope.mounted || epoch !== scope.lifetime) return false
+      if (code === 'service_unavailable') { submitted.uncertain = true; setUnconfirmed(true) }
+      else if (code !== 'unauthenticated' && code !== 'account_changed') { submitted.uncertain = false; setUnconfirmed(false); lastRequest.current = null }
+      if (!current()) return false
+      if (code === 'unauthenticated' || code === 'account_changed') onSessionIssue(code)
+      else setMutationError(code)
       return false
     } finally {
-      if (current()) {
+      if (scope.mounted && epoch === scope.lifetime) {
         ++scope.generation
         busy.current = false
         setPending(false)
@@ -130,9 +154,12 @@ function ReviewSession({ project, runs, historyControl, analysisControl, analysi
     }
   }
   function edit(action: ReviewAction, target: ReviewTarget) {
-    setMessage(null); setEditor({ action, target })
+    setMessage(null); setNeedsReopen(false); setEditor({ action, target })
   }
   const errorView = <>
+    {sessionIssue && <div className="project-notice" role="alert"><p className="field-error">{t(`extraction:historySession.${sessionIssue}`)}</p><Button type="button" variant="outline" onClick={onSessionRecovery}>{t('extraction:signIn')}</Button></div>}
+    {unconfirmed && <div className="project-notice" role="alert"><p>{t('unconfirmed')}</p>{!sessionIssue && <Button type="button" variant="outline" disabled={pending} onClick={() => { const request = lastRequest.current; if (request) void act(request.payload.action, {}, undefined, true) }}>{t('retrySubmitted')}</Button>}</div>}
+    {needsReopen && <div className="project-notice" role="status"><p>{t('savedReopen')}</p></div>}
     {loadError && <div className="project-notice" role="alert" data-review-error="load"><p className="field-error">{t(loadError.afterSave ? 'loadErrors.savedRefreshFailed' : loadError.code === 'unauthenticated' ? 'loadErrors.unauthenticated' : 'loadErrors.request_failed')}</p>
       <Button type="button" variant="outline" disabled={pending} onClick={() => loadError.code === 'unauthenticated' ? setRecovery(true) : void load()}>{t(loadError.code === 'unauthenticated' ? 'signIn' : 'reloadDecisions')}</Button>
     </div>}
@@ -213,13 +240,14 @@ function ReviewSession({ project, runs, historyControl, analysisControl, analysi
     </section>
     <p role="status" aria-live="polite" tabIndex={-1} ref={status} className="review-save-status">{message ? t('saved', { skill: message.skill, decision: t(`decisions.${message.decision}`) }) : pending ? t('saving') : ''}</p>
     {!editor && errorView}
+    <div hidden={Boolean(sessionIssue)}>
     {analysisControl}
     <section className="review-area" aria-labelledby="suggestions-heading"><header className="review-area-heading"><div><h2 id="suggestions-heading">{t('suggestions')}</h2><p>{t('intro')}</p></div><Button variant="outline" disabled={pending} onClick={() => edit('manual', {})}><Plus aria-hidden="true" />{t('add')}</Button></header>
       {loading && !data && <p role="status">{t('loading')}</p>}
       {data && <>
         {runs[0] && runs[0].id !== latest?.id && <ExtractionResult run={runs[0]} />}
-        {latest ? <ExtractionResult compact run={{ ...latest, stale: latest.project_version !== project.version }} renderSuggestion={suggestionCard} /> : !runs.length && <p>{t('noAnalysis')}</p>}
-        {!unreviewed.length && !reviews.some(item => item.decision === 'pending') && <p className="project-hint">{t('overview.noPending')}</p>}
+        {latest ? <ExtractionResult compact run={{ ...latest, stale: latest.project_version !== project.version }} renderSuggestion={suggestionCard} /> : analysisReady && !runs.length && <p>{t('noAnalysis')}</p>}
+        {countsReady && !unreviewed.length && !reviews.some(item => item.decision === 'pending') && <p className="project-hint">{t('overview.noPending')}</p>}
         <div className="suggestion-list">{[...restored, ...reviews.filter(item => item.decision === 'pending' && visiblePending.has(item.id))].map(reviewCard)}</div>
       </>}
     </section>
@@ -231,7 +259,8 @@ function ReviewSession({ project, runs, historyControl, analysisControl, analysi
       {earlier.length ? earlier.map(run => <details className="extraction-snapshot" key={run.id}><summary>{savedDate(run.created_at, i18n.resolvedLanguage ?? 'en')} · {t('sourceVersion', { version: run.project_version })}</summary><ExtractionResult run={{ ...run, stale: run.project_version !== project.version }} historical /></details>) : <p>{t('noHistory')}</p>}
       {historyControl}
     </details>
-    {editor && <SkillReviewEditor project={project} {...editor} busy={pending} error={errorView} saveStatus={status} onCancel={() => setEditor(null)} onSaved={() => setEditor(null)} onSave={values => act(editor.action, editor.target, values)} />}
+    </div>
+    {editor && <SkillReviewEditor project={project} {...editor} busy={pending} blocked={Boolean(sessionIssue) || needsReopen} error={errorView} saveStatus={status} onCancel={() => { setNeedsReopen(false); setEditor(null) }} onSaved={() => setEditor(null)} onSave={values => act(editor.action, editor.target, values)} />}
     {recovery && <SessionRecovery onClose={() => setRecovery(false)} onRecovered={() => {
       setMutationError(previous => previous === 'unauthenticated' ? 'retry_after_sign_in' : previous)
       void load()

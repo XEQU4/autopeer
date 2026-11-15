@@ -64,3 +64,16 @@ def current_user(db: Database, session: Annotated[LoginSession, Depends(current_
 
 
 CurrentUser = Annotated[User, Depends(current_user)]
+
+
+def expected_user(request: Request, user: CurrentUser) -> User:
+    # This is a consistency check, never an authentication or ownership source.
+    expected_id = request.headers.get("X-Expected-User-ID")
+    if not expected_id:
+        raise HTTPException(400, detail="expected_user_required")
+    if expected_id != user.id:
+        raise HTTPException(409, detail="account_changed")
+    return user
+
+
+ExpectedUser = Annotated[User, Depends(expected_user)]

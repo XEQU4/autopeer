@@ -14,6 +14,15 @@
 **/*.db-*
 **/*.sqlite*
 **/*.log
+**/*.key
+**/*.pem
+**/*.pfx
+**/*.p12
+**/*.bak
+**/*.backup
+**/secrets
+**/backups
+**/.npmrc
 **/node_modules
 **/.venv
 **/data

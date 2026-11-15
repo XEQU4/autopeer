@@ -12,6 +12,12 @@ Role = Literal[
     "data_analyst_intern",
     "soc_analyst_intern",
     "junior_security_analyst",
+    "fullstack_intern",
+    "mobile_developer_intern",
+    "devops_intern",
+    "data_engineer_intern",
+    "ui_ux_designer_intern",
+    "business_analyst_intern",
 ]
 City = Literal["astana", "almaty", "shymkent", "karaganda", "aktobe", "other"]
 WorkPreference = Literal["remote", "hybrid", "on_site", "flexible"]
@@ -29,6 +35,13 @@ class Credentials(BaseModel):
             return validate_email(value.strip(), check_deliverability=False).normalized.casefold()
         except EmailNotValidError as error:
             raise ValueError("invalid_email") from error
+
+    @field_validator("password")
+    @classmethod
+    def password_has_no_whitespace(cls, value: str) -> str:
+        if any(char.isspace() or char in {"\ufeff", "\u200b"} for char in value):
+            raise ValueError("password_whitespace")
+        return value
 
 
 class ProfileValues(BaseModel):

@@ -9,10 +9,10 @@ from alembic import command
 from app.core.config import Settings
 from app.main import create_app
 from app.models import LoginSession, Profile, User, timestamp
-from app.services.auth import COOKIE, digest
+from app.services.auth import COOKIE, digest, password_hash
 
 ORIGIN = {"Origin": "http://localhost:5173"}
-PASSWORD = "  a strong password  "
+PASSWORD = "a-strong-password"
 
 
 @pytest.fixture
@@ -33,7 +33,10 @@ def client(application):
 
 
 def register(client, email="alice@example.com"):
-    return client.post("/api/auth/register", json={"email": email, "password": PASSWORD})
+    response = client.post("/api/auth/register", json={"email": email, "password": PASSWORD})
+    if response.status_code == 201:
+        client.headers["X-Expected-User-ID"] = response.json()["id"]
+    return response
 
 
 def save_profile(client, name="Alice"):
@@ -99,24 +102,151 @@ def test_registration_rolls_back_if_session_creation_fails(client, application, 
         assert db.scalar(select(func.count()).select_from(Profile)) == 0
 
 
+@pytest.mark.parametrize(
+    "password",
+    [
+        " " * 8,
+        " leadingpass",
+        "trailingpass ",
+        "middle pass",
+        "pass\tword",
+        "pass\u00a0word",
+        "pass\u2003word",
+        "pass\u0085word",
+        "pass\ufeffword",
+        "pass\u200bword",
+    ],
+)
+def test_registration_rejects_password_with_whitespace_without_creating_account(
+    client, application, password
+):
+    response = client.post(
+        "/api/auth/register", json={"email": "blank@example.com", "password": password}
+    )
+    assert response.status_code == 422
+    assert response.json() == {
+        "code": "validation_error", "fields": {"password": "password_whitespace"}
+    }
+    assert client.cookies.get(COOKIE) is None
+    with Session(application.state.engine) as db:
+        assert db.scalar(select(func.count()).select_from(User)) == 0
+        assert db.scalar(select(func.count()).select_from(LoginSession)) == 0
+
+
+@pytest.mark.parametrize(
+    "password",
+    [
+        " " * 8,
+        " leadingpass",
+        "trailingpass ",
+        "middle pass",
+        "pass\tword",
+        "pass\u00a0word",
+        "pass\u2003word",
+        "pass\u0085word",
+        "pass\ufeffword",
+        "pass\u200bword",
+    ],
+)
+def test_existing_password_with_whitespace_cannot_log_in(client, application, password):
+    with Session(application.state.engine) as db:
+        db.add(
+            User(
+                email="legacy@example.com",
+                password_hash=password_hash.hash(password),
+                profile=Profile(),
+            )
+        )
+        db.commit()
+
+    response = client.post(
+        "/api/auth/login", json={"email": "legacy@example.com", "password": password}
+    )
+    assert response.status_code == 422
+    assert response.json() == {
+        "code": "validation_error", "fields": {"password": "password_whitespace"}
+    }
+    assert password not in response.text
+    assert client.cookies.get(COOKIE) is None
+    assert client.get("/api/auth/me").status_code == 401
+    with Session(application.state.engine) as db:
+        assert db.scalar(select(func.count()).select_from(LoginSession)) == 0
+
+
+def test_registration_replaces_only_presented_session(client, application):
+    assert register(client, "alice@example.com").status_code == 201
+    old_cookie = client.cookies.get(COOKIE)
+
+    with TestClient(application, headers=ORIGIN) as other_session:
+        login = other_session.post(
+            "/api/auth/login", json={"email": "alice@example.com", "password": PASSWORD}
+        )
+        assert login.status_code == 200
+        assert register(client, "bob@example.com").status_code == 201
+        assert client.get("/api/auth/me").json()["email"] == "bob@example.com"
+        with TestClient(application, headers=ORIGIN, cookies={COOKIE: old_cookie}) as old_session:
+            old_status = old_session.get("/api/auth/me").status_code
+        assert old_status == 401
+        assert other_session.get("/api/auth/me").json()["email"] == "alice@example.com"
+
+
+def test_registration_failure_keeps_existing_session(client, application, monkeypatch):
+    assert register(client, "alice@example.com").status_code == 201
+    old_cookie = client.cookies.get(COOKIE)
+    assert register(client, "alice@example.com").status_code == 409
+    assert client.get("/api/auth/me").status_code == 200
+
+    def fail(*_args):
+        raise IntegrityError("synthetic failure", None, Exception())
+
+    monkeypatch.setattr("app.routes.accounts.create_session", fail)
+    assert register(client, "bob@example.com").status_code == 503
+    assert client.get("/api/auth/me").json()["email"] == "alice@example.com"
+    with TestClient(application, headers=ORIGIN, cookies={COOKIE: old_cookie}) as old_session:
+        old_status = old_session.get("/api/auth/me").status_code
+    assert old_status == 200
+    with Session(application.state.engine) as db:
+        assert db.scalar(select(func.count()).select_from(User)) == 1
+        assert db.scalar(select(func.count()).select_from(LoginSession)) == 1
+
+
 def test_login_logout_expiry_and_password_not_trimmed(client, application):
-    register(client)
+    password = "ValidP\u00e4ssword123"
+    with Session(application.state.engine) as db:
+        db.add(
+            User(
+                email="alice@example.com",
+                password_hash=password_hash.hash(password),
+                profile=Profile(),
+            )
+        )
+        db.commit()
+    login = client.post(
+        "/api/auth/login", json={"email": "alice@example.com", "password": password}
+    )
+    assert login.status_code == 200
+    client.headers["X-Expected-User-ID"] = login.json()["id"]
     old_token = client.cookies.get(COOKIE)
     assert client.post("/api/auth/logout").status_code == 204
-    assert client.cookies.get(COOKIE) is None
+    assert client.cookies.get(COOKIE) == old_token  # Revoked server-side, not cleared by response.
     assert client.get("/api/auth/me").status_code == 401
     assert (
         client.get("/api/auth/me", headers={"Cookie": f"{COOKIE}={old_token}"}).status_code == 401
     )
-    for email, password in [
-        ("alice@example.com", PASSWORD.strip()),
-        ("nobody@example.com", PASSWORD),
+    padded = client.post(
+        "/api/auth/login", json={"email": "alice@example.com", "password": f" {password} "}
+    )
+    assert padded.status_code == 422
+    assert padded.json()["fields"]["password"] == "password_whitespace"
+    for email, wrong_password in [
+        ("alice@example.com", password.lower()),
+        ("nobody@example.com", password),
     ]:
-        error = client.post("/api/auth/login", json={"email": email, "password": password})
+        error = client.post("/api/auth/login", json={"email": email, "password": wrong_password})
         assert error.status_code == 401 and error.json()["code"] == "invalid_credentials"
     assert (
         client.post(
-            "/api/auth/login", json={"email": "ALICE@example.com", "password": PASSWORD}
+            "/api/auth/login", json={"email": "ALICE@example.com", "password": password}
         ).status_code
         == 200
     )
