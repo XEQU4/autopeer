@@ -143,6 +143,7 @@
     "invalid_city": "Choose a city from the list.",
     "invalid_work_preference": "Choose a work preference from the list.",
     "invalid_credentials": "The email or password is incorrect.",
+    "too_many_attempts": "Too many attempts. Wait a few minutes, then try again.",
     "auth_in_progress": "Another sign-in or registration is in progress in this browser. Wait for it to finish, then try again.",
     "auth_lock_unavailable": "This browser cannot safely coordinate sign-in between tabs. Use a browser that supports Web Locks and try again.",
     "email_in_use": "This email is already in use. Log in or use another email.",

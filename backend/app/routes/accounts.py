@@ -25,6 +25,8 @@ from app.services.auth import (
     digest,
     password_hash,
     set_cookie,
+    throttle,
+    throttle_client,
 )
 
 router = APIRouter(prefix="/api")
@@ -32,6 +34,7 @@ router = APIRouter(prefix="/api")
 
 @router.post("/auth/register", response_model=UserOut, status_code=201)
 def register(data: Credentials, request: Request, response: Response, db: Database):
+    throttle_client(request)
     user = User(email=data.email, password_hash=password_hash.hash(data.password))
     try:
         db.add(user)
@@ -54,10 +57,16 @@ def register(data: Credentials, request: Request, response: Response, db: Databa
 
 @router.post("/auth/login", response_model=UserOut)
 def login(data: Credentials, request: Request, response: Response, db: Database):
+    throttle_client(request)
+    failures = request.app.state.login_failure_limiter
+    # Per-account lockout stops distributed guessing; it is checked before hashing.
+    throttle(failures, data.email)
     user = db.scalar(select(User).where(User.email == data.email))
     valid = password_hash.verify(data.password, user.password_hash if user else DUMMY_HASH)
     if not user or not valid:
+        failures.hit(data.email)
         raise HTTPException(401, detail="invalid_credentials")
+    failures.reset(data.email)
     # Replacing an existing cookie also revokes the session it represented.
     old_token = request.cookies.get(COOKIE)
     if old_token:

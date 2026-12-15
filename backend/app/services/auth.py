@@ -4,7 +4,7 @@ from typing import Annotated
 
 from fastapi import Depends, HTTPException, Request, Response
 from pwdlib import PasswordHash
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
@@ -22,7 +22,25 @@ def digest(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
+def throttle(limiter, key: str) -> None:
+    wait = limiter.retry_after(key)
+    if wait:
+        raise HTTPException(
+            429, detail="too_many_attempts", headers={"Retry-After": str(wait)}
+        )
+
+
+def throttle_client(request: Request) -> None:
+    """Count every register/login attempt per client address."""
+    limiter = request.app.state.auth_client_limiter
+    key = request.client.host if request.client else "unknown"
+    throttle(limiter, key)
+    limiter.hit(key)
+
+
 def create_session(db: Session, user: User) -> str:
+    # Opportunistic cleanup keeps the session table from growing without bound.
+    db.execute(delete(LoginSession).where(LoginSession.expires_at <= timestamp()))
     token = secrets.token_urlsafe(32)
     db.add(
         LoginSession(
