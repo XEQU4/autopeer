@@ -120,6 +120,7 @@ Nothing secret ever goes into `VITE_*` variables.
 | `SESSION_COOKIE_SECURE` | `false` | Set `true` behind HTTPS (also enables HSTS) |
 | `LOGIN_FAILURES_PER_EMAIL` / `..._WINDOW_SECONDS` | `5` / `900` | Account lockout after failed logins |
 | `AUTH_ATTEMPTS_PER_CLIENT` / `AUTH_CLIENT_WINDOW_SECONDS` | `30` / `300` | Register/login attempts per client |
+| `FORWARDED_ALLOW_IPS` | `127.0.0.1` | Proxies whose `X-Forwarded-For` is trusted (uvicorn). Compose sets the private network; set your load balancer's range when deploying, or all users share one client limit |
 
 ## Security
 
@@ -162,6 +163,7 @@ docs/               scope, design system, guides, audits; docs/archive = phase h
 - Live extraction quality depends on the local model. Small models can miss skills, and
   the review step exists to correct that.
 - Single-process deployment: the rate limiter lives in memory and resets on restart.
+  Behind a proxy, it needs `FORWARDED_ALLOW_IPS` (see Configuration) to see real client addresses.
 - Tested in Chromium. Other browsers and assistive technologies have not been formally tested.
 
 ## Docs

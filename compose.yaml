@@ -13,6 +13,10 @@ services:
       - "127.0.0.1:8000:8000"
     env_file:
       - .env
+    environment:
+      # Trust X-Forwarded-For only from the web proxy on the private Compose network,
+      # so authentication limits apply per browser rather than to the proxy as a whole.
+      FORWARDED_ALLOW_IPS: "127.0.0.1,::1,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8"
     volumes:
       - api-data:/app/data
 volumes:

@@ -30,6 +30,8 @@ export default defineConfig({
       '^/api(?:/|$)': {
         target: process.env.API_PROXY_TARGET || 'http://127.0.0.1:8000',
         changeOrigin: true,
+        // Pass the browser's address so the API can rate-limit per client, not per proxy.
+        xfwd: true,
       },
     },
   },

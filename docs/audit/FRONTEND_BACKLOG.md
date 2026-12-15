@@ -370,3 +370,9 @@ See [PHASE11F_REVIEW.md](../archive/PHASE11F_REVIEW.md) and
 independent fixture startup, checked commands and limits. Original findings and
 Phase 11A–11E references remain historical evidence. The Phase 11D concurrency-
 related 503 remains unresolved and is not dismissed as merely a harness issue.
+
+## Status reference — 2026-12-15
+
+P10-UX01 and P10-UX02 were implemented in [Phase 12A](../archive/PHASE12A_REVIEW.md)
+and [Phase 12B](../archive/PHASE12B_REVIEW.md). Re-measurements are in
+[AUDIT_2026-12](AUDIT_2026-12.md#follow-up-same-day). Owner usability review remains open.
