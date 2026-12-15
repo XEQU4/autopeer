@@ -1,0 +1,98 @@
+/*
+ * App motion (DESIGN_SYSTEM.md: 160/200 ms, restrained, no loops, no libraries).
+ * Content is fully visible without animation; every effect is transform/opacity or a
+ * color transition and is removed under prefers-reduced-motion. The landing keeps its
+ * own documented motion in landing.css and is excluded here.
+ */
+
+@keyframes ap-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ap-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ap-reveal {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page entrance: runs when a route mounts, not on locale or theme switches. */
+  .main-content:not(.landing-main) > * {
+    animation: ap-rise var(--motion-normal) ease-out both;
+  }
+
+  /* Lists and cards arrive in a short cascade; capped so long lists never wait. */
+  :is(.jobs-list, .project-list, .suggestion-list) > * {
+    animation: ap-rise var(--motion-normal) ease-out both;
+  }
+  :is(.jobs-list, .project-list, .suggestion-list) > :nth-child(2) { animation-delay: 40ms; }
+  :is(.jobs-list, .project-list, .suggestion-list) > :nth-child(3) { animation-delay: 80ms; }
+  :is(.jobs-list, .project-list, .suggestion-list) > :nth-child(4) { animation-delay: 120ms; }
+  :is(.jobs-list, .project-list, .suggestion-list) > :nth-child(n + 5) { animation-delay: 160ms; }
+
+  /* Disclosure content eases in when opened. */
+  .main-content:not(.landing-main) details[open] > :not(summary) {
+    animation: ap-reveal var(--motion-normal) ease-out both;
+  }
+
+  /* Status messages (saved, errors, live regions) fade in instead of popping. */
+  .form-message > *, .field-error, .review-save-status {
+    animation: ap-fade var(--motion-fast) ease-out both;
+  }
+
+  /* Press feedback on every shared Button; hit area is unchanged. */
+  [data-slot="button"] {
+    transition-property: background-color, border-color, color, box-shadow, transform;
+    transition-duration: var(--motion-fast);
+  }
+  [data-slot="button"]:active:not(:disabled) { transform: scale(0.98); }
+
+  /* Theme switch: colors cross-fade instead of flashing. */
+  body, .site-header, .site-footer { transition: background-color var(--motion-normal), color var(--motion-normal), border-color var(--motion-normal); }
+}
+
+/* Interactive cards: a quiet border shift on hover/focus-within (no shadow, per tokens). */
+:is(.job-row, .project-list .project-card) {
+  transition: border-color var(--motion-fast);
+}
+:is(.job-row, .project-list .project-card):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--primary) 55%, transparent);
+}
+
+/* Outline buttons: the global inset ring uses --primary-foreground, which is invisible on
+   a surface background. Give them a visible border instead. */
+[data-slot="button"].border:hover:not(:disabled) {
+  box-shadow: none;
+  border-color: var(--primary);
+}
+
+/* Disclosure marker: a rotating chevron in place of the browser triangle. */
+.main-content:not(.landing-main) summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+.main-content:not(.landing-main) summary::-webkit-details-marker { display: none; }
+.main-content:not(.landing-main) summary::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  margin-inline: 4px 4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform var(--motion-fast);
+}
+.main-content:not(.landing-main) details[open] > summary::before { transform: rotate(45deg); }
+.main-content:not(.landing-main) summary:hover { color: var(--primary); }
+
+@media (prefers-reduced-motion: reduce) {
+  .main-content:not(.landing-main) summary::before { transition: none; }
+}

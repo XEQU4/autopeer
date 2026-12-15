@@ -1,6 +1,7 @@
 @import "@fontsource-variable/onest";
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./motion.css";
 
 @theme inline {
   --color-background: var(--background);
