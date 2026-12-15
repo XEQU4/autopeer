@@ -6,22 +6,22 @@ not yet validated.** These are audit IDs, not additional PRD acceptance IDs.
 
 ## Documentation changes
 
-- [README](../README.md): current repository/feature state replaces obsolete
+- [README](../../README.md): current repository/feature state replaces obsolete
   no-commit/no-remote and future-integrated-verification claims. Historical phase
   checks retain their own dates and outcomes.
-- [Windows setup](WINDOWS_SETUP.md): Git/Docker prerequisites, private clone,
+- [Windows setup](../WINDOWS_SETUP.md): Git/Docker prerequisites, private clone,
   absent-only `.env` creation, official standalone runtime acquisition, dedicated
   cache initialization, port 11435, explicitly targeted `qwen3:4b` pull, version/
   digest checks, backend URL, migrations, insert-only seed and readiness commands.
   It distinguishes previously tested Ollama 0.40.0 from untested new installations
   and mutable model weights. Fixture-only startup bypasses the live startup helper
   and documents restoration without changing `.env`.
-- [LLM configuration](LLM_CONFIGURATION.md): implemented review/matching replaces
+- [LLM configuration](../LLM_CONFIGURATION.md): implemented review/matching replaces
   the obsolete Phase 06 deferral; provisioning is separate from ordinary startup.
-- [Demo guide](DEMO_GUIDE.md) and [acceptance record](MVP_ACCEPTANCE.md): current
+- [Demo guide](../DEMO_GUIDE.md) and [acceptance record](../MVP_ACCEPTANCE.md): current
   setup links and limitation notes, with original Phase 08 results preserved.
-- Dated references appended to [audit](audit/PHASE10_AUDIT.md) and
-  [backlog](audit/FRONTEND_BACKLOG.md); original findings remain historical evidence.
+- Dated references appended to [audit](../audit/PHASE10_AUDIT.md) and
+  [backlog](../audit/FRONTEND_BACKLOG.md); original findings remain historical evidence.
 
 ## Included checkpoint phases
 

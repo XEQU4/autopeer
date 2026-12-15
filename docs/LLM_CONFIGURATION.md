@@ -112,7 +112,7 @@ startup action. Do not modify iz2.
 
 The initial Phase 05 blockage was a stopped portable Ollama installation. The focused
 fix restored live inference using the separate AutoPeer copy of Ollama 0.40.0 and
-the installed qwen3:4b. See [live results and remaining quality limits](PHASE05_FIX_REVIEW.md).
+the installed qwen3:4b. See [live results and remaining quality limits](archive/PHASE05_FIX_REVIEW.md).
 
 ## Request and validation contract
 
@@ -168,7 +168,7 @@ characters, matching the maximum project text field, and retains surrounding tea
 context. The existing total prompt byte limit still applies. A small normalization map deduplicates
 case/alias variants while keeping SQL/PostgreSQL, Java/JavaScript and React/React Native
 separate. Mechanical quotation validation is **not** proof of personal use or skill.
-The [Phase 05B live evaluation](PHASE05_FIX_REVIEW.md) records improvements and remaining
+The [Phase 05B live evaluation](archive/PHASE05_FIX_REVIEW.md) records improvements and remaining
 reconfirmation/non-use failures. Mechanical validation does not establish semantic quality.
 The [focused reference-based live check](AI_EXTRACTION_REFERENCE_CHECK.md) records a later
 synthetic API evaluation and its limitations.
@@ -227,4 +227,4 @@ Live omissions and misleading clarification questions remain known limitations.
 Recovery of unsaved edits is memory-only across same-account reauthentication; it
 does not survive every reload/navigation/account change. The Phase 11D concurrency-
 related 503 observation remains unresolved; it is not dismissed as a harness issue.
-See [the ordering review](PHASE11D_REVIEW.md).
+See [the ordering review](archive/PHASE11D_REVIEW.md).

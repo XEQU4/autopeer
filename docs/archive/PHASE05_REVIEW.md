@@ -132,7 +132,7 @@ fixture will not analyze arbitrary changed text. Restore the original Ollama mod
 docker compose -f compose.yaml up -d --force-recreate api
 ```
 
-The [configuration guide](LLM_CONFIGURATION.md) includes exact sample fields,
+The [configuration guide](../LLM_CONFIGURATION.md) includes exact sample fields,
 installed-model diagnostics and the precise OLLAMA_MODEL configuration change.
 No .env replacement, model download, host restart or volume removal is required.
 

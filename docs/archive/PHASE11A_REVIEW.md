@@ -44,16 +44,16 @@ tokens, backend contracts, dependencies or AI prompts changed.
 
 ## Changed files
 
-- [SkillReviewSection.tsx](../frontend/src/features/projects/SkillReviewSection.tsx):
+- [SkillReviewSection.tsx](../../frontend/src/features/projects/SkillReviewSection.tsx):
   request lifetime/generation guards, write coordination and separate recovery state.
-- [EN review copy](../frontend/src/locales/en/review.json) and
-  [RU review copy](../frontend/src/locales/ru/review.json): retrieval, saved-refresh
+- [EN review copy](../../frontend/src/locales/en/review.json) and
+  [RU review copy](../../frontend/src/locales/ru/review.json): retrieval, saved-refresh
   and post-sign-in retry messages.
-- [scripts/check-skill-review.js](../scripts/check-skill-review.js): executable
+- [scripts/check-skill-review.js](../../scripts/check-skill-review.js): executable
   browser regression using the already available Playwright MCP tooling.
 - This report and appended dated references in
-  [PHASE10_AUDIT.md](audit/PHASE10_AUDIT.md) and
-  [FRONTEND_BACKLOG.md](audit/FRONTEND_BACKLOG.md).
+  [PHASE10_AUDIT.md](../audit/PHASE10_AUDIT.md) and
+  [FRONTEND_BACKLOG.md](../audit/FRONTEND_BACKLOG.md).
 
 ## Checks actually performed
 

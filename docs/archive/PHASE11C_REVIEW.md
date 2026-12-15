@@ -137,9 +137,9 @@ byte-for-byte unchanged. Audit/backlog additions below preserve their prior text
   `frontend/src/features/projects/ProjectForm.tsx`, `ProjectPages.tsx`,
   `ProjectDraftRoutes.tsx`, `creation-recovery-context.ts`, and
   `frontend/src/locales/en/projects.json`, `frontend/src/locales/ru/projects.json`.
-- Regression: [scripts/check-project-creation.js](../scripts/check-project-creation.js).
+- Regression: [scripts/check-project-creation.js](../../scripts/check-project-creation.js).
 - Documentation: this report and dated P10-02 references appended to
-  [the audit](audit/PHASE10_AUDIT.md) and [the backlog](audit/FRONTEND_BACKLOG.md).
+  [the audit](../audit/PHASE10_AUDIT.md) and [the backlog](../audit/FRONTEND_BACKLOG.md).
 
 Local-only evidence under ignored `tmp/` is not repository-accessible evidence:
 `phase11c-browser.json`, `phase11c-uncertain-{en,ru}-{375,1440}.png`,

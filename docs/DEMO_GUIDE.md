@@ -9,7 +9,7 @@ Instructions completed; clean-machine execution not yet validated.
 
 Known operating limits: unsaved recovery state is memory-only; reload/navigation
 or account changes can discard it. The lock-related 503 observed during
-[Phase 11D](PHASE11D_REVIEW.md) was reproduced with an independent SQLite reader:
+[Phase 11D](archive/PHASE11D_REVIEW.md) was reproduced with an independent SQLite reader:
 the async extraction route blocked its event loop while waiting for a database
 transaction. Its database phases now run in workers, with regression coverage
 for concurrent requests and cancellation. This does not guarantee success under
