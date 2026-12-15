@@ -5,6 +5,15 @@
   "navigation": { "toggle": "Menu", "open": "Open menu", "close": "Close menu" },
   "homeLabel": "AutoPeer home",
   "language": "Interface language",
+  "theme": { "toggle": "Dark theme" },
+  "routeLoading": "Loading page…",
+  "routeError": {
+    "title": "Could not open this page",
+    "description": "Something went wrong. Try opening the page again.",
+    "retry": "Try again",
+    "reload": "Reload page",
+    "recoveryWarning": "Trying again or reloading may discard unsaved text."
+  },
   "languageNames": {
     "en": "English",
     "ru": "Русский"

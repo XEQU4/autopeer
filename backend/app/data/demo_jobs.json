@@ -653,5 +653,3205 @@
         "ru": "Прежде чем принимать решение, уточни задачи, инструменты и ожидаемую поддержку."
       }
     ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-python-api-astana",
+    "title": {
+      "en": "Python API Intern",
+      "ru": "Стажёр Python API"
+    },
+    "employer": {
+      "en": "Qumara Demo Studio — fictional demo organization",
+      "ru": "Qumara Demo Studio — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Help maintain a Python service that tracks workshop reservations and document its API endpoints.",
+      "ru": "Помогай поддерживать сервис бронирования мастерских на Python и документировать его API."
+    },
+    "role": "backend",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "FastAPI",
+          "ru": "FastAPI"
+        },
+        "kind": "tool",
+        "skill": "FastAPI"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "PostgreSQL",
+          "ru": "PostgreSQL"
+        },
+        "kind": "tool",
+        "skill": "PostgreSQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Attend two office days per week in Astana.",
+        "ru": "Посещать офис в Астане два дня в неделю."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-django-service-almaty",
+    "title": {
+      "en": "Junior Django Developer",
+      "ru": "Младший Django-разработчик"
+    },
+    "employer": {
+      "en": "Ortal Demo Works — fictional demo organization",
+      "ru": "Ortal Demo Works — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Develop internal order-management features and investigate reported service errors with a mentor.",
+      "ru": "Разрабатывай функции внутренней системы заказов и разбирай ошибки сервиса вместе с наставником."
+    },
+    "role": "backend",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Django",
+          "ru": "Django"
+        },
+        "kind": "tool",
+        "skill": "Django"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "PostgreSQL",
+          "ru": "PostgreSQL"
+        },
+        "kind": "tool",
+        "skill": "PostgreSQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Work from the Almaty office on weekdays.",
+        "ru": "Работать в офисе Алматы по будням."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-java-service-karaganda",
+    "title": {
+      "en": "Junior Java Backend Developer",
+      "ru": "Младший Java backend-разработчик"
+    },
+    "employer": {
+      "en": "Kerezu Demo Lab — fictional demo organization",
+      "ru": "Kerezu Demo Lab — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Build small Java service features for a fictional equipment-rental product and review API changes.",
+      "ru": "Разрабатывай небольшие функции Java-сервиса для вымышленного проката оборудования и проверяй изменения API."
+    },
+    "role": "backend",
+    "level": "junior",
+    "location": {
+      "en": "Karaganda, Kazakhstan",
+      "ru": "Караганда, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Java",
+          "ru": "Java"
+        },
+        "kind": "tool",
+        "skill": "Java"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Spring Boot",
+          "ru": "Spring Boot"
+        },
+        "kind": "tool",
+        "skill": "Spring Boot"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Agree office days with the team in Karaganda.",
+        "ru": "Согласовать дни работы в офисе Караганды с командой."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-node-api-shymkent",
+    "title": {
+      "en": "Node.js Backend Intern",
+      "ru": "Стажёр Node.js backend"
+    },
+    "employer": {
+      "en": "Terskeu Demo Lab — fictional demo organization",
+      "ru": "Terskeu Demo Lab — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Support API endpoints for a fictional learning platform and add tests alongside a mentor.",
+      "ru": "Помогай поддерживать API вымышленной учебной платформы и добавляй тесты вместе с наставником."
+    },
+    "role": "backend",
+    "level": "intern",
+    "location": {
+      "en": "Shymkent, Kazakhstan",
+      "ru": "Шымкент, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      },
+      {
+        "text": {
+          "en": "Node.js",
+          "ru": "Node.js"
+        },
+        "kind": "tool",
+        "skill": "Node.js"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "TypeScript",
+          "ru": "TypeScript"
+        },
+        "kind": "tool",
+        "skill": "TypeScript"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Availability for 20 hours per week in Shymkent.",
+        "ru": "Возможность работать 20 часов в неделю в Шымкенте."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-python-testing-remote",
+    "title": {
+      "en": "Junior Python Service Developer",
+      "ru": "Младший разработчик Python-сервисов"
+    },
+    "employer": {
+      "en": "Syrnai Demo Systems — fictional demo organization",
+      "ru": "Syrnai Demo Systems — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Improve a fictional notification service, review logs and write automated tests.",
+      "ru": "Улучшай вымышленный сервис уведомлений, проверяй логи и пиши автоматические тесты."
+    },
+    "role": "backend",
+    "level": "junior",
+    "location": {
+      "en": "Kazakhstan",
+      "ru": "Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "pytest",
+          "ru": "pytest"
+        },
+        "kind": "tool",
+        "skill": "pytest"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "FastAPI",
+          "ru": "FastAPI"
+        },
+        "kind": "tool",
+        "skill": "FastAPI"
+      },
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Join team meetings during Kazakhstan business hours.",
+        "ru": "Участвовать во встречах команды в рабочее время Казахстана."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-react-portal-almaty",
+    "title": {
+      "en": "React Frontend Intern",
+      "ru": "Стажёр React frontend"
+    },
+    "employer": {
+      "en": "Aqbolat Demo Studio — fictional demo organization",
+      "ru": "Aqbolat Demo Studio — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Create accessible forms for a fictional community portal and test layouts on small screens.",
+      "ru": "Создавай доступные формы для вымышленного портала сообщества и проверяй вёрстку на небольших экранах."
+    },
+    "role": "frontend",
+    "level": "intern",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      },
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      },
+      {
+        "text": {
+          "en": "CSS",
+          "ru": "CSS"
+        },
+        "kind": "tool",
+        "skill": "CSS"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Attend a weekly design review in Almaty.",
+        "ru": "Посещать еженедельную встречу по дизайну в Алматы."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-typescript-ui-astana",
+    "title": {
+      "en": "Junior TypeScript UI Developer",
+      "ru": "Младший TypeScript UI-разработчик"
+    },
+    "employer": {
+      "en": "Botaqum Demo Studio — fictional demo organization",
+      "ru": "Botaqum Demo Studio — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Implement interface components for a fictional scheduling product and discuss acceptance criteria with QA.",
+      "ru": "Разрабатывай компоненты интерфейса вымышленного сервиса расписаний и обсуждай критерии приёмки с QA."
+    },
+    "role": "frontend",
+    "level": "junior",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "TypeScript",
+          "ru": "TypeScript"
+        },
+        "kind": "tool",
+        "skill": "TypeScript"
+      },
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      },
+      {
+        "text": {
+          "en": "CSS",
+          "ru": "CSS"
+        },
+        "kind": "tool",
+        "skill": "CSS"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Work from the Astana office twice a week.",
+        "ru": "Работать в офисе Астаны два раза в неделю."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-vue-interface-aktobe",
+    "title": {
+      "en": "Junior Vue Developer",
+      "ru": "Младший Vue-разработчик"
+    },
+    "employer": {
+      "en": "Zereq Demo Works — fictional demo organization",
+      "ru": "Zereq Demo Works — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Maintain dashboard pages for a fictional local transport service and work with API responses.",
+      "ru": "Поддерживай страницы панели вымышленного транспортного сервиса и работай с ответами API."
+    },
+    "role": "frontend",
+    "level": "junior",
+    "location": {
+      "en": "Aktobe, Kazakhstan",
+      "ru": "Актобе, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      },
+      {
+        "text": {
+          "en": "Vue.js",
+          "ru": "Vue.js"
+        },
+        "kind": "tool",
+        "skill": "Vue.js"
+      },
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      },
+      {
+        "text": {
+          "en": "CSS",
+          "ru": "CSS"
+        },
+        "kind": "tool",
+        "skill": "CSS"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "TypeScript",
+          "ru": "TypeScript"
+        },
+        "kind": "tool",
+        "skill": "TypeScript"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Work on site in Aktobe.",
+        "ru": "Работать в офисе в Актобе."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-html-accessibility-remote",
+    "title": {
+      "en": "Frontend Accessibility Intern",
+      "ru": "Стажёр по доступности frontend"
+    },
+    "employer": {
+      "en": "Aruqar Demo Systems — fictional demo organization",
+      "ru": "Aruqar Demo Systems — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Help improve keyboard access and semantic markup in a fictional booking interface.",
+      "ru": "Помогай улучшать управление с клавиатуры и семантическую разметку вымышленного интерфейса бронирования."
+    },
+    "role": "frontend",
+    "level": "intern",
+    "location": {
+      "en": "Kazakhstan",
+      "ru": "Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      },
+      {
+        "text": {
+          "en": "CSS",
+          "ru": "CSS"
+        },
+        "kind": "tool",
+        "skill": "CSS"
+      },
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Participate in remote reviews during Kazakhstan working hours.",
+        "ru": "Участвовать в удалённых проверках в рабочее время Казахстана."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-react-testing-pavlodar",
+    "title": {
+      "en": "Junior Frontend Developer",
+      "ru": "Младший frontend-разработчик"
+    },
+    "employer": {
+      "en": "Ainala Demo Lab — fictional demo organization",
+      "ru": "Ainala Demo Lab — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Build interface screens for a fictional inventory app and add component tests.",
+      "ru": "Разрабатывай экраны интерфейса вымышленного приложения складского учёта и добавляй тесты компонентов."
+    },
+    "role": "frontend",
+    "level": "junior",
+    "location": {
+      "en": "Pavlodar, Kazakhstan",
+      "ru": "Павлодар, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      },
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "TypeScript",
+          "ru": "TypeScript"
+        },
+        "kind": "tool",
+        "skill": "TypeScript"
+      },
+      {
+        "text": {
+          "en": "Jest",
+          "ru": "Jest"
+        },
+        "kind": "tool",
+        "skill": "Jest"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Join planned team sessions in Pavlodar.",
+        "ru": "Участвовать в запланированных встречах команды в Павлодаре."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-web-general-astana",
+    "title": {
+      "en": "Web Development Intern",
+      "ru": "Стажёр веб-разработки"
+    },
+    "employer": {
+      "en": "Koktemu Demo Works — fictional demo organization",
+      "ru": "Koktemu Demo Works — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Assist a mentor with a fictional event website, including forms and content updates.",
+      "ru": "Помогай наставнику с вымышленным сайтом мероприятий: формами и обновлением содержимого."
+    },
+    "role": "general_it",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      },
+      {
+        "text": {
+          "en": "CSS",
+          "ru": "CSS"
+        },
+        "kind": "tool",
+        "skill": "CSS"
+      },
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Availability for 24 hours per week in Astana.",
+        "ru": "Возможность работать 24 часа в неделю в Астане."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-full-stack-almaty",
+    "title": {
+      "en": "Junior Full-Stack Developer",
+      "ru": "Младший full-stack-разработчик"
+    },
+    "employer": {
+      "en": "Taraqy Demo Studio — fictional demo organization",
+      "ru": "Taraqy Demo Studio — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Work on a fictional library catalogue, from React forms to Python API endpoints.",
+      "ru": "Работай над вымышленным библиотечным каталогом: от форм React до API на Python."
+    },
+    "role": "general_it",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "React",
+          "ru": "React"
+        },
+        "kind": "tool",
+        "skill": "React"
+      },
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "FastAPI",
+          "ru": "FastAPI"
+        },
+        "kind": "tool",
+        "skill": "FastAPI"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Coordinate office days with the team in Almaty.",
+        "ru": "Согласовать офисные дни с командой в Алматы."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-php-web-atyrau",
+    "title": {
+      "en": "Junior PHP Web Developer",
+      "ru": "Младший PHP веб-разработчик"
+    },
+    "employer": {
+      "en": "Tulqar Demo Lab — fictional demo organization",
+      "ru": "Tulqar Demo Lab — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Maintain a fictional stock-management website and fix issues in server-side forms.",
+      "ru": "Поддерживай вымышленный сайт складского учёта и исправляй ошибки серверной обработки форм."
+    },
+    "role": "backend",
+    "level": "junior",
+    "location": {
+      "en": "Atyrau, Kazakhstan",
+      "ru": "Атырау, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "PHP",
+          "ru": "PHP"
+        },
+        "kind": "tool",
+        "skill": "PHP"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      },
+      {
+        "text": {
+          "en": "HTML",
+          "ru": "HTML"
+        },
+        "kind": "tool",
+        "skill": "HTML"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Laravel",
+          "ru": "Laravel"
+        },
+        "kind": "tool",
+        "skill": "Laravel"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Work from the Atyrau office on weekdays.",
+        "ru": "Работать в офисе Атырау по будням."
+      }
+    ]
+  },
+  {
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active",
+    "id": "demo-v2-dotnet-api-kostanay",
+    "title": {
+      "en": "Junior .NET API Developer",
+      "ru": "Младший .NET API-разработчик"
+    },
+    "employer": {
+      "en": "Qyranq Demo Works — fictional demo organization",
+      "ru": "Qyranq Demo Works — вымышленная демоорганизация"
+    },
+    "description": {
+      "en": "Add endpoints to a fictional document-tracking service and review requests with the team.",
+      "ru": "Добавляй эндпоинты в вымышленный сервис учёта документов и обсуждай запросы с командой."
+    },
+    "role": "backend",
+    "level": "junior",
+    "location": {
+      "en": "Kostanay, Kazakhstan",
+      "ru": "Костанай, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "C#",
+          "ru": "C#"
+        },
+        "kind": "tool",
+        "skill": "C#"
+      },
+      {
+        "text": {
+          "en": ".NET",
+          "ru": ".NET"
+        },
+        "kind": "tool",
+        "skill": ".NET"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Attend team meetings in Kostanay twice per week.",
+        "ru": "Участвовать во встречах команды в Костанае два раза в неделю."
+      }
+    ]
+  },
+  {
+    "id": "demo-v2-qa-manual-web-astana",
+    "title": {
+      "en": "Web QA Intern",
+      "ru": "Стажёр по тестированию веб-приложений"
+    },
+    "employer": {
+      "en": "Kiyalberry Workshop — fictional organization",
+      "ru": "Kiyalberry Workshop — вымышленная организация"
+    },
+    "description": {
+      "en": "Test a fictional booking website using documented cases and report reproducible defects.",
+      "ru": "Проверяй учебный сайт бронирования по тест-кейсам и описывай воспроизводимые ошибки."
+    },
+    "role": "qa",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Attend a weekly review with the team.",
+        "ru": "Участвовать в еженедельном разборе с командой."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-qa-api-almaty",
+    "title": {
+      "en": "Junior API Tester",
+      "ru": "Начинающий тестировщик API"
+    },
+    "employer": {
+      "en": "Tumarwind Studio — fictional organization",
+      "ru": "Tumarwind Studio — вымышленная организация"
+    },
+    "description": {
+      "en": "Check API responses for a fictional delivery service and document unexpected results.",
+      "ru": "Проверяй ответы API учебного сервиса доставки и документируй неожиданные результаты."
+    },
+    "role": "qa",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Familiarity with API quality practices",
+          "ru": "Знакомство с практиками проверки качества API"
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Work from the office during the training period.",
+        "ru": "Во время обучения работать из офиса."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-qa-automation-karaganda",
+    "title": {
+      "en": "QA Automation Intern",
+      "ru": "Стажёр по автоматизации тестирования"
+    },
+    "employer": {
+      "en": "Ornekite Systems — fictional organization",
+      "ru": "Ornekite Systems — вымышленная организация"
+    },
+    "description": {
+      "en": "Write small automated checks for a fictional inventory interface with support from a mentor.",
+      "ru": "Пиши небольшие автоматические проверки учебного интерфейса учёта товаров с поддержкой наставника."
+    },
+    "role": "qa",
+    "level": "intern",
+    "location": {
+      "en": "Karaganda, Kazakhstan",
+      "ru": "Караганда, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Selenium",
+          "ru": "Selenium"
+        },
+        "kind": "tool",
+        "skill": "Selenium"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "Pytest",
+          "ru": "Pytest"
+        },
+        "kind": "tool",
+        "skill": "Pytest"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Join two in-person team sessions each week.",
+        "ru": "Посещать две очные встречи команды в неделю."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-qa-mobile-shymkent",
+    "title": {
+      "en": "Mobile QA Intern",
+      "ru": "Стажёр по тестированию мобильных приложений"
+    },
+    "employer": {
+      "en": "Saryqeel Lab — fictional organization",
+      "ru": "Saryqeel Lab — вымышленная организация"
+    },
+    "description": {
+      "en": "Check a fictional mobile event app on test devices and record clear reproduction steps.",
+      "ru": "Проверяй учебное мобильное приложение для мероприятий на тестовых устройствах и записывай шаги воспроизведения ошибок."
+    },
+    "role": "qa",
+    "level": "intern",
+    "location": {
+      "en": "Shymkent, Kazakhstan",
+      "ru": "Шымкент, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Android Studio",
+          "ru": "Android Studio"
+        },
+        "kind": "tool",
+        "skill": "Android Studio"
+      },
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Use the shared test devices at the office.",
+        "ru": "Использовать общие тестовые устройства в офисе."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-qa-playwright-remote",
+    "title": {
+      "en": "Junior Web Test Engineer",
+      "ru": "Начинающий инженер по тестированию веб-приложений"
+    },
+    "employer": {
+      "en": "Kokmira Lab — fictional organization",
+      "ru": "Kokmira Lab — вымышленная организация"
+    },
+    "description": {
+      "en": "Maintain browser checks for a fictional learning portal and investigate failing cases.",
+      "ru": "Поддерживай браузерные проверки учебного портала и разбирай причины ошибок в тестах."
+    },
+    "role": "qa",
+    "level": "junior",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Playwright",
+          "ru": "Playwright"
+        },
+        "kind": "tool",
+        "skill": "Playwright"
+      },
+      {
+        "text": {
+          "en": "JavaScript",
+          "ru": "JavaScript"
+        },
+        "kind": "tool",
+        "skill": "JavaScript"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Coordinate work during Kazakhstan business hours.",
+        "ru": "Согласовывать рабочее время с командой в часовом поясе Казахстана."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-qa-sql-pavlodar",
+    "title": {
+      "en": "Software Testing Intern",
+      "ru": "Стажёр по тестированию ПО"
+    },
+    "employer": {
+      "en": "Asyqora Works — fictional organization",
+      "ru": "Asyqora Works — вымышленная организация"
+    },
+    "description": {
+      "en": "Run regression checks for a fictional scheduling tool and verify changes to sample records.",
+      "ru": "Проводить регрессионные проверки учебного планировщика и сверять изменения тестовых записей."
+    },
+    "role": "qa",
+    "level": "intern",
+    "location": {
+      "en": "Pavlodar, Kazakhstan",
+      "ru": "Павлодар, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "part_time",
+    "required": [
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      },
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Be available for a part-time schedule agreed with the team.",
+        "ru": "Быть доступным по согласованному с командой графику частичной занятости."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-qa-python-atyrau",
+    "title": {
+      "en": "Junior Python QA Engineer",
+      "ru": "Начинающий QA-инженер Python"
+    },
+    "employer": {
+      "en": "Saumelix Studio — fictional organization",
+      "ru": "Saumelix Studio — вымышленная организация"
+    },
+    "description": {
+      "en": "Create repeatable checks for a fictional reporting API and discuss failures with developers.",
+      "ru": "Создавай повторяемые проверки учебного API отчётов и обсуждай ошибки с разработчиками."
+    },
+    "role": "qa",
+    "level": "junior",
+    "location": {
+      "en": "Atyrau, Kazakhstan",
+      "ru": "Атырау, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Pytest",
+          "ru": "Pytest"
+        },
+        "kind": "tool",
+        "skill": "Pytest"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Postman",
+          "ru": "Postman"
+        },
+        "kind": "tool",
+        "skill": "Postman"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Write short bug reports in Russian or English.",
+        "ru": "Писать короткие отчёты об ошибках на русском или английском."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-excel-astana",
+    "title": {
+      "en": "Data Analyst Intern",
+      "ru": "Стажёр-аналитик данных"
+    },
+    "employer": {
+      "en": "Jelqora Analytics — fictional organization",
+      "ru": "Jelqora Analytics — вымышленная организация"
+    },
+    "description": {
+      "en": "Clean a fictional survey dataset and prepare a short summary for the project team.",
+      "ru": "Очищай учебные данные опроса и готовь краткую сводку для команды проекта."
+    },
+    "role": "data_analysis",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Explain assumptions when presenting a summary.",
+        "ru": "Объяснять допущения при представлении сводки."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-python-almaty",
+    "title": {
+      "en": "Junior Data Analyst",
+      "ru": "Начинающий аналитик данных"
+    },
+    "employer": {
+      "en": "Aspanora Studio — fictional organization",
+      "ru": "Aspanora Studio — вымышленная организация"
+    },
+    "description": {
+      "en": "Explore fictional service usage data and prepare reproducible analysis notebooks.",
+      "ru": "Исследуй учебные данные об использовании сервиса и готовь воспроизводимые аналитические ноутбуки."
+    },
+    "role": "data_analysis",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "pandas",
+          "ru": "pandas"
+        },
+        "kind": "tool",
+        "skill": "pandas"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Jupyter",
+          "ru": "Jupyter"
+        },
+        "kind": "tool",
+        "skill": "Jupyter"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Discuss findings with colleagues from different teams.",
+        "ru": "Обсуждать результаты с коллегами из разных команд."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-bi-shymkent",
+    "title": {
+      "en": "BI Reporting Intern",
+      "ru": "Стажёр по BI-отчётности"
+    },
+    "employer": {
+      "en": "Kesteva Workshop — fictional organization",
+      "ru": "Kesteva Workshop — вымышленная организация"
+    },
+    "description": {
+      "en": "Build a fictional operations dashboard and check the figures against sample tables.",
+      "ru": "Создавай учебный операционный дашборд и сверяй показатели с тестовыми таблицами."
+    },
+    "role": "data_analysis",
+    "level": "intern",
+    "location": {
+      "en": "Shymkent, Kazakhstan",
+      "ru": "Шымкент, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Power BI",
+          "ru": "Power BI"
+        },
+        "kind": "tool",
+        "skill": "Power BI"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      },
+      {
+        "text": {
+          "en": "Understanding of reporting metrics",
+          "ru": "Понимание метрик отчётности"
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Clarify reporting definitions with the project mentor.",
+        "ru": "Уточнять определения показателей с наставником проекта."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-tableau-karaganda",
+    "title": {
+      "en": "Junior BI Analyst",
+      "ru": "Начинающий BI-аналитик"
+    },
+    "employer": {
+      "en": "Ordamisu Insights — fictional organization",
+      "ru": "Ordamisu Insights — вымышленная организация"
+    },
+    "description": {
+      "en": "Develop charts from a fictional sales dataset and explain how each measure is calculated.",
+      "ru": "Создавай графики по учебному набору данных о продажах и объясняй расчёт каждого показателя."
+    },
+    "role": "data_analysis",
+    "level": "junior",
+    "location": {
+      "en": "Karaganda, Kazakhstan",
+      "ru": "Караганда, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Tableau",
+          "ru": "Tableau"
+        },
+        "kind": "tool",
+        "skill": "Tableau"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      },
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Present work in a short team review.",
+        "ru": "Представлять работу на коротком командном разборе."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-pandas-remote",
+    "title": {
+      "en": "Python Data Intern",
+      "ru": "Стажёр по обработке данных на Python"
+    },
+    "employer": {
+      "en": "Saznori Lab — fictional organization",
+      "ru": "Saznori Lab — вымышленная организация"
+    },
+    "description": {
+      "en": "Transform fictional CSV files and document basic quality checks for a small dataset.",
+      "ru": "Обрабатывай учебные CSV-файлы и документируй базовые проверки качества небольшого набора данных."
+    },
+    "role": "data_analysis",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "part_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "pandas",
+          "ru": "pandas"
+        },
+        "kind": "tool",
+        "skill": "pandas"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Be available for a part-time schedule in Kazakhstan time.",
+        "ru": "Быть доступным неполный рабочий день по времени Казахстана."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-sql-pavlodar",
+    "title": {
+      "en": "Junior Product Analyst",
+      "ru": "Начинающий продуктовый аналитик"
+    },
+    "employer": {
+      "en": "Baspalune Studio — fictional organization",
+      "ru": "Baspalune Studio — вымышленная организация"
+    },
+    "description": {
+      "en": "Query fictional product events and check metric definitions before sharing a report.",
+      "ru": "Делай запросы к учебным событиям продукта и проверяй определения метрик перед подготовкой отчёта."
+    },
+    "role": "data_analysis",
+    "level": "junior",
+    "location": {
+      "en": "Pavlodar, Kazakhstan",
+      "ru": "Павлодар, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      },
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Power BI",
+          "ru": "Power BI"
+        },
+        "kind": "tool",
+        "skill": "Power BI"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Review metric definitions with a teammate.",
+        "ru": "Сверять определения метрик с коллегой."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-data-bi-aktobe",
+    "title": {
+      "en": "Reporting Analyst Intern",
+      "ru": "Стажёр-аналитик отчётности"
+    },
+    "employer": {
+      "en": "Keruvela Data — fictional organization",
+      "ru": "Keruvela Data — вымышленная организация"
+    },
+    "description": {
+      "en": "Prepare sample weekly reports and validate missing values in a fictional dataset.",
+      "ru": "Готовь учебные еженедельные отчёты и проверяй пропущенные значения в наборе данных."
+    },
+    "role": "data_analysis",
+    "level": "intern",
+    "location": {
+      "en": "Aktobe, Kazakhstan",
+      "ru": "Актобе, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      },
+      {
+        "text": {
+          "en": "Power BI",
+          "ru": "Power BI"
+        },
+        "kind": "tool",
+        "skill": "Power BI"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Attend mentor check-ins at the office.",
+        "ru": "Приходить в офис на встречи с наставником."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-soc-alert-triage",
+    "title": {
+      "en": "SOC Alert Triage Intern",
+      "ru": "Стажёр SOC: разбор оповещений"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 01 — fictional organization",
+      "ru": "Demo Security Workshop 01 — вымышленная организация"
+    },
+    "description": {
+      "en": "Review example authentication alerts, document findings and escalate uncertain cases with a mentor.",
+      "ru": "Разбирай примеры оповещений об аутентификации, фиксируй наблюдения и передавай спорные случаи наставнику."
+    },
+    "role": "soc",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Splunk",
+          "ru": "Splunk"
+        },
+        "kind": "tool",
+        "skill": "Splunk"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Experience with a ticket tracking system",
+          "ru": "Опыт работы с системой учёта заявок"
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Available 20 hours weekly; confirm the schedule.",
+        "ru": "Занятость 20 часов в неделю; уточни расписание."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-soc-log-review",
+    "title": {
+      "en": "Junior SOC Log Analyst",
+      "ru": "Начинающий аналитик логов SOC"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 02 — fictional organization",
+      "ru": "Demo Security Workshop 02 — вымышленная организация"
+    },
+    "description": {
+      "en": "Investigate system and web server log events and prepare concise handover notes for an analyst team.",
+      "ru": "Изучай события в системных и веб-логах и готовь краткие заметки для передачи смене аналитиков."
+    },
+    "role": "soc",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Wireshark",
+          "ru": "Wireshark"
+        },
+        "kind": "tool",
+        "skill": "Wireshark"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Splunk",
+          "ru": "Splunk"
+        },
+        "kind": "tool",
+        "skill": "Splunk"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "On-site shifts; confirm the shift rotation.",
+        "ru": "Работа в офисе по сменам; уточни график."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-soc-siem-lab",
+    "title": {
+      "en": "SIEM Monitoring Intern",
+      "ru": "Стажёр по мониторингу SIEM"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 03 — fictional organization",
+      "ru": "Demo Security Workshop 03 — вымышленная организация"
+    },
+    "description": {
+      "en": "Practice investigating sample SIEM events and writing investigation notes in a training environment.",
+      "ru": "Тренируйся разбирать события SIEM и описывать ход проверки в учебной среде."
+    },
+    "role": "soc",
+    "level": "intern",
+    "location": {
+      "en": "Karaganda, Kazakhstan",
+      "ru": "Караганда, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Splunk",
+          "ru": "Splunk"
+        },
+        "kind": "tool",
+        "skill": "Splunk"
+      },
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Mentor-led internship; confirm weekly hours.",
+        "ru": "Стажировка с наставником; уточни число часов в неделю."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-soc-phishing",
+    "title": {
+      "en": "Phishing Analysis Intern",
+      "ru": "Стажёр по анализу фишинга"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 04 — fictional organization",
+      "ru": "Demo Security Workshop 04 — вымышленная организация"
+    },
+    "description": {
+      "en": "Examine simulated suspicious emails and document indicators for review by a senior analyst.",
+      "ru": "Изучай учебные подозрительные письма и фиксируй индикаторы для проверки старшим аналитиком."
+    },
+    "role": "soc",
+    "level": "intern",
+    "location": {
+      "en": "Shymkent, Kazakhstan",
+      "ru": "Шымкент, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Wireshark",
+          "ru": "Wireshark"
+        },
+        "kind": "tool",
+        "skill": "Wireshark"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Training examples may be in English; confirm the expected reading level.",
+        "ru": "Учебные примеры могут быть на английском; уточни нужный уровень чтения."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-soc-network-events",
+    "title": {
+      "en": "Junior Network Security Monitor",
+      "ru": "Начинающий специалист мониторинга сети"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 05 — fictional organization",
+      "ru": "Demo Security Workshop 05 — вымышленная организация"
+    },
+    "description": {
+      "en": "Review network alerts and packet captures with guidance and record the evidence behind each escalation.",
+      "ru": "Разбирай сетевые оповещения и захваты пакетов с наставником и фиксируй основания для эскалации."
+    },
+    "role": "soc",
+    "level": "junior",
+    "location": {
+      "en": "Pavlodar, Kazakhstan",
+      "ru": "Павлодар, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Wireshark",
+          "ru": "Wireshark"
+        },
+        "kind": "tool",
+        "skill": "Wireshark"
+      },
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "On-site work; confirm the support rota.",
+        "ru": "Работа в офисе; уточни график дежурств."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-security-access",
+    "title": {
+      "en": "Access Review Intern",
+      "ru": "Стажёр по проверке доступов"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 06 — fictional organization",
+      "ru": "Demo Security Workshop 06 — вымышленная организация"
+    },
+    "description": {
+      "en": "Compare sample access lists with documented approvals and prepare exceptions for a security mentor.",
+      "ru": "Сверяй учебные списки доступов с согласованиями и передавай расхождения наставнику по безопасности."
+    },
+    "role": "security",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Handle example access records carefully; discuss confidentiality expectations.",
+        "ru": "Работа с учебными данными о доступах; уточни требования к конфиденциальности."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-security-python",
+    "title": {
+      "en": "Junior Security Automation Assistant",
+      "ru": "Начинающий помощник по автоматизации безопасности"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 07 — fictional organization",
+      "ru": "Demo Security Workshop 07 — вымышленная организация"
+    },
+    "description": {
+      "en": "Write small scripts to organize scanner results and help the team track remediation tasks.",
+      "ru": "Пиши небольшие скрипты для обработки результатов сканирования и помогай команде отслеживать исправления."
+    },
+    "role": "security",
+    "level": "junior",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      },
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "SQL",
+          "ru": "SQL"
+        },
+        "kind": "tool",
+        "skill": "SQL"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Discuss prioritization of remediation with the security team.",
+        "ru": "Обсуждай приоритеты исправлений с командой безопасности."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-security-app-review",
+    "title": {
+      "en": "Application Security Intern",
+      "ru": "Стажёр по безопасности приложений"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 08 — fictional organization",
+      "ru": "Demo Security Workshop 08 — вымышленная организация"
+    },
+    "description": {
+      "en": "Help reproduce issues in a deliberately vulnerable training app and record clear reproduction steps.",
+      "ru": "Помогай воспроизводить ошибки в учебном уязвимом приложении и описывай шаги воспроизведения."
+    },
+    "role": "security",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Burp Suite",
+          "ru": "Burp Suite"
+        },
+        "kind": "tool",
+        "skill": "Burp Suite"
+      },
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Only test systems explicitly assigned for training.",
+        "ru": "Проверяй только специально выделенные учебные системы."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-security-vulnerability",
+    "title": {
+      "en": "Junior Vulnerability Management Assistant",
+      "ru": "Начинающий специалист по уязвимостям"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 09 — fictional organization",
+      "ru": "Demo Security Workshop 09 — вымышленная организация"
+    },
+    "description": {
+      "en": "Organize findings from approved vulnerability scans and follow up on remediation tickets.",
+      "ru": "Систематизируй результаты согласованных проверок уязвимостей и отслеживай задачи на исправление."
+    },
+    "role": "security",
+    "level": "junior",
+    "location": {
+      "en": "Aktobe, Kazakhstan",
+      "ru": "Актобе, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Nmap",
+          "ru": "Nmap"
+        },
+        "kind": "tool",
+        "skill": "Nmap"
+      },
+      {
+        "text": {
+          "en": "Excel",
+          "ru": "Excel"
+        },
+        "kind": "tool",
+        "skill": "Excel"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "The team reviews scanner results before tickets are assigned.",
+        "ru": "Команда проверяет результаты сканирования перед назначением задач."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-devops-ci",
+    "title": {
+      "en": "CI Pipeline Intern",
+      "ru": "Стажёр по CI"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 10 — fictional organization",
+      "ru": "Demo Security Workshop 10 — вымышленная организация"
+    },
+    "description": {
+      "en": "Help maintain test pipelines for a small service and document failed build investigations.",
+      "ru": "Помогай поддерживать тестовые пайплайны небольшого сервиса и описывай причины неудачных сборок."
+    },
+    "role": "devops",
+    "level": "intern",
+    "location": {
+      "en": "Almaty, Kazakhstan",
+      "ru": "Алматы, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "GitHub Actions",
+          "ru": "GitHub Actions"
+        },
+        "kind": "tool",
+        "skill": "GitHub Actions"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      },
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Mentor-led reviews; agree on a 20-hour weekly schedule.",
+        "ru": "Проверка задач с наставником; согласуй график на 20 часов в неделю."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-devops-linux",
+    "title": {
+      "en": "Junior Linux Operations Assistant",
+      "ru": "Начинающий помощник по Linux"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 11 — fictional organization",
+      "ru": "Demo Security Workshop 11 — вымышленная организация"
+    },
+    "description": {
+      "en": "Support test Linux servers, inspect service logs and update routine operations documentation.",
+      "ru": "Поддерживай тестовые Linux-серверы, изучай логи сервисов и обновляй инструкции по типовым операциям."
+    },
+    "role": "devops",
+    "level": "junior",
+    "location": {
+      "en": "Karaganda, Kazakhstan",
+      "ru": "Караганда, Казахстан"
+    },
+    "arrangement": "on_site",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      },
+      {
+        "text": {
+          "en": "Bash",
+          "ru": "Bash"
+        },
+        "kind": "tool",
+        "skill": "Bash"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Occasional supervised maintenance; confirm the schedule.",
+        "ru": "Периодическое обслуживание под присмотром; уточни график."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-devops-containers",
+    "title": {
+      "en": "Container Platform Intern",
+      "ru": "Стажёр по контейнерной платформе"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 12 — fictional organization",
+      "ru": "Demo Security Workshop 12 — вымышленная организация"
+    },
+    "description": {
+      "en": "Build and troubleshoot containers in a development environment with a senior engineer.",
+      "ru": "Собирай и проверяй контейнеры в среде разработки вместе со старшим инженером."
+    },
+    "role": "devops",
+    "level": "intern",
+    "location": {
+      "en": "Astana, Kazakhstan",
+      "ru": "Астана, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "internship",
+    "required": [
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      },
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "Bash",
+          "ru": "Bash"
+        },
+        "kind": "tool",
+        "skill": "Bash"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Training environment only; confirm working hours.",
+        "ru": "Работа только в учебной среде; уточни часы занятости."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-devops-monitoring",
+    "title": {
+      "en": "Junior Monitoring Assistant",
+      "ru": "Начинающий помощник по мониторингу"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 13 — fictional organization",
+      "ru": "Demo Security Workshop 13 — вымышленная организация"
+    },
+    "description": {
+      "en": "Maintain simple service health dashboards and investigate practice alerts with the operations team.",
+      "ru": "Поддерживай простые панели состояния сервисов и разбирай учебные оповещения с командой эксплуатации."
+    },
+    "role": "devops",
+    "level": "junior",
+    "location": {
+      "en": "Shymkent, Kazakhstan",
+      "ru": "Шымкент, Казахстан"
+    },
+    "arrangement": "hybrid",
+    "employment_type": "full_time",
+    "required": [
+      {
+        "text": {
+          "en": "Grafana",
+          "ru": "Grafana"
+        },
+        "kind": "tool",
+        "skill": "Grafana"
+      },
+      {
+        "text": {
+          "en": "Linux",
+          "ru": "Linux"
+        },
+        "kind": "tool",
+        "skill": "Linux"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "Prometheus",
+          "ru": "Prometheus"
+        },
+        "kind": "tool",
+        "skill": "Prometheus"
+      },
+      {
+        "text": {
+          "en": "Python",
+          "ru": "Python"
+        },
+        "kind": "tool",
+        "skill": "Python"
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Discuss the team's availability expectations before accepting.",
+        "ru": "До согласия уточни ожидания команды по доступности."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
+  },
+  {
+    "id": "demo-v2-devops-release",
+    "title": {
+      "en": "Release Engineering Intern",
+      "ru": "Стажёр по выпуску версий"
+    },
+    "employer": {
+      "en": "Demo Security Workshop 14 — fictional organization",
+      "ru": "Demo Security Workshop 14 — вымышленная организация"
+    },
+    "description": {
+      "en": "Assist with versioned releases of a sample application and maintain the deployment checklist.",
+      "ru": "Помогай готовить версии учебного приложения и поддерживай контрольный список выпуска."
+    },
+    "role": "devops",
+    "level": "intern",
+    "location": {
+      "en": "Pavlodar, Kazakhstan",
+      "ru": "Павлодар, Казахстан"
+    },
+    "arrangement": "remote",
+    "employment_type": "part_time",
+    "required": [
+      {
+        "text": {
+          "en": "Git",
+          "ru": "Git"
+        },
+        "kind": "tool",
+        "skill": "Git"
+      },
+      {
+        "text": {
+          "en": "Docker",
+          "ru": "Docker"
+        },
+        "kind": "tool",
+        "skill": "Docker"
+      }
+    ],
+    "preferred": [
+      {
+        "text": {
+          "en": "GitHub Actions",
+          "ru": "GitHub Actions"
+        },
+        "kind": "tool",
+        "skill": "GitHub Actions"
+      },
+      {
+        "text": {
+          "en": "Bash",
+          "ru": "Bash"
+        },
+        "kind": "tool",
+        "skill": "Bash"
+      },
+      {
+        "text": {
+          "en": "Familiarity with a release tracking tool",
+          "ru": "Знакомство с инструментом учёта выпусков"
+        },
+        "kind": "unknown",
+        "skill": null
+      }
+    ],
+    "nontechnical": [
+      {
+        "en": "Remote work within Kazakhstan; confirm overlap with the team.",
+        "ru": "Удалённая работа из Казахстана; уточни общие часы с командой."
+      }
+    ],
+    "is_demo": true,
+    "source_name": {
+      "en": "AutoPeer fictional demo catalog",
+      "ru": "Вымышленный демокаталог AutoPeer"
+    },
+    "source_url": null,
+    "prepared_at": "2026-11-15",
+    "published_at": null,
+    "last_checked_at": null,
+    "expires_at": null,
+    "status": "active"
   }
 ]

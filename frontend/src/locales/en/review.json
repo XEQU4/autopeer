@@ -50,12 +50,16 @@
   "revalidateHelp": "Read the current text and describe your personal use now. Saving explicitly confirms this source version; the old quotation is retained as history.",
   "reloadDecisions": "Refresh saved decisions",
   "signIn": "Sign in again",
+  "unconfirmed": "We could not confirm the earlier save. Your current edits remain here. Retry the submitted decision before sending a different one.",
+  "retrySubmitted": "Retry submitted decision",
+  "savedReopen": "The submitted decision was saved. Your current edits remain here; copy what you need, then reopen the skill to use its latest revision.",
   "loadErrors": {
     "request_failed": "Could not load saved decisions. Try refreshing again.",
     "unauthenticated": "Your session ended. Sign in again to load saved decisions.",
     "savedRefreshFailed": "Your change was saved, but we couldn’t refresh the decisions. Try refreshing again."
   },
   "errors": {
+    "previous_save_changed": "Your current edits differ from the unconfirmed submission. Retry the earlier submission first; your current edits will stay in the form.",
     "retry_after_sign_in": "You’re signed in again. Retry your change to save it.",
     "service_unavailable": "The save could not be confirmed. Your input is still here. Retry the same save safely.",
     "request_failed": "Could not save. Check your input and try again.",

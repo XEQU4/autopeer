@@ -4,6 +4,7 @@ export type ExtractionInput = Pick<ProjectValues, 'title' | 'summary' | 'persona
 export type ExtractionConfig = {
   provider: 'ollama' | 'fixture' | 'gemini'
   supported: boolean
+  configuration_error: string | null
   timeout_seconds: number
   demo_project: ExtractionInput | null
 }

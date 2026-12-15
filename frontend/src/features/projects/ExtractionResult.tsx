@@ -7,7 +7,7 @@ import { savedDate } from './types'
 
 export function ExtractionResult({ run, renderSuggestion, historical = false, compact = false }: { run: ExtractionRun; renderSuggestion?: (suggestion: Suggestion, run: ExtractionRun) => ReactNode; historical?: boolean; compact?: boolean }) {
   const { t, i18n } = useTranslation(['extraction', 'projects', 'review'])
-  return <article className="extraction-run" aria-labelledby={`run-${run.id}`}>
+  return <article className="extraction-run" aria-labelledby={compact ? undefined : `run-${run.id}`} aria-label={compact ? t('runTitle', { version: run.project_version }) : undefined}>
     {!compact && <header className="extraction-run-heading"><h3 id={`run-${run.id}`}>{t('runTitle', { version: run.project_version })}</h3><p className="project-hint">{savedDate(run.created_at, i18n.resolvedLanguage ?? 'en')} · {t(`languages.${run.output_language}`)}</p></header>}
     {!compact && run.provider === 'fixture' && <p className="extraction-disclosure">{t('fixture')}</p>}
     {historical && <p className="project-hint">{t('review:historical')}</p>}

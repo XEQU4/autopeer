@@ -4,14 +4,14 @@ from sqlalchemy.dialects.sqlite import insert
 
 from app.job_schemas import JobCard, SavedItem, SavedPage, SavedState
 from app.models import Job, SavedJob, timestamp
-from app.services.auth import CurrentUser, Database
+from app.services.auth import Database, ExpectedUser
 from app.services.matching import compare, job_result, owner_evidence
 
 router = APIRouter(prefix="/api/me/saved-jobs", tags=["saved-jobs"])
 
 
 @router.get("", response_model=SavedPage)
-def saved_jobs(user: CurrentUser, db: Database):
+def saved_jobs(user: ExpectedUser, db: Database):
     evidence = owner_evidence(db, user.id)
     rows = db.execute(
         select(SavedJob, Job)
@@ -38,7 +38,7 @@ def saved_jobs(user: CurrentUser, db: Database):
 
 
 @router.put("/{job_id}", response_model=SavedState)
-def save_job(job_id: str, user: CurrentUser, db: Database):
+def save_job(job_id: str, user: ExpectedUser, db: Database):
     owner_id = user.id
     db.rollback()
     # Take the write lock before reading status, as in the existing review commands.
@@ -63,7 +63,7 @@ def save_job(job_id: str, user: CurrentUser, db: Database):
 
 
 @router.delete("/{job_id}", status_code=204)
-def unsave_job(job_id: str, user: CurrentUser, db: Database):
+def unsave_job(job_id: str, user: ExpectedUser, db: Database):
     owner_id = user.id
     db.rollback()
     db.execute(

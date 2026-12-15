@@ -31,6 +31,28 @@ Status: accepted by owner, 2026-10-18. Frozen baseline. Changes require an expli
 | content width | max 1200px; mobile gutters 16px, desktop 32px |
 | control height | min 48px |
 
+## Dark theme — owner request, 2026-11-11
+
+The owner explicitly requested a second theme with a moon/sun switch. This
+supersedes the earlier light-only restriction; the existing light theme remains
+the default. The explicit choice is stored locally and applied before rendering.
+The dark theme uses the same typography, spacing, controls and product semantics.
+
+| Token | Dark value |
+|---|---|
+| background / surface | #141715 / #232925 |
+| foreground / muted foreground | #F1F4EF / #B7C2B9 |
+| primary / primary foreground | #84D99F / #102016 |
+| border | #8F9F92 |
+| success / warning / danger | #92E4AB / #EDB96F / #FF9D9D |
+| danger foreground | #251112 |
+
+Dark-theme contrast checks include foreground/background 16.27:1, muted/surface
+8.08:1, primary/surface 8.77:1 and primary foreground/primary 10.00:1. Statuses
+retain descriptive text and icons; the theme choice does not change user data.
+Landing story navigation changes its text and background colors immediately to
+avoid a low-contrast intermediate state during simultaneous color transitions.
+
 Use white text on the same blue in hover/active; express state with underline for links and inset white borders for primary buttons rather than inventing extra colors. Disabled controls retain readable labels and use disabled semantics with an explanation when necessary. Do not reduce text opacity.
 Decorative section rules may use border color at 20% opacity; never use these faint rules as the sole indicator of a control boundary. Functional input borders use the opaque token. No new colored badge backgrounds: status text/icons on white or base.
 
@@ -120,8 +142,67 @@ It does not change application/control tokens or establish visual owner approval
 Reference evidence: [audit](design/REFERENCE_AUDIT.md).
 Composition and fallback behavior: [storyboard](design/LANDING_STORYBOARD.md).
 
-## Future skill card
-Vertical layout: skill title/category; AI-suggested status; usage context; verbatim source quote in a base-colored area with bronze rule; optional involvement choices; Confirm/Edit/Remove. No preselection. Teammate/tutorial choices do not create practical personal claims. Manual additions are labeled. User-approved remains self-reported.
+## Landing and decorative accents — owner request, 2026-11-06
 
-## Future job card
+The owner requested a clearer, less ornamental interface using the references in
+`docs/references/` while retaining the existing palette and concept. This update
+supersedes the earlier landing display-size, introductory animation, CTA tile and
+closing-ribbon details above. The first focused pass changes the landing and removes
+the short decorative bronze rule from shared page headings. Source excerpts use a
+neutral background instead of a decorative bronze stripe.
+
+- Landing display type is `clamp(40px, 5.5vw, 80px)`; the hero shows a clearly
+  labelled illustrative example, and the closing section uses a simple action panel.
+- The introduction is a short 480ms vertical movement without rotation; CTA arrows
+  give restrained hover/focus feedback. Reduced motion disables these effects.
+- The story retains numbered sections and an optional desktop scroll-linked guide.
+  It never approves or saves a skill. On smaller screens and with reduced motion,
+  the complete narrative remains in normal document flow.
+- Onest, the semantic palette, contrast, existing control tokens, explicit review,
+  English/Russian support and honest fictional-vacancy labels remain required.
+
+## Workspace and projects — owner request, 2026-11-06
+
+The workspace places recent projects first, with profile direction and vacancy access
+beside them on desktop and below them on mobile. Project lists use consistent white
+cards with a clearly identified link, draft metadata and a saved date; a missing
+description is stated rather than invented. The existing loading, retry, empty and
+pagination states remain available. Card links retain visible keyboard focus and
+their small arrow feedback respects reduced-motion preferences.
+
+## Project detail and review — owner request, 2026-11-11
+
+Project detail groups the person's role with their contribution and keeps the
+project description in a separate surface. Editing is the main project action;
+vacancy comparison stays in the review overview. The overview and analysis
+controls use the same quiet card treatment as the project list. Suggestions,
+source quotations, review decisions, stale-source warnings and AI disclosures
+retain their existing behavior and labels.
+
+## Profile and onboarding — owner request, 2026-11-11
+
+The profile editor uses a surface card consistent with projects and vacancies.
+The introduction explains privacy and the role of preferences; a localized count
+helps users choose between one and three target roles. Onboarding and profile use
+the same fields and validation, and existing save and session-recovery behavior
+remains unchanged in both light and dark themes.
+
+## Registration and sign-in — owner request, 2026-11-11
+
+Account forms use the same surface-card treatment as the profile editor, with
+clear privacy guidance and distinct sign-in and registration progress messages.
+Existing password validation, error handling and session behavior are unchanged.
+
+## Future skill card
+Vertical layout: skill title/category; AI-suggested status; usage context; verbatim source quote in a base-colored area; optional involvement choices; Confirm/Edit/Remove. No preselection. Teammate/tutorial choices do not create practical personal claims. Manual additions are labeled. User-approved remains self-reported.
+
+## Jobs and comparison — owner request, 2026-11-11
+
+The catalog and saved jobs use the same quiet card treatment as projects; the
+filters form a separate surface. The comparison summary, individual requirements
+and separately checked conditions use readable surfaces without decorative rules.
+The source, dates, sample labels, evidence, review status and save behavior remain
+visible and retain their existing meaning.
+
+## Job card requirements
 Title/company/location; source and last-check date; vertically stacked Matched (project source), Not found in profile, Verify separately. Separate required/preferred requirements. Optional transparent counts, no offer percentage. Save and Open original posting have different meanings. Synthetic source links never impersonate real postings.

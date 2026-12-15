@@ -6,7 +6,19 @@ import { jobDate, localText, type Coverage, type Evidence, type Job, type Requir
 
 export function JobError({ code, retry }: { code: string; retry: () => void }) {
   const { t } = useTranslation('jobs')
+  if (code === 'account_changed') return <AccountChangedNotice />
+  if (code === 'unauthenticated') return <JobSessionEndedNotice />
   return <div className="jobs-notice" role="alert"><h2>{t(code === 'job_unavailable' ? 'unavailable' : 'loadError')}</h2><p>{t(code === 'job_unavailable' ? 'unavailableHelp' : 'errorHelp')}</p>{code !== 'job_unavailable' && <Button variant="outline" onClick={retry}>{t('retry')}</Button>}</div>
+}
+
+export function AccountChangedNotice() {
+  const { t } = useTranslation('jobs')
+  return <div className="jobs-notice" role="alert"><h2>{t('accountChanged.title')}</h2><p>{t('accountChanged.description')}</p><Button variant="outline" onClick={() => window.location.reload()}>{t('bookmarks.reload')}</Button></div>
+}
+
+export function JobSessionEndedNotice() {
+  const { t } = useTranslation('jobs')
+  return <div className="jobs-notice" role="alert"><h2>{t('sessionEnded.title')}</h2><p>{t('sessionEnded.description')}</p><Button variant="outline" onClick={() => window.location.reload()}>{t('bookmarks.reload')}</Button></div>
 }
 
 export function ComparisonScope({ count }: { count: number }) {

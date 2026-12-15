@@ -8,7 +8,7 @@ from sqlalchemy import delete, select, update
 
 from app.models import Project, ProjectCreationRequest, timestamp
 from app.schemas import ProjectCreate, ProjectOut, ProjectPage, ProjectPatch, ProjectValues
-from app.services.auth import CurrentUser, Database
+from app.services.auth import Database, ExpectedUser
 
 router = APIRouter(prefix="/api/me/projects", tags=["projects"])
 
@@ -24,7 +24,7 @@ def owned_project(db, owner_id, project_id):
 
 @router.get("", response_model=ProjectPage)
 def list_projects(
-    user: CurrentUser,
+    user: ExpectedUser,
     db: Database,
     limit: Annotated[int, Query(ge=1, le=50)] = 20,
     offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
@@ -42,7 +42,7 @@ def list_projects(
 
 
 @router.post("", response_model=ProjectOut, status_code=201)
-def create_project(data: ProjectCreate, user: CurrentUser, db: Database, response: Response):
+def create_project(data: ProjectCreate, user: ExpectedUser, db: Database, response: Response):
     owner_id = user.id
     # End the authentication read transaction before taking SQLite's write lock.
     db.rollback()
@@ -98,12 +98,12 @@ def create_project(data: ProjectCreate, user: CurrentUser, db: Database, respons
 
 
 @router.get("/{project_id}", response_model=ProjectOut)
-def get_project(project_id: str, user: CurrentUser, db: Database):
+def get_project(project_id: str, user: ExpectedUser, db: Database):
     return owned_project(db, user.id, project_id)
 
 
 @router.patch("/{project_id}", response_model=ProjectOut)
-def patch_project(project_id: str, data: ProjectPatch, user: CurrentUser, db: Database):
+def patch_project(project_id: str, data: ProjectPatch, user: ExpectedUser, db: Database):
     owner_id = user.id
     project = owned_project(db, owner_id, project_id)
     values = {key: getattr(project, key) for key in ProjectValues.model_fields}
@@ -132,7 +132,7 @@ def patch_project(project_id: str, data: ProjectPatch, user: CurrentUser, db: Da
 
 
 @router.delete("/{project_id}", status_code=204)
-def delete_project(project_id: str, user: CurrentUser, db: Database):
+def delete_project(project_id: str, user: ExpectedUser, db: Database):
     owner_id = user.id
     db.rollback()
     result = db.execute(

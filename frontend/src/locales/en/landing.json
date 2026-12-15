@@ -35,7 +35,7 @@
     "audience": "For IT students in Kazakhstan",
     "heading": "Your projects. Your skills. <highlight>Your next step.</highlight>",
     "explanationLabel": "What AutoPeer does",
-    "description": "Describe your personal contribution, review AI-suggested skills, and compare them with job requirements.",
+    "description": "Describe what you did, check suggested skills, and compare them with job requirements.",
     "actionLabel": "Get started",
     "primaryAction": "Get started",
     "secondaryAction": "How it works",
@@ -112,8 +112,8 @@
     "preview": "Early product preview"
   },
   "art": {
-    "heroFirst": "Your work.",
-    "heroSecond": "A clearer next step.",
+    "heroFirst": "Your projects.",
+    "heroSecond": "Your skills.",
     "previewNote": "Early access. Create your account and profile.",
     "journeyLabel": "Illustrative journey: project, suggested skill, opportunity",
     "project": "Project",

@@ -1,0 +1,24 @@
+FROM node:24.21.0-bookworm-slim AS frontend
+WORKDIR /build
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/index.html frontend/vite.config.ts frontend/tsconfig.json ./
+COPY frontend/src ./src
+COPY frontend/public ./public
+RUN npm run build
+
+FROM python:3.12.15-slim-bookworm
+COPY --from=ghcr.io/astral-sh/uv:0.13.3 /uv /uvx /bin/
+WORKDIR /app
+# Server defaults select Gemini without embedding a key or enabling remote calls.
+ENV LLM_PROVIDER=gemini \
+    GEMINI_MODEL=gemini-3.5-flash-lite
+COPY backend/pyproject.toml backend/uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+COPY backend/app ./app
+COPY backend/alembic.ini ./
+COPY backend/alembic ./alembic
+COPY --from=frontend /build/dist /app/frontend
+RUN mkdir -p /app/data
+EXPOSE 8000
+CMD ["sh", "-c", "/app/.venv/bin/alembic upgrade head && /app/.venv/bin/python -m app.catalog seed && exec /app/.venv/bin/uvicorn app.production:app --host 0.0.0.0 --port ${PORT:-8000} --no-access-log"]

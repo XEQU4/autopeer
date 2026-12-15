@@ -72,6 +72,23 @@
   --radius: var(--radius-control);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #141715;
+  --surface: #232925;
+  --foreground: #F1F4EF;
+  --muted-foreground: #B7C2B9;
+  --primary: #84D99F;
+  --primary-foreground: #102016;
+  --brand-secondary: #91B89B;
+  --border: #8F9F92;
+  --success: #92E4AB;
+  --warning: #EDB96F;
+  --danger: #FF9D9D;
+  --danger-foreground: #251112;
+  --shadow-floating: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
 @media (min-width: 768px) {
   :root {
     --hero-size: var(--size-56);

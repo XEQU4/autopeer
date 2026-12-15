@@ -10,6 +10,8 @@
   "draft": "Draft",
   "open": "Open project: {{title}}",
   "lastSaved": "Last saved {{date}}",
+  "summaryMissing": "Project description has not been added yet.",
+  "projectDescription": "About the project",
   "save": "Save draft",
   "saving": "Saving…",
   "saved": "Draft saved.",
@@ -20,6 +22,17 @@
   "previous": "Previous",
   "next": "Next",
   "pagination": "Project pages",
+  "listAccountChanged": {
+    "description": "The active account changed in another tab. Reload to show projects for the current account.",
+    "sessionEnded": "Your session ended. Reload to sign in again.",
+    "reload": "Reload page"
+  },
+  "detailSession": {
+    "accountChanged": "The active account changed in another tab. Sign in to the original account to open this project.",
+    "ended": "Your session ended. Sign in to the original account to open this project.",
+    "draftHeld": "Your later edits are still in this tab. Do not reload or close it while you restore access.",
+    "draftCopy": "This project is no longer available. You can copy your later text below before leaving."
+  },
   "details": "Optional details",
   "monthFormat": "YYYY-MM",
   "unspecified": "Not specified",
@@ -93,7 +106,11 @@
     "title": "Delete “{{title}}”?",
     "description": "This permanently removes the saved draft from your account.",
     "action": "Delete project",
-    "pending": "Deleting…"
+    "pending": "Deleting…",
+    "accountChanged": "The active account changed in another tab. This deletion attempt was rejected. Sign in to the original account, then review the project before trying again.",
+    "sessionEnded": "Your session ended. Sign in to the original account, then review the project before trying again.",
+    "recovered": "You are signed in again. Review the project and confirm deletion only if you still want to delete it.",
+    "outcomeUnknown": "The deletion could not be confirmed. Check your projects to see whether it was deleted before trying again."
   },
   "errors": {
     "load": "We couldn’t load your projects. Check your connection and try again.",
@@ -116,6 +133,7 @@
     "project_creation_conflict": "This creation request was already used with different content. No project was overwritten. Your input is still here; copy any needed edits and check your projects before starting again.",
     "project_creation_deleted": "The draft from this submission was deleted. It has not been recreated. Your input is still here; copy any needed text before leaving this form.",
     "unauthenticated": "Your session ended. Sign in again to continue; your input is still here.",
+    "account_changed": "The active account changed in another tab. Your draft is still here. Sign in to the original account, then save again.",
     "untrusted_origin": "Open AutoPeer at its configured local address to save changes.",
     "unexpected_field": "This field cannot be changed.",
     "json_required": "The request could not be sent. Try again."

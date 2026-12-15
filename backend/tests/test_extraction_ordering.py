@@ -166,7 +166,9 @@ def test_concurrent_creation_has_one_unambiguous_order_per_run(
     # Enter both lifespans before any run, so startup recovery cannot interrupt it.
     with ExitStack() as stack:
         peers = [
-            stack.enter_context(TestClient(application, headers=ORIGIN, cookies=client.cookies))
+            stack.enter_context(
+                TestClient(application, headers=client.headers, cookies=client.cookies)
+            )
             for _ in keys
         ]
 
@@ -262,6 +264,7 @@ def test_fresh_migration_and_upgrade_preserve_all_evidence_and_review_rows(tmp_p
     old_app = create_app(settings)
     with TestClient(old_app, headers=ORIGIN) as old:
         project = setup_project(old)
+        account = old.get("/api/auth/me").json()
         first = start(old, project).json()
         review = decide(old, project, "confirm", suggestion=first["suggestions"][0]).json()
         second = start(old, project, output_language="ru").json()
@@ -281,7 +284,8 @@ def test_fresh_migration_and_upgrade_preserve_all_evidence_and_review_rows(tmp_p
             }
     command.upgrade(config, "head")
     upgraded_app = create_app(settings)
-    with TestClient(upgraded_app, headers=ORIGIN, cookies=cookies) as upgraded:
+    headers = {**ORIGIN, "X-Expected-User-ID": account["id"]}
+    with TestClient(upgraded_app, headers=headers, cookies=cookies) as upgraded:
         with upgraded_app.state.engine.connect() as connection:
             for table in tables:
                 assert connection.exec_driver_sql(

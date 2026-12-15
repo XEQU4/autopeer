@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Server-only configuration; cloud adapters are not implemented."""
+    """Server-only configuration for explicitly selected AI providers."""
 
     model_config = SettingsConfigDict(
         env_file=Path(__file__).resolve().parents[3] / ".env",
@@ -26,3 +26,9 @@ class Settings(BaseSettings):
     trusted_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
     # Local HTTP demo only. Set true when serving over HTTPS.
     session_cookie_secure: bool = False
+
+    # Authentication throttling (in-process; one API process is the supported deployment).
+    auth_attempts_per_client: int = Field(default=30, gt=0)
+    auth_client_window_seconds: int = Field(default=300, gt=0)
+    login_failures_per_email: int = Field(default=5, gt=0)
+    login_failure_window_seconds: int = Field(default=900, gt=0)

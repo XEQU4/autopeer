@@ -54,6 +54,27 @@ def mock_ollama(monkeypatch, body=None, status=200, slow=False, show=None):
             await asyncio.sleep(3)
         if status != 200:
             return httpx2.Response(status, json={"error": "private provider diagnostic"})
+        response_body = body
+        if isinstance(body, dict) and "suggestions" in body:
+            user_message = json.loads(requests[-1]["messages"][-1]["content"])
+            fragments = user_message["source_fragments"]
+            response_body = {**body, "suggestions": []}
+            for suggestion in body["suggestions"]:
+                if "source_excerpt" not in suggestion:
+                    response_body["suggestions"].append(suggestion)
+                    continue
+                matched = next(
+                    (key for key, fragment in fragments.items()
+                     if suggestion["source_excerpt"] in fragment["text"]),
+                    None,
+                )
+                if matched is None:
+                    response_body["suggestions"].append(suggestion)
+                    continue
+                response_body["suggestions"].append(
+                    {key: value for key, value in suggestion.items() if key != "source_excerpt"}
+                    | {"evidence_fragment_id": matched}
+                )
         return httpx2.Response(
             200,
             json={
@@ -61,7 +82,11 @@ def mock_ollama(monkeypatch, body=None, status=200, slow=False, show=None):
                 "done": True,
                 "done_reason": "stop",
                 "message": {
-                    "content": json.dumps(body) if not isinstance(body, str) else body,
+                    "content": (
+                        json.dumps(response_body)
+                        if not isinstance(response_body, str)
+                        else response_body
+                    ),
                     "thinking": "NEVER STORE THIS TRACE",
                 },
             },
@@ -94,6 +119,7 @@ def test_valid_persistent_results_and_idempotency(client, application, monkeypat
     payload = requests[-1]
     assert payload["think"] is False and payload["stream"] is False
     assert payload["format"]["properties"]["suggestions"]
+    assert "evidence_fragment_id" in payload["format"]["$defs"]["EvidenceReference"]["properties"]
     assert payload["options"]["num_predict"] == 2048
     assert [m["role"] for m in payload["messages"]] == ["system", "user"]
     assert start(client, project, request_id=key, output_language="ru").status_code == 409
@@ -147,6 +173,74 @@ def test_invalid_output_never_becomes_empty_success(client, application, monkeyp
     assert client.get(f"/api/me/projects/{project['id']}").json() == project
     with Session(application.state.engine) as db:
         assert db.scalar(select(func.count()).select_from(SkillSuggestion)) == 0
+
+
+def test_omitted_word_in_source_excerpt_is_rejected_and_prompt_preserves_exact_span(
+    client, application, monkeypatch
+):
+    register(client)
+    snapshot = {
+        "title": "Authentication Log Analyzer",
+        "summary": "Our team built a tool for analyzing authentication logs.",
+        "personal_role": "Backend Developer",
+        "personal_contribution": "I also implemented HTTP endpoints using FastAPI.",
+    }
+    project = client.post("/api/me/projects", json=snapshot).json()
+    output = {
+        "suggestions": [
+            {
+                "canonical_skill": "FastAPI",
+                "category": "framework",
+                "usage_context": "Implemented HTTP endpoints using FastAPI.",
+                # Reproduces the live model's omission of the saved word "also".
+                "source_excerpt": "I implemented HTTP endpoints using FastAPI.",
+                "evidence_level": "self_reported",
+                "confidence_note": "The saved text describes personal endpoint work.",
+                "requires_confirmation": True,
+            }
+        ],
+        "questions": [],
+    }
+    requests = mock_ollama(monkeypatch, output)
+    result = start(client, project).json()
+    assert result["status"] == "failed" and result["error_code"] == "invalid_output"
+    assert result["suggestions"] == []
+    prompt = requests[-1]["messages"][0]["content"]
+    assert "evidence_fragment_id" in prompt
+    assert "source_fragments" in requests[-1]["messages"][-1]["content"]
+    with Session(application.state.engine) as db:
+        assert db.scalar(select(func.count()).select_from(SkillSuggestion)) == 0
+
+
+def test_long_source_fragment_is_preserved_when_referenced(client, monkeypatch):
+    register(client)
+    contribution = (
+        "I wrote Python scripts. " + "The project processed records. " * 70
+        + "My teammate configured Docker; I did not configure Docker."
+    )
+    assert 2000 < len(contribution) <= 10_000
+    snapshot = {
+        "title": "Team project",
+        "summary": "Our team built a tool.",
+        "personal_role": "Developer",
+        "personal_contribution": contribution,
+    }
+    project = client.post("/api/me/projects", json=snapshot).json()
+    mock_ollama(monkeypatch, {
+        "suggestions": [{
+            "canonical_skill": "Python", "category": "programming_language",
+            "usage_context": "Wrote scripts.", "evidence_fragment_id": "f04-p001",
+            "evidence_level": "self_reported", "confidence_note": "Personal work was stated.",
+            "requires_confirmation": True,
+        }],
+        "questions": [],
+    })
+    result = start(client, project).json()
+    assert result["status"] == "succeeded"
+    assert result["suggestions"][0]["source_excerpt"] == contribution
+    assert result["suggestions"][0]["requires_confirmation"] is True
+    assert client.get(f"/api/me/extractions/{result['id']}").json() == result
+    assert client.get(f"/api/me/projects/{project['id']}/confirmed-skills").json() == []
 
 
 def test_uncertainty_and_empty_are_valid(client, monkeypatch):
@@ -317,14 +411,16 @@ def test_repeated_click_while_processing_does_not_call_twice(client, monkeypatch
     assert final["id"] == duplicate.json()["id"] and final["status"] == "succeeded"
 
 
-def test_missing_inputs_and_unsupported_cloud(client, application):
+def test_missing_inputs_and_disabled_cloud(client, application):
     register(client)
     draft = client.post("/api/me/projects", json={"title": "Only title"}).json()
     assert start(client, draft).json() == {"code": "project_incomplete"}
     application.state.settings.llm_provider = "gemini"
+    application.state.settings.allow_remote_llm = False
     project = client.post("/api/me/projects", json=SAMPLE).json()
     assert client.get("/api/me/extraction-config").json()["supported"] is False
-    assert start(client, project).json()["error_code"] == "unsupported_provider"
+    assert start(client, project).json()["code"] == "remote_consent_required"
+    assert start(client, project, remote_consent=True).json()["error_code"] == "remote_llm_disabled"
 
 
 @pytest.mark.parametrize(
@@ -405,9 +501,12 @@ def test_upgrade_phase04_and_restart_interrupted_runs(tmp_path):
                 )
             )
             db.commit()
-    with TestClient(create_app(settings), headers=ORIGIN, cookies=cookie) as restarted:
+    headers = {**ORIGIN, "X-Expected-User-ID": account["id"]}
+    with TestClient(create_app(settings), headers=headers, cookies=cookie) as restarted:
         assert restarted.get("/api/auth/me").json() == account
-        assert restarted.get(f"/api/me/projects/{project['id']}").json() == project
+        assert restarted.get(
+            f"/api/me/projects/{project['id']}", headers={"X-Expected-User-ID": account["id"]}
+        ).json() == project
         assert restarted.get(f"/api/me/extractions/{result['id']}").json() == result
         rows = restarted.get(f"/api/me/projects/{project['id']}/extractions").json()["items"]
         assert any(

@@ -15,7 +15,7 @@ export function WorkspaceNavigation({ onboardingCompleted, loggingOut, onLogout,
   const [expanded, setExpanded] = useState(false)
   const toggle = useRef<HTMLButtonElement>(null)
   const navigation = useRef<HTMLElement>(null)
-  const resizeFocus = useRef<'toggle' | 'link' | 'en' | 'ru' | null>(null)
+  const resizeFocus = useRef<'toggle' | 'link' | 'en' | 'ru' | 'theme' | null>(null)
   const destinations = [
     { path: '/app', label: t('account:nav.workspace'), end: true },
     ...(onboardingCompleted ? [
@@ -35,7 +35,8 @@ export function WorkspaceNavigation({ onboardingCompleted, loggingOut, onLogout,
       resizeFocus.current = event.matches && navigation.current?.contains(focused) ? 'toggle'
         : !event.matches && focused === toggle.current ? 'link'
         : focused?.matches('.language-switcher button[lang="en"]') ? 'en'
-        : focused?.matches('.language-switcher button[lang="ru"]') ? 'ru' : null
+        : focused?.matches('.language-switcher button[lang="ru"]') ? 'ru'
+        : focused?.matches('.theme-toggle') ? 'theme' : null
       setExpanded(false)
       setMobile(event.matches)
     }
@@ -47,6 +48,7 @@ export function WorkspaceNavigation({ onboardingCompleted, loggingOut, onLogout,
     if (resizeFocus.current === 'toggle') toggle.current?.focus()
     if (resizeFocus.current === 'link') (navigation.current?.querySelector<HTMLAnchorElement>('a[aria-current="page"]') ?? navigation.current?.querySelector('a'))?.focus()
     if (resizeFocus.current === 'en' || resizeFocus.current === 'ru') navigation.current?.closest('header')?.querySelector<HTMLButtonElement>(`.language-switcher button[lang="${resizeFocus.current}"]`)?.focus()
+    if (resizeFocus.current === 'theme') navigation.current?.closest('header')?.querySelector<HTMLButtonElement>('.theme-toggle')?.focus()
     resizeFocus.current = null
   }, [mobile])
 

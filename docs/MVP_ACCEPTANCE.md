@@ -2,7 +2,7 @@
 
 Historical results below retain their original date, migration and test counts.
 Later audit findings and Phase 11A–11E fixes are indexed in
-[Phase 11F](PHASE11F_REVIEW.md); none of the Phase 08 results were rerun for that
+[Phase 11F](archive/PHASE11F_REVIEW.md); none of the Phase 08 results were rerun for that
 documentation checkpoint. The Phase 11D concurrency-related 503 remains unresolved.
 Fresh-machine setup instructions are complete, but clean-machine execution is not
 yet validated. Current operation is documented in [Windows setup](WINDOWS_SETUP.md).

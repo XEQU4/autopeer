@@ -539,7 +539,7 @@ or redesign have been started.**
 
 Phase 11A resolves **P10-08** and **P10-05** in the working tree, with controlled
 response-order checks and separate load/mutation recovery feedback. See
-[PHASE11A_REVIEW.md](../PHASE11A_REVIEW.md) for the implementation, actual checks,
+[PHASE11A_REVIEW.md](../archive/PHASE11A_REVIEW.md) for the implementation, actual checks,
 executable reproduction and limitations. The Phase 10 observations above remain
 the historical baseline; no other finding is marked resolved by this update.
 
@@ -547,7 +547,7 @@ the historical baseline; no other finding is marked resolved by this update.
 
 **P10-01** is resolved in the working tree through same-account profile recovery,
 retained in-memory edits and explicit retry. See
-[PHASE11B_REVIEW.md](../PHASE11B_REVIEW.md) for actual session-invalidation,
+[PHASE11B_REVIEW.md](../archive/PHASE11B_REVIEW.md) for actual session-invalidation,
 account-switch and late-response checks, reproduction commands and limitations.
 The original Phase 10 observations and Phase 11A reference remain unchanged;
 this addition does not mark other findings resolved.
@@ -556,7 +556,7 @@ this addition does not mark other findings resolved.
 
 **P10-02** is resolved in the working tree through owner-scoped persistent creation
 receipts and explicit recovery of the original submitted snapshot. See
-[PHASE11C_REVIEW.md](../PHASE11C_REVIEW.md) for the actual committed-response-loss
+[PHASE11C_REVIEW.md](../archive/PHASE11C_REVIEW.md) for the actual committed-response-loss
 reproduction (same project ID, count one), concurrency/migration tests, retained
 newer edits, compatibility decision and remaining limits. Historical observations
 and the Phase 11A/11B references above are preserved; no other finding is marked
@@ -566,7 +566,7 @@ resolved by this addition.
 
 **P10-03** is resolved for newly created runs through persistent creation ordering
 and consistent API/frontend history selection. See
-[PHASE11D_REVIEW.md](../PHASE11D_REVIEW.md) for the deterministic same-second,
+[PHASE11D_REVIEW.md](../archive/PHASE11D_REVIEW.md) for the deterministic same-second,
 reverse-UUID regression, isolated browser reload evidence, migration preservation
 and concurrency limits. Historical timestamp ties retain their previous ordering;
 unknown chronology is not reconstructed. The original findings and Phase 11A–11C
@@ -576,7 +576,7 @@ references remain intact; no unrelated finding is marked resolved here.
 
 **P10-07** is resolved in the working tree through render-aware focus after local
 project validation: open the containing details section and focus the first
-invalid field in form order. See [PHASE11E_REVIEW.md](../PHASE11E_REVIEW.md) for
+invalid field in form order. See [PHASE11E_REVIEW.md](../archive/PHASE11E_REVIEW.md) for
 executed EN/RU keyboard checks at 375px/1440px, error associations, zero invalid
 writes and the preserved Phase 11C original-snapshot retry. Historical findings
 and Phase 11A–11D references remain intact. The Phase 11D concurrency-related
@@ -590,7 +590,7 @@ as merely a harness issue or resolve any unrelated finding.
 repository, implemented skill review/jobs and completed historical integrated checks.
 **P10-04 documentation gap is corrected; fresh-machine validation remains open.**
 Instructions completed; clean-machine execution not yet validated.
-See [PHASE11F_REVIEW.md](../PHASE11F_REVIEW.md) and
+See [PHASE11F_REVIEW.md](../archive/PHASE11F_REVIEW.md) and
 [Windows setup](../WINDOWS_SETUP.md) for dedicated runtime/model provisioning,
 independent fixture startup, checked commands and limits. Original findings and
 Phase 11A–11E references remain historical evidence. The Phase 11D concurrency-

@@ -321,14 +321,14 @@ failures, isolated backend checks and untested areas.
 
 **P10-08** and **P10-05** were addressed in Phase 11A. The original backlog entries
 above are retained as historical findings. See
-[PHASE11A_REVIEW.md](../PHASE11A_REVIEW.md) for controlled browser evidence,
+[PHASE11A_REVIEW.md](../archive/PHASE11A_REVIEW.md) for controlled browser evidence,
 recovery behavior and remaining limitations. Other findings and UX priorities
 remain open; this update does not claim a broader frontend redesign or MVP re-audit.
 
 ## Phase 11B resolution reference — 2026-10-22
 
 **P10-01** was addressed in Phase 11B. The original finding and ordering above
-remain the historical baseline. See [PHASE11B_REVIEW.md](../PHASE11B_REVIEW.md)
+remain the historical baseline. See [PHASE11B_REVIEW.md](../archive/PHASE11B_REVIEW.md)
 for retained profile drafts, account boundaries, executed recovery checks and
 remaining limitations. The Phase 11A reference is preserved; other findings and
 UX priorities remain unchanged.
@@ -336,7 +336,7 @@ UX priorities remain unchanged.
 ## Phase 11C resolution reference — 2026-10-22
 
 **P10-02** was addressed in Phase 11C. The original finding and priority order
-above remain the historical baseline. See [PHASE11C_REVIEW.md](../PHASE11C_REVIEW.md)
+above remain the historical baseline. See [PHASE11C_REVIEW.md](../archive/PHASE11C_REVIEW.md)
 for persistent owner-scoped creation identities, the executed lost-response retry
 check, newer-input/session recovery, migration preservation and limitations.
 Phase 11A/11B references are retained; other findings and UX priorities remain open.
@@ -345,7 +345,7 @@ Phase 11A/11B references are retained; other findings and UX priorities remain o
 
 **P10-03** was addressed in Phase 11D through SQLite-allocated creation order and
 consistent merging across extraction results, history, polling and reload. See
-[PHASE11D_REVIEW.md](../PHASE11D_REVIEW.md) for executed checks, preserved evidence,
+[PHASE11D_REVIEW.md](../archive/PHASE11D_REVIEW.md) for executed checks, preserved evidence,
 historical-backfill policy and remaining limits. The original backlog entries and
 Phase 11A–11C references are preserved; other findings and priorities remain open.
 
@@ -353,7 +353,7 @@ Phase 11A–11C references are preserved; other findings and priorities remain o
 
 **P10-07** was addressed in Phase 11E. Explicit local validation now opens the
 containing details section before focusing the first invalid field after render.
-See [PHASE11E_REVIEW.md](../PHASE11E_REVIEW.md) for executable focus/error/write
+See [PHASE11E_REVIEW.md](../archive/PHASE11E_REVIEW.md) for executable focus/error/write
 assertions, EN/RU desktop/mobile checks and Phase 11C recovery compatibility.
 The original backlog and Phase 11A–11D references remain unchanged. Other findings
 and priorities remain open, including the unresolved Phase 11D concurrency-related
@@ -365,8 +365,14 @@ and priorities remain open, including the unresolved Phase 11D concurrency-relat
 repository, implemented skill review/jobs and completed historical integrated checks.
 **P10-04 documentation gap is corrected; fresh-machine validation remains open.**
 Instructions completed; clean-machine execution not yet validated.
-See [PHASE11F_REVIEW.md](../PHASE11F_REVIEW.md) and
+See [PHASE11F_REVIEW.md](../archive/PHASE11F_REVIEW.md) and
 [Windows setup](../WINDOWS_SETUP.md) for dedicated runtime/model provisioning,
 independent fixture startup, checked commands and limits. Original findings and
 Phase 11A–11E references remain historical evidence. The Phase 11D concurrency-
 related 503 remains unresolved and is not dismissed as merely a harness issue.
+
+## Status reference — 2026-12-15
+
+P10-UX01 and P10-UX02 were implemented in [Phase 12A](../archive/PHASE12A_REVIEW.md)
+and [Phase 12B](../archive/PHASE12B_REVIEW.md). Re-measurements are in
+[AUDIT_2026-12](AUDIT_2026-12.md#follow-up-same-day). Owner usability review remains open.

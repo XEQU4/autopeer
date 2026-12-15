@@ -16,7 +16,7 @@ from app.models import (
 from app.review_schemas import ReviewCommand, ReviewOut, ReviewPage
 from app.routes.extractions import run_result
 from app.routes.projects import owned_project
-from app.services.auth import CurrentUser, Database
+from app.services.auth import Database, ExpectedUser
 from app.services.skill_reviews import canonical_name, eligible_claims, skill_key
 
 router = APIRouter(prefix="/api/me/projects/{project_id}", tags=["skill reviews"])
@@ -64,7 +64,7 @@ def review_result(db, review, project):
 
 
 @router.get("/skill-reviews", response_model=ReviewPage)
-def list_reviews(project_id: str, user: CurrentUser, db: Database):
+def list_reviews(project_id: str, user: ExpectedUser, db: Database):
     project = owned_project(db, user.id, project_id)
     reviews = db.scalars(
         select(SkillReview)
@@ -100,19 +100,19 @@ def list_reviews(project_id: str, user: CurrentUser, db: Database):
 
 
 @router.get("/skill-reviews/{review_id}", response_model=ReviewOut)
-def get_review(project_id: str, review_id: str, user: CurrentUser, db: Database):
+def get_review(project_id: str, review_id: str, user: ExpectedUser, db: Database):
     project = owned_project(db, user.id, project_id)
     return review_result(db, owned_review(db, user.id, project_id, review_id), project)
 
 
 @router.get("/confirmed-skills", response_model=list[ReviewOut])
-def confirmed_skills(project_id: str, user: CurrentUser, db: Database):
+def confirmed_skills(project_id: str, user: ExpectedUser, db: Database):
     project = owned_project(db, user.id, project_id)
     return [review_result(db, item, project) for item in eligible_claims(db, user.id, project_id)]
 
 
 @router.post("/skill-reviews", response_model=ReviewOut)
-def decide(project_id: str, data: ReviewCommand, user: CurrentUser, db: Database):
+def decide(project_id: str, data: ReviewCommand, user: ExpectedUser, db: Database):
     owner_id = user.id
     db.rollback()
     # Serialize project edits, duplicate clicks and identity reservations before reading.

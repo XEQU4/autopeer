@@ -149,10 +149,10 @@ the report and screenshots contain no passwords, cookies or authentication outpu
   necessary test-only adaptation of Phase 11C; its application code is preserved.
 - `frontend/src/features/projects/ExtractionSection.tsx`, `extraction-types.ts`,
   `extraction-history.ts`.
-- [scripts/check-extraction-ordering.js](../scripts/check-extraction-ordering.js)
-  and [scripts/check_extraction_ordering_server.py](../scripts/check_extraction_ordering_server.py).
+- [scripts/check-extraction-ordering.js](../../scripts/check-extraction-ordering.js)
+  and [scripts/check_extraction_ordering_server.py](../../scripts/check_extraction_ordering_server.py).
 - This report and appended P10-03 references in
-  [the audit](audit/PHASE10_AUDIT.md) and [the backlog](audit/FRONTEND_BACKLOG.md).
+  [the audit](../audit/PHASE10_AUDIT.md) and [the backlog](../audit/FRONTEND_BACKLOG.md).
 
 ## Rebuild and reproduce
 

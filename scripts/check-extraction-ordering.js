@@ -18,8 +18,16 @@ async (page) => {
   const record = (name, evidence = {}) => checks.push({ name, passed: true, ...evidence })
   const uuid = () => p.evaluate(() => crypto.randomUUID())
   const api = async (path, method = 'GET', body) => {
+    const headers = { Origin: baseUrl }
+    if ((path === '/me/profile' && method === 'PATCH') || (path === '/me/projects' && method === 'POST') ||
+        (['GET', 'POST'].includes(method) && /^\/me\/projects\/[^/?]+\/extractions(?:\?.*)?$/.test(path)) ||
+        (['GET', 'POST'].includes(method) && /^\/me\/projects\/[^/?]+\/skill-reviews(?:\/[^/?]+)?(?:\?.*)?$/.test(path))) {
+      const current = await context.request.get(`${baseUrl}/api/auth/me`)
+      assert(current.ok(), 'Test setup requires an authenticated account')
+      headers['X-Expected-User-ID'] = (await current.json()).id
+    }
     const response = await context.request.fetch(`${baseUrl}/api${path}`, {
-      method, ...(body === undefined ? {} : { data: body }), headers: { Origin: baseUrl }, timeout: 30000,
+      method, ...(body === undefined ? {} : { data: body }), headers, timeout: 30000,
     })
     assert(response.ok(), `${method} ${path}: unexpected HTTP ${response.status()}`)
     return response.status() === 204 ? null : response.json()

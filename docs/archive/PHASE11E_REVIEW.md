@@ -30,10 +30,10 @@ unchanged.
 
 - `frontend/src/features/projects/ProjectForm.tsx`: render-aware focus after
   explicit local validation failure.
-- [scripts/check-project-date-focus.js](../scripts/check-project-date-focus.js):
+- [scripts/check-project-date-focus.js](../../scripts/check-project-date-focus.js):
   focused regression using the existing Playwright MCP browser tooling.
 - This report and appended dated P10-07 references in
-  [the audit](audit/PHASE10_AUDIT.md) and [the backlog](audit/FRONTEND_BACKLOG.md).
+  [the audit](../audit/PHASE10_AUDIT.md) and [the backlog](../audit/FRONTEND_BACKLOG.md).
 
 ## Actual validation
 

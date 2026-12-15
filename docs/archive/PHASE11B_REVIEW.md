@@ -43,19 +43,19 @@ after cancellation or sign-in. No CSS, layout, token, font or shared Button chan
 
 ## Changed files
 
-- [ProfilePage.tsx](../frontend/src/features/profile/ProfilePage.tsx): in-place
+- [ProfilePage.tsx](../../frontend/src/features/profile/ProfilePage.tsx): in-place
   recovery, owner-keyed draft, identity check, guarded callbacks and recovery notice.
-- [SessionRecovery.tsx](../frontend/src/features/projects/SessionRecovery.tsx):
+- [SessionRecovery.tsx](../../frontend/src/features/projects/SessionRecovery.tsx):
   owner/lifetime guards and optional profile presentation/focus props.
-- [AuthProvider.tsx](../frontend/src/app/AuthProvider.tsx) and
-  [auth-context.ts](../frontend/src/app/auth-context.ts): owner-aware profile updater.
-- [EN account copy](../frontend/src/locales/en/account.json) and
-  [RU account copy](../frontend/src/locales/ru/account.json): session-ended,
+- [AuthProvider.tsx](../../frontend/src/app/AuthProvider.tsx) and
+  [auth-context.ts](../../frontend/src/app/auth-context.ts): owner-aware profile updater.
+- [EN account copy](../../frontend/src/locales/en/account.json) and
+  [RU account copy](../../frontend/src/locales/ru/account.json): session-ended,
   sign-in and explicit-save feedback.
-- [scripts/check-profile-recovery.js](../scripts/check-profile-recovery.js):
+- [scripts/check-profile-recovery.js](../../scripts/check-profile-recovery.js):
   executable regression using the existing Playwright MCP tool.
-- This report and appended references in [PHASE10_AUDIT.md](audit/PHASE10_AUDIT.md)
-  and [FRONTEND_BACKLOG.md](audit/FRONTEND_BACKLOG.md).
+- This report and appended references in [PHASE10_AUDIT.md](../audit/PHASE10_AUDIT.md)
+  and [FRONTEND_BACKLOG.md](../audit/FRONTEND_BACKLOG.md).
 
 ## Actual validation
 

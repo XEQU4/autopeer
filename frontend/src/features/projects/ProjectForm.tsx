@@ -20,7 +20,6 @@ export function ProjectForm(props: FormProps) {
 
 function ProjectEditor({ project, recoveredValues, ownerId }: FormProps & { ownerId: string }) {
   const { t } = useTranslation('projects')
-  const { establish } = useAuth()
   const creationRecovery = useContext(CreationRecoveryContext)
   const consumeRecovery = creationRecovery?.consume
   const navigate = useNavigate()
@@ -81,18 +80,12 @@ function ProjectEditor({ project, recoveredValues, ownerId }: FormProps & { owne
     const failure = error instanceof ApiError ? error : new ApiError('service_unavailable')
     setError(failure.code)
     setFields(failure.fields)
-    if (failure.code === 'unauthenticated') setRecovery(true)
+    if (failure.code === 'unauthenticated' || failure.code === 'account_changed') setRecovery(true)
   }
   async function checkAccount(isCurrent: () => boolean) {
     const account = await api<User>('/auth/me', { redirectOnUnauthorized: false })
     if (!isCurrent()) return false
-    if (account.id !== ownerId) {
-      lifetime.current += 1
-      allowLeave.current = true
-      establish(account)
-      navigate('/app', { replace: true })
-      return false
-    }
+    if (account.id !== ownerId) throw new ApiError('account_changed')
     return true
   }
   async function save(event: FormEvent) {
@@ -130,10 +123,11 @@ function ProjectEditor({ project, recoveredValues, ownerId }: FormProps & { owne
         method: project ? 'PATCH' : 'POST',
         body: project ? { ...values, version } : { ...submitted!.values, request_id: submitted!.request_id },
         redirectOnUnauthorized: false,
+        expectedOwnerId: ownerId,
       })
       if (!isCurrent()) return
       if (submitted && JSON.stringify(values) !== JSON.stringify(submitted.values)) {
-        creationRecovery!.remember({ project: saved, values: { ...values } })
+        creationRecovery!.remember({ ownerId, project: saved, values: { ...values } })
         allowLeave.current = true
         navigate(`/app/projects/${saved.id}/edit`, { replace: true })
         return
@@ -142,8 +136,8 @@ function ProjectEditor({ project, recoveredValues, ownerId }: FormProps & { owne
       navigate(`/app/projects/${saved.id}`, { replace: true, state: attempt ? null : { savedVersion: saved.version } })
     } catch (error) {
       if (!isCurrent()) return
-      // A first request rejected by validation cannot have committed a project.
-      if (!attempt && error instanceof ApiError && error.code === 'validation_error') setAttempt(null)
+      // A first request rejected before creation cannot have committed a project.
+      if (!attempt && error instanceof ApiError && ['validation_error', 'account_changed'].includes(error.code)) setAttempt(null)
       reportFailure(error)
     } finally { if (isCurrent()) { busy.current = false; setPending(false) } }
   }
@@ -154,7 +148,7 @@ function ProjectEditor({ project, recoveredValues, ownerId }: FormProps & { owne
     busy.current = true; setPending(true)
     try {
       if (!await checkAccount(isCurrent)) return
-      const saved = await api<Project>(`/me/projects/${project.id}`, { redirectOnUnauthorized: false })
+      const saved = await api<Project>(`/me/projects/${project.id}`, { redirectOnUnauthorized: false, expectedOwnerId: ownerId })
       if (!isCurrent()) return
       const nextValues = projectValues(saved)
       setValues(nextValues); setBaseline(JSON.stringify(nextValues)); setVersion(saved.version)
@@ -187,12 +181,12 @@ function ProjectEditor({ project, recoveredValues, ownerId }: FormProps & { owne
       {attempt && !pending && !terminalCreationError && <div className="project-notice" role="status" data-project-creation-recovery><p>{t('creation.uncertain')}</p>{JSON.stringify(values) !== JSON.stringify(attempt.values) && <p>{t('creation.newer')}</p>}</div>}
       {error && <div className="project-notice" role="alert"><p className={error === 'project_conflict' ? '' : 'field-error'}>{t(`errors.${error}`, { defaultValue: t('errors.request_failed') })}</p>
         {error === 'project_conflict' && <Button type="button" variant="outline" onClick={() => setReload(true)} disabled={pending}>{t('conflict.load')}</Button>}
-        {error === 'unauthenticated' && <Button type="button" variant="outline" onClick={() => setRecovery(true)}>{t('session.action')}</Button>}
+        {(error === 'unauthenticated' || error === 'account_changed') && <Button type="button" variant="outline" onClick={() => setRecovery(true)}>{t('session.action')}</Button>}
       </div>}
       <div className="form-actions"><Button disabled={pending || terminalCreationError}>{t(pending ? 'saving' : unresolved ? 'creation.retry' : 'save')}</Button><Link to={project ? `/app/projects/${project.id}` : '/app/projects'}>{t('cancel')}</Link><span role="status" className="project-hint">{pending ? t('saving') : dirty && !unresolved ? t('unsaved') : ''}</span></div>
     </form>
     {blocker.state === 'blocked' && <ProjectDialog title={t(unresolved ? 'creation.leaveTitle' : 'discard.title')} onCancel={() => blocker.reset()}><p>{t(unresolved ? 'creation.leave' : 'discard.description')}</p><div className="form-actions"><Button variant="outline" data-dialog-cancel onClick={() => blocker.reset()}>{t('discard.stay')}</Button><Button className="project-destructive" onClick={() => blocker.proceed()}>{t(unresolved ? 'creation.leaveAction' : 'discard.action')}</Button></div></ProjectDialog>}
     {reload && <ProjectDialog title={t('conflict.title')} busy={pending} onCancel={() => setReload(false)}><p>{t('conflict.description')}</p><div className="form-actions"><Button variant="outline" data-dialog-cancel disabled={pending} onClick={() => setReload(false)}>{t('cancel')}</Button><Button disabled={pending} onClick={() => void loadSaved()}>{t(pending ? 'loading' : 'conflict.load')}</Button></div></ProjectDialog>}
-    {recovery && <SessionRecovery showLanguageSwitcher onClose={() => setRecovery(false)} onRecovered={() => setError('')} />}
+    {recovery && <SessionRecovery showLanguageSwitcher description={error === 'account_changed' ? t('errors.account_changed') : undefined} onClose={() => setRecovery(false)} onRecovered={() => setError('')} />}
   </>
 }

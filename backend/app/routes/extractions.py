@@ -1,9 +1,11 @@
 import asyncio
 from typing import Annotated, Literal
 
+from anyio import CancelScope
 from fastapi import APIRouter, HTTPException, Query, Request, Response
 from sqlalchemy import inspect, select, update
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.extraction_schemas import (
     ExtractionStart,
@@ -16,7 +18,7 @@ from app.extraction_schemas import (
 from app.models import ExtractionRun, ExtractionRunOrder, Project, SkillSuggestion, timestamp
 from app.routes.projects import owned_project
 from app.services import llm
-from app.services.auth import CurrentUser, Database
+from app.services.auth import CurrentUser, Database, ExpectedUser
 from app.services.extraction_fixture import FIXTURE_MODEL, SAMPLE
 from app.services.extraction_prompt import PROMPT_VERSION
 
@@ -95,7 +97,8 @@ def extraction_config(request: Request, user: CurrentUser):
     settings = request.app.state.settings
     return {
         "provider": settings.llm_provider,
-        "supported": settings.llm_provider in {"ollama", "fixture"},
+        "supported": llm.provider_config_error(settings) is None,
+        "configuration_error": llm.provider_config_error(settings),
         "timeout_seconds": llm.processing_timeout(settings),
         "demo_project": SAMPLE if settings.llm_provider == "fixture" else None,
     }
@@ -104,7 +107,7 @@ def extraction_config(request: Request, user: CurrentUser):
 @router.get("/projects/{project_id}/extractions", response_model=RunPage)
 def list_extractions(
     project_id: str,
-    user: CurrentUser,
+    user: ExpectedUser,
     db: Database,
     limit: Annotated[int, Query(ge=1, le=20)] = 10,
     offset: Annotated[int, Query(ge=0, le=1_000_000)] = 0,
@@ -133,24 +136,20 @@ def list_extractions(
 
 
 @router.get("/extractions/{run_id}", response_model=RunOut)
-def get_extraction(run_id: str, user: CurrentUser, db: Database):
+def get_extraction(run_id: str, user: ExpectedUser, db: Database):
     owner_id = user.id
     owned_run(db, owner_id, run_id)
     expire_runs(db, owner_id)
     return run_result(db, *owned_run(db, owner_id, run_id))
 
 
-@router.post("/projects/{project_id}/extractions", response_model=RunOut)
-async def start_extraction(
+def prepare_extraction(
     project_id: str,
     data: ExtractionStart,
-    user: CurrentUser,
-    db: Database,
-    request: Request,
-    response: Response,
+    owner_id: str,
+    db: Session,
+    settings,
 ):
-    owner_id = user.id
-    settings = request.app.state.settings
     db.rollback()
     # Take the SQLite write lock before reads; snapshot and idempotency insert are atomic
     # with respect to edits/deletion. This no-op does not change the project's version/date.
@@ -180,10 +179,11 @@ async def start_extraction(
             raise HTTPException(409, detail="idempotency_conflict")
         result = run_result(db, existing, project.version)
         db.rollback()
-        response.status_code = 202 if result.status == "processing" else 200
         return result
     if project.version != data.project_version:
         raise HTTPException(409, detail="project_conflict")
+    if settings.llm_provider == "gemini" and not data.remote_consent:
+        raise HTTPException(422, detail="remote_consent_required")
     if not project.summary.strip() or not project.personal_contribution.strip():
         raise HTTPException(422, detail="project_incomplete")
     snapshot = {key: getattr(project, key) for key in InputSnapshot.model_fields}
@@ -208,29 +208,56 @@ async def start_extraction(
     run_id = run.id
     db.commit()
     # Do not touch expired ORM objects here: that would open another read transaction.
-    output, actual_model, error_code = None, None, None
-    try:
-        async with asyncio.timeout(llm.processing_timeout(settings)):
-            output, actual_model = await llm.extract(settings, snapshot, data.output_language)
-    except (TimeoutError, llm.httpx2.TimeoutException):
-        error_code = "extraction_timeout"
-    except llm.ExtractionFailure as error:
-        error_code = error.code
-    except asyncio.CancelledError:
-        # A killed process is recovered on startup; orderly cancellation records failure now.
-        db.execute(
-            update(ExtractionRun)
-            .where(
-                ExtractionRun.id == run_id,
-                ExtractionRun.status == "processing",
-            )
-            .values(status="failed", error_code="extraction_interrupted", finished_at=timestamp())
+    return run_id, snapshot
+
+
+def interrupt_extraction(db: Session, run_id: str):
+    db.execute(
+        update(ExtractionRun)
+        .where(
+            ExtractionRun.id == run_id,
+            ExtractionRun.status == "processing",
         )
-        db.commit()
+        .values(status="failed", error_code="extraction_interrupted", finished_at=timestamp())
+    )
+    db.commit()
+
+
+def interrupt_prepared_extraction(db: Session, prepared):
+    if not isinstance(prepared, RunOut):
+        interrupt_extraction(db, prepared[0])
+
+
+async def wait_for_database_task(task):
+    # Repeated cancellation must not close the request's Session while a worker uses it.
+    while not task.done():
+        try:
+            await asyncio.shield(task)
+        except asyncio.CancelledError:
+            continue
+        except Exception:
+            break
+    return task.result()
+
+
+async def database_phase(function, *args, on_cancel=None):
+    task = asyncio.create_task(run_in_threadpool(function, *args))
+    try:
+        return await asyncio.shield(task)
+    except asyncio.CancelledError:
+        with CancelScope(shield=True):
+            try:
+                result = await wait_for_database_task(task)
+                if on_cancel is not None:
+                    cleanup = asyncio.create_task(run_in_threadpool(on_cancel, result))
+                    await wait_for_database_task(cleanup)
+            except Exception:
+                # Preserve cancellation; a process restart or expiry recovers unfinished runs.
+                pass
         raise
-    except Exception:
-        # Do not log private input, model output, reasoning, or provider exception text.
-        error_code = "provider_unavailable"
+
+
+def finish_extraction(db: Session, owner_id: str, run_id: str, output, actual_model, error_code):
     finished = db.scalar(
         update(ExtractionRun)
         .where(
@@ -260,3 +287,43 @@ async def start_extraction(
     db.commit()
     # FK cascade wins if deletion occurred during inference: no orphan or project recreation.
     return run_result(db, *owned_run(db, owner_id, run_id))
+
+
+@router.post("/projects/{project_id}/extractions", response_model=RunOut)
+async def start_extraction(
+    project_id: str,
+    data: ExtractionStart,
+    user: ExpectedUser,
+    db: Database,
+    request: Request,
+    response: Response,
+):
+    owner_id = user.id
+    settings = request.app.state.settings
+    # SQLite can wait for another transaction; never block the event loop while it does.
+    prepared = await database_phase(
+        prepare_extraction, project_id, data, owner_id, db, settings,
+        on_cancel=lambda result: interrupt_prepared_extraction(db, result),
+    )
+    if isinstance(prepared, RunOut):
+        response.status_code = 202 if prepared.status == "processing" else 200
+        return prepared
+    run_id, snapshot = prepared
+    output, actual_model, error_code = None, None, None
+    try:
+        async with asyncio.timeout(llm.processing_timeout(settings)):
+            output, actual_model = await llm.extract(settings, snapshot, data.output_language)
+    except (TimeoutError, llm.httpx2.TimeoutException):
+        error_code = "extraction_timeout"
+    except llm.ExtractionFailure as error:
+        error_code = error.code
+    except asyncio.CancelledError:
+        # A killed process is recovered on startup; orderly cancellation records failure now.
+        await database_phase(interrupt_extraction, db, run_id)
+        raise
+    except Exception:
+        # Do not log private input, model output, reasoning, or provider exception text.
+        error_code = "provider_unavailable"
+    return await database_phase(
+        finish_extraction, db, owner_id, run_id, output, actual_model, error_code
+    )

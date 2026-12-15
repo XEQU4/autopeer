@@ -20,6 +20,10 @@ def make_engine(url: str) -> Engine:
         # Explicit transactions include DDL; FK enforcement applies to every connection.
         connection.isolation_level = None
         connection.execute("PRAGMA foreign_keys=ON")
+        # WAL lets readers proceed while one writer commits, reducing lock waits/503s
+        # under simultaneous requests. NORMAL is durable across app crashes in WAL mode.
+        connection.execute("PRAGMA journal_mode=WAL")
+        connection.execute("PRAGMA synchronous=NORMAL")
 
     @event.listens_for(engine, "begin")
     def sqlite_begin(connection):

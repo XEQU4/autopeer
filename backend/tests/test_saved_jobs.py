@@ -25,6 +25,60 @@ from app.services import llm, matching
 SAVED = "/api/me/saved-jobs"
 JOB_ID = "demo-python-backend"
 BOOKMARK = f"{SAVED}/{JOB_ID}"
+EXPECTED_USER = "X-Expected-User-ID"
+
+
+@pytest.mark.parametrize("method", ["put", "delete"])
+def test_saved_job_write_requires_matching_expected_user(client, seeded, method):
+    account = register(client).json()
+    client.headers.pop(EXPECTED_USER)
+    for headers, status, code in [
+        ({}, 400, "expected_user_required"),
+        ({EXPECTED_USER: ""}, 400, "expected_user_required"),
+        ({EXPECTED_USER: "someone-else"}, 409, "account_changed"),
+    ]:
+        response = getattr(client, method)(BOOKMARK, headers=headers)
+        assert response.status_code == status
+        assert response.json() == {"code": code}
+        assert client.get(SAVED, headers={EXPECTED_USER: account["id"]}).json()["items"] == []
+    expected_status = 200 if method == "put" else 204
+    assert getattr(client, method)(
+        BOOKMARK, headers={EXPECTED_USER: account["id"]}
+    ).status_code == expected_status
+
+
+@pytest.mark.parametrize("method", ["put", "delete"])
+def test_saved_job_expected_user_does_not_authenticate(client, seeded, method):
+    response = getattr(client, method)(BOOKMARK, headers={EXPECTED_USER: "someone-else"})
+    assert response.status_code == 401
+    assert response.json() == {"code": "unauthenticated"}
+
+
+def test_saved_job_write_after_account_switch_cannot_change_new_account(
+    client, application, seeded
+):
+    alice = register(client).json()
+    assert client.put(BOOKMARK).status_code == 200
+    with TestClient(application, headers=ORIGIN) as alice_other:
+        assert alice_other.post(
+            "/api/auth/login", json={"email": alice["email"], "password": PASSWORD}
+        ).status_code == 200
+        alice_other.headers[EXPECTED_USER] = alice["id"]
+        assert client.get("/api/auth/me").json()["id"] == alice["id"]
+        bob = register(client, "bob@example.com").json()
+        bob_job = SAVED + "/demo-frontend"
+        assert client.put(bob_job).status_code == 200
+        bob_before = client.get(SAVED).json()["items"]
+        alice_before = alice_other.get(SAVED).json()["items"]
+        for method, path in [("put", BOOKMARK), ("delete", bob_job)]:
+            response = getattr(client, method)(path, headers={EXPECTED_USER: alice["id"]})
+            assert response.status_code == 409
+            assert response.json() == {"code": "account_changed"}
+        assert client.get(SAVED).json()["items"] == bob_before
+        assert alice_other.get(SAVED).json()["items"] == alice_before
+        assert client.put(BOOKMARK, headers={EXPECTED_USER: bob["id"]}).status_code == 200
+        assert client.delete(bob_job, headers={EXPECTED_USER: bob["id"]}).status_code == 204
+        assert [item["job_id"] for item in client.get(SAVED).json()["items"]] == [JOB_ID]
 
 
 def test_idempotent_save_original_date_and_consistent_catalog_state(
@@ -186,12 +240,12 @@ def test_refresh_login_and_new_app_preserve_bookmark(client, application, seeded
     assert client.get(SAVED).status_code == 401
     client.post("/api/auth/login", json={"email": "alice@example.com", "password": PASSWORD})
     restarted = create_app(application.state.settings)
-    with TestClient(restarted, headers=ORIGIN, cookies=client.cookies) as second:
+    with TestClient(restarted, headers=client.headers, cookies=client.cookies) as second:
         assert second.get(SAVED).json()["items"][0]["saved_at"] == original["saved_at"]
         assert second.get(PYTHON).json()["saved"] is True
 
 
-def test_upgrade_preserves_existing_records_and_all_eight_jobs(tmp_path):
+def test_upgrade_preserves_existing_records_and_all_jobs(tmp_path):
     url = f"sqlite:///{(tmp_path / 'upgrade.db').as_posix()}"
     config = Config("alembic.ini")
     config.attributes["database_url"] = url
@@ -206,7 +260,7 @@ def test_upgrade_preserves_existing_records_and_all_eight_jobs(tmp_path):
         claim = decide(old, project, "confirm", suggestion=run["suggestions"][0]).json()
         cookies = old.cookies
         with Session(old_app.state.engine) as db:
-            assert seed_catalog(db) == 8
+            assert seed_catalog(db) == 50
             original_jobs = [
                 (job.id, job.title, job.status) for job in db.scalars(select(Job).order_by(Job.id))
             ]
@@ -214,6 +268,7 @@ def test_upgrade_preserves_existing_records_and_all_eight_jobs(tmp_path):
     command.upgrade(config, "head")
     new_app = create_app(settings)
     with TestClient(new_app, headers=ORIGIN, cookies=cookies) as upgraded:
+        upgraded.headers[EXPECTED_USER] = account["id"]
         assert upgraded.get("/api/auth/me").json() == account
         assert upgraded.get(f"/api/me/projects/{project['id']}").json() == project
         assert upgraded.get(f"/api/me/extractions/{run['id']}").json() == run
@@ -222,7 +277,7 @@ def test_upgrade_preserves_existing_records_and_all_eight_jobs(tmp_path):
             == claim
         )
         assert upgraded.get(SAVED).json()["items"] == []
-        assert upgraded.put(BOOKMARK).status_code == 200
+        assert upgraded.put(BOOKMARK, headers={EXPECTED_USER: account["id"]}).status_code == 200
         with Session(new_app.state.engine) as db:
             assert original_jobs == [
                 (job.id, job.title, job.status) for job in db.scalars(select(Job).order_by(Job.id))

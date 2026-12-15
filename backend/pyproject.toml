@@ -5,6 +5,7 @@ description = "AutoPeer accounts, private profiles, and health API"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "alembic>=1.17,<2",
+    "anyio>=4,<5",
     "email-validator>=2.3,<3",
     "fastapi==0.150.0",
     "httpx2==2.15.1",

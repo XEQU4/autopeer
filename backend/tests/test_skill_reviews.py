@@ -264,7 +264,8 @@ def test_concurrent_duplicate_submission_and_competing_edits(client, application
     key = str(uuid4())
 
     def submit(_):
-        with TestClient(application, headers=ORIGIN, cookies=client.cookies) as parallel:
+        headers = {**ORIGIN, "X-Expected-User-ID": client.headers["X-Expected-User-ID"]}
+        with TestClient(application, headers=headers, cookies=client.cookies) as parallel:
             return manual(parallel, project, request_id=key)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
@@ -275,7 +276,8 @@ def test_concurrent_duplicate_submission_and_competing_edits(client, application
     claim = responses[0].json()
 
     def edit(index):
-        with TestClient(application, headers=ORIGIN, cookies=client.cookies) as parallel:
+        headers = {**ORIGIN, "X-Expected-User-ID": client.headers["X-Expected-User-ID"]}
+        with TestClient(application, headers=headers, cookies=client.cookies) as parallel:
             return decide(
                 parallel,
                 project,
@@ -307,9 +309,12 @@ def test_upgrade_preserves_account_project_extraction_and_session(tmp_path):
         cookies = old.cookies
         command.downgrade(config, "0003_extractions")
     command.upgrade(config, "head")
-    with TestClient(create_app(settings), headers=ORIGIN, cookies=cookies) as upgraded:
+    headers = {**ORIGIN, "X-Expected-User-ID": account["id"]}
+    with TestClient(create_app(settings), headers=headers, cookies=cookies) as upgraded:
         assert upgraded.get("/api/auth/me").json() == account
-        assert upgraded.get(endpoint(project)).json() == project
+        assert upgraded.get(
+            endpoint(project), headers={"X-Expected-User-ID": account["id"]}
+        ).json() == project
         assert upgraded.get(f"/api/me/extractions/{run['id']}").json() == run
         assert reviews(upgraded, project)["items"] == []
         claim = decide(upgraded, project, "confirm", suggestion=run["suggestions"][0]).json()

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Check, Clock3, FileText, Quote, UserRound, UserRoundCheck, UsersRound } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Check, Clock3, FileText, UserRound, UserRoundCheck, UsersRound } from 'lucide-react'
 import { useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ExampleMatch } from './ExampleMatch'
@@ -31,7 +31,7 @@ export function ContributionExample() {
           </article>
           <article id="suggestion" tabIndex={-1} className="story-stage" data-story-stage="1" aria-labelledby="suggestion-title">
             <p className="stage-label"><span>02</span>{t('art.stage2')}</p><h3 id="suggestion-title">{t('art.suggestionHeading')}</h3>
-            <div className="suggestion-card"><div className="suggestion-top"><span className="region-label">{t('example.suggestionLabel')}</span><Quote aria-hidden="true" /></div><p className="skill-name">Python</p><p className="pending-status"><Clock3 aria-hidden="true" />{t('example.awaitingReview')}</p><div className="source-excerpt"><p className="region-label">{t('example.evidenceLabel')}</p><blockquote>{t('example.evidence')}</blockquote></div></div>
+            <div className="suggestion-card"><p className="region-label">{t('example.suggestionLabel')}</p><p className="skill-name">Python</p><p className="pending-status"><Clock3 aria-hidden="true" />{t('example.awaitingReview')}</p><div className="source-excerpt"><p className="region-label">{t('example.evidenceLabel')}</p><blockquote>{t('example.evidence')}</blockquote></div></div>
             <p className="attribution-note">{t('example.teammateNote')}</p><p className="story-disclosure">{t('art.noApproval')}</p>
             <div className="illustrated-review"><UserRoundCheck aria-hidden="true" /><div><h4>{t('sequence.reviewTitle')}</h4><p>{t('sequence.reviewBody')}</p><p className="story-disclosure">{t('sequence.selfReported')}</p></div></div>
           </article>

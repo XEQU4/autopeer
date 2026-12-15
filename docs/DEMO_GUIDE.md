@@ -1,15 +1,19 @@
 # AutoPeer local demo — 3–5 minutes
 
 Use a fresh synthetic demo account. Do not use an owner’s personal account or
-present synthetic credentials as a shared login. The eight vacancies are fictional.
+present synthetic credentials as a shared login. The 50 demo vacancies are fictional.
 AI proposes; only explicit user review makes a self-reported skill eligible for matching.
 
 For a new installation, follow [first-time Windows setup](WINDOWS_SETUP.md).
 Instructions completed; clean-machine execution not yet validated.
 
 Known operating limits: unsaved recovery state is memory-only; reload/navigation
-or account changes can discard it. The [Phase 11D concurrency-related 503](PHASE11D_REVIEW.md)
-remains unresolved and is not classified as merely a harness issue.
+or account changes can discard it. The lock-related 503 observed during
+[Phase 11D](archive/PHASE11D_REVIEW.md) was reproduced with an independent SQLite reader:
+the async extraction route blocked its event loop while waiting for a database
+transaction. Its database phases now run in workers, with regression coverage
+for concurrent requests and cancellation. This does not guarantee success under
+arbitrary contention: SQLite's lock timeout and the finite worker pool still apply.
 
 ## Start from your configured Windows checkout
 
@@ -23,9 +27,10 @@ complete the [README setup](../README.md#start-with-docker-desktop) and
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\start-demo.ps1
 ```
 
-This reuses AutoPeer Ollama on port 11435, rebuilds/starts web and api, waits up to
-60 seconds for API health, checks the configured installed model without inference,
-seeds the eight demo vacancies idempotently, checks the web proxy, and opens
+This rebuilds/starts web and api, waits up to 60 seconds for API health, checks the
+selected provider, and starts or reuses AutoPeer Ollama on port 11435 only when selected.
+It does not make a Gemini request at startup. It
+seeds missing demo vacancies idempotently, checks the web proxy, and opens
 http://localhost:5173/. It does not download a model, reset data, replace `.env`,
 touch iz2 or select fixture mode. Use `-NoBrowser` when a browser is already open.
 The script’s health checks use IPv4 loopback; use **localhost consistently** in the browser.

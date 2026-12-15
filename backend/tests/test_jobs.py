@@ -27,7 +27,7 @@ PYTHON = "/api/me/jobs/demo-python-backend"
 @pytest.fixture
 def seeded(application):
     with Session(application.state.engine) as db:
-        assert seed_catalog(db) == 8
+        assert seed_catalog(db) == 50
 
 
 def states(result):
@@ -257,13 +257,15 @@ def test_demo_preparation_is_not_external_freshness(client, seeded, monkeypatch)
     register(client)
     monkeypatch.setattr(matching, "today", lambda: date(2030, 1, 1))
     rows = client.get("/api/me/jobs").json()["items"]
-    assert len(rows) == 8
+    seed = {item["id"]: item for item in json.loads(DEMO_FILE.read_text(encoding="utf-8"))}
+    assert len(rows) == 50
     for row in rows:
         job = row["job"]
-        assert job["is_demo"] and job["prepared_at"] == "2026-10-22"
+        assert job["is_demo"] and job["prepared_at"] == seed[job["id"]]["prepared_at"]
         assert job["source_url"] is job["published_at"] is job["last_checked_at"] is None
         assert job["effective_status"] == "active" and job["freshness_reason"] == "demo"
-        assert "demo" in job["employer"]["en"] and "демо" in job["employer"]["ru"]
+        assert any(label in job["employer"]["en"].casefold() for label in ("demo", "fictional"))
+        assert any(label in job["employer"]["ru"].casefold() for label in ("демо", "вымышлен"))
 
 
 @pytest.mark.parametrize(
@@ -298,9 +300,58 @@ def test_seed_is_insert_only_and_preserves_status_and_user_records(client, appli
         }
         db.commit()
         assert seed_catalog(db) == 0
-        assert db.scalar(select(func.count()).select_from(Job)) == 8
+        assert db.scalar(select(func.count()).select_from(Job)) == 50
         assert db.get(Job, "demo-python-backend").status == "removed"
         assert db.get(Job, "demo-frontend").description["en"] == "Local edited description"
+    assert client.get(f"/api/me/projects/{project['id']}").json() == project
+    assert (
+        client.get(f"/api/me/projects/{project['id']}/skill-reviews/{claim['id']}").json() == claim
+    )
+
+
+def test_seed_upgrade_from_eight_preserves_edits_bookmark_and_user_data(
+    client, application, tmp_path
+):
+    original_ids = {
+        "demo-python-backend",
+        "demo-frontend",
+        "demo-qa",
+        "demo-data-analysis",
+        "demo-soc",
+        "demo-junior-security",
+        "demo-devops",
+        "demo-general-it",
+    }
+    full_seed = json.loads(DEMO_FILE.read_text(encoding="utf-8"))
+    old_seed = [job for job in full_seed if job["id"] in original_ids]
+    assert {job["id"] for job in old_seed} == original_ids
+    old_file = tmp_path / "old-demo-jobs.json"
+    old_file.write_text(json.dumps(old_seed, ensure_ascii=False), encoding="utf-8")
+
+    project = setup_project(client)
+    claim = manual(client, project).json()
+    with Session(application.state.engine) as db:
+        assert seed_catalog(db, old_file) == 8
+    saved = client.put("/api/me/saved-jobs/demo-python-backend")
+    assert saved.status_code == 200
+
+    with Session(application.state.engine) as db:
+        set_status(db, "demo-python-backend", "stale")
+        db.get(Job, "demo-frontend").description = {
+            "en": "Locally edited description",
+            "ru": "Локальное описание",
+        }
+        db.commit()
+        assert seed_catalog(db) == 42
+        assert db.scalar(select(func.count()).select_from(Job)) == 50
+        assert db.get(Job, "demo-python-backend").status == "stale"
+        assert db.get(Job, "demo-frontend").description["en"] == "Locally edited description"
+        assert seed_catalog(db) == 0
+
+    bookmark = client.get("/api/me/saved-jobs").json()["items"][0]
+    assert bookmark["job_id"] == "demo-python-backend"
+    assert bookmark["saved_at"] == saved.json()["saved_at"]
+    assert bookmark["vacancy"]["job"]["effective_status"] == "stale"
     assert client.get(f"/api/me/projects/{project['id']}").json() == project
     assert (
         client.get(f"/api/me/projects/{project['id']}/skill-reviews/{claim['id']}").json() == claim
@@ -310,9 +361,20 @@ def test_seed_is_insert_only_and_preserves_status_and_user_records(client, appli
 def test_search_role_reset_and_stable_order(client, seeded):
     register(client)
     before = client.get("/api/me/jobs").json()
-    assert before["total_available"] == 8 and before["eligible_skill_count"] == 0
-    assert len(client.get("/api/me/jobs?q=PYTHON&role=backend").json()["items"]) == 1
-    assert len(client.get("/api/me/jobs?q=аналитик").json()["items"]) == 2
+    assert before["total_available"] == 50 and before["eligible_skill_count"] == 0
+    python = client.get("/api/me/jobs?q=PYTHON&role=backend").json()["items"]
+    assert "demo-python-backend" in {item["job"]["id"] for item in python}
+    assert all(
+        item["job"]["role"] == "backend"
+        and any("python" in title.casefold() for title in item["job"]["title"].values())
+        for item in python
+    )
+    analytics = client.get("/api/me/jobs?q=аналитик").json()["items"]
+    assert {"demo-data-analysis", "demo-soc"} <= {item["job"]["id"] for item in analytics}
+    assert all(
+        any("аналитик" in title.casefold() for title in item["job"]["title"].values())
+        for item in analytics
+    )
     assert client.get("/api/me/jobs?q=no-such-title").json()["items"] == []
     assert client.get("/api/me/jobs?role=invalid").status_code == 422
     assert client.get("/api/me/jobs").json() == before
@@ -336,8 +398,9 @@ def test_upgrade_preserves_accounts_projects_reviews_extractions(tmp_path):
     command.upgrade(config, "head")
     app = create_app(settings)
     with Session(app.state.engine) as db:
-        assert seed_catalog(db) == 8
+        assert seed_catalog(db) == 50
     with TestClient(app, headers=ORIGIN, cookies=cookie) as upgraded:
+        upgraded.headers["X-Expected-User-ID"] = account["id"]
         assert upgraded.get("/api/auth/me").json() == account
         assert upgraded.get(f"/api/me/projects/{project['id']}").json() == project
         assert upgraded.get(f"/api/me/extractions/{run['id']}").json() == run

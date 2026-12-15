@@ -51,7 +51,8 @@ def test_key_replay_validated_defaults_uuid_and_restart(client, application):
     assert replay.status_code == 200 and replay.json() == original
     assert counts(application) == (1, 1)
     restarted = create_app(application.state.settings)
-    with TestClient(restarted, headers=ORIGIN, cookies=client.cookies) as other:
+    headers = {**ORIGIN, "X-Expected-User-ID": client.headers["X-Expected-User-ID"]}
+    with TestClient(restarted, headers=headers, cookies=client.cookies) as other:
         repeated = create(other, key)
         assert repeated.status_code == 200 and repeated.json() == original
     assert counts(application) == (1, 1)
@@ -99,7 +100,8 @@ def test_concurrent_keyed_requests_are_serialized(client, application, different
     ready = Barrier(2)
 
     def submit(index):
-        with TestClient(application, headers=ORIGIN, cookies=client.cookies) as parallel:
+        headers = {**ORIGIN, "X-Expected-User-ID": client.headers["X-Expected-User-ID"]}
+        with TestClient(application, headers=headers, cookies=client.cookies) as parallel:
             ready.wait(timeout=10)
             return create(parallel, key, summary=str(index) if different_payload else "Same")
 
@@ -241,7 +243,8 @@ def test_upgrade_preserves_existing_accounts_projects_extractions_reviews_bookma
 
     command.upgrade(config, "head")
     new_app = create_app(settings)
-    with TestClient(new_app, headers=ORIGIN, cookies=cookies) as upgraded:
+    headers = {**ORIGIN, "X-Expected-User-ID": account["id"]}
+    with TestClient(new_app, headers=headers, cookies=cookies) as upgraded:
         with new_app.state.engine.connect() as connection:
             for table in tables:
                 assert connection.exec_driver_sql(
